@@ -100,9 +100,7 @@ function NavNode({
             tooltip={node.label}
           >
             <Chevron />
-            <span>
-              {node.label}
-            </span>
+            <span>{node.label}</span>
           </SidebarMenuButton>
           <Collapsible.Panel className="sidebar-collapsible-panel">
             <SidebarGroupContent className="sidebar-collapsible-group-content">

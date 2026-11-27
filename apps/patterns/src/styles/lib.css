@@ -17,7 +17,7 @@
    Tokens still cross freely — they are custom properties, defined inside lib but
    inherited everywhere. This file is imported first in Base.astro. */
 
-@layer lib, shadcn, reset, theme, global, layout, components, utilities, states;
+@layer lib, shadcn, reset, theme, global, layout, components, pagefind, utilities, states;
 
 @import url('@styles/tokens.css') layer(lib);
 @import url('@styles/base.css') layer(lib);
