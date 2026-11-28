@@ -31,7 +31,7 @@ import { scopedPortal } from './portal';
 const segment =
   'inline-flex h-7 items-center gap-1 px-2.5 text-[0.8rem] font-medium whitespace-nowrap outline-none transition-all select-none focus-visible:relative focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-ring/50';
 const pressable =
-  'cursor-pointer hover:bg-muted hover:text-foreground data-open:bg-muted data-open:text-foreground';
+  'cursor-pointer hover:bg-muted hover:text-foreground hover:duration-0 data-open:bg-muted data-open:text-foreground';
 // A Command item with room for the tick on the right.
 const valueItem = cn(commandItem, 'pr-8');
 

@@ -96,7 +96,7 @@ export const conversation = {
               >
                 {slots.status}
                 {slots.actions && (
-                  <div className="flex items-center gap-1 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/message:opacity-100 [@media(hover:hover)]:group-hover/message:opacity-100">
+                  <div className="flex items-center gap-1 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/message:opacity-100 [@media(hover:hover)]:group-hover/message:opacity-100 group-hover/message:duration-0">
                     {slots.actions}
                   </div>
                 )}

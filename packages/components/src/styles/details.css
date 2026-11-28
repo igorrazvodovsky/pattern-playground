@@ -69,8 +69,10 @@
     rotate: 90deg;
   }
 
+  /* The hover shade lands at once; only the turn keeps its transition. */
   summary:hover::before {
     border-inline-start-color: var(--c-body);
+    transition: rotate var(--transition-fast);
   }
 
   /* The marker at the far inline end, with the free space between it and the

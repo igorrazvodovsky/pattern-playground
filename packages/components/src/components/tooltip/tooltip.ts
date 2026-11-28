@@ -283,7 +283,9 @@ export class PpTooltip extends Elena(HTMLElement) {
         document.addEventListener('keydown', this.handleDocumentKeyDown);
       }
 
-      await stopAnimations(this.body);
+      // The animations run on the popup, so that is where a running hide is
+      // cancelled.
+      await stopAnimations(this.popup);
       this.body.hidden = false;
       this.popup.active = true;
       const { keyframes, options } = getAnimation('tooltip.show');
@@ -300,9 +302,12 @@ export class PpTooltip extends Elena(HTMLElement) {
       this.closeWatcher?.destroy();
       document.removeEventListener('keydown', this.handleDocumentKeyDown);
 
-      await stopAnimations(this.body);
+      await stopAnimations(this.popup);
       const { keyframes, options } = getAnimation('tooltip.hide');
       await animateTo(this.popup, keyframes, options);
+      // Reopened while fading: the show branch has cancelled this animation
+      // and owns the popup now.
+      if (this.open) return;
       this.popup.active = false;
       this.body.hidden = true;
       this.dispatchEvent(
@@ -332,12 +337,13 @@ export class PpTooltip extends Elena(HTMLElement) {
   }
 }
 
+// Showing is hover feedback, so it lands at once; only hiding animates.
 setDefaultAnimation('tooltip.show', {
   keyframes: [
-    { opacity: 0, scale: 0.8 },
+    { opacity: 1, scale: 1 },
     { opacity: 1, scale: 1 },
   ],
-  options: { duration: 150, easing: 'ease' },
+  options: { duration: 0 },
 });
 
 setDefaultAnimation('tooltip.hide', {

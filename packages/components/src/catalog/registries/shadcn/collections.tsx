@@ -194,7 +194,7 @@ export const collections = {
           className={cn(
             'group/item flex w-full flex-wrap items-center gap-2.5 rounded-lg border px-3 py-2.5 text-sm transition-colors duration-100 outline-none',
             props.opens && 'relative',
-            props.opens && !detail && 'hover:bg-muted',
+            props.opens && !detail && 'hover:bg-muted hover:duration-0',
             props.focused && 'bg-muted',
             props.selected ? 'border-primary ring-1 ring-primary' : 'border-transparent',
           )}

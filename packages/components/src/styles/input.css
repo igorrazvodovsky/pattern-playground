@@ -35,9 +35,11 @@ pp-input {
     var(--transition-fast) box-shadow,
     var(--transition-fast) background-color;
 
+  /* Hover changes land at once; the focus ring keeps its transition. */
   &:hover:not(:has(input:disabled)) {
     background-color: var(--c-background);
     border-color: var(--c-hover-border);
+    transition: var(--transition-fast) box-shadow;
   }
 
   &:hover:not(:has(input:disabled)) > input {
@@ -160,6 +162,7 @@ pp-input {
 
   .input__clear:hover {
     color: var(--c-hover-secondary);
+    transition-duration: 0s;
   }
 
   .input__clear:focus {

@@ -87,9 +87,11 @@ pp-select {
     color: var(--c-body);
   }
 
+  /* Hover changes land at once; the focus ring keeps its transition. */
   > select:hover:not(:disabled) {
     border-color: var(--c-hover-border);
     color: var(--c-hover-primary);
+    transition: var(--transition-fast) box-shadow;
   }
 
   /* Plain: drawn as a plain button, for a choice that sits among buttons in a

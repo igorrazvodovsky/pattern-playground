@@ -25,6 +25,7 @@
   .heading-anchor:is(:hover, :focus-visible)::after {
     color: var(--c-accent-600);
     opacity: 1;
+    transition-duration: 0s;
   }
 
   /* Without hover, the mark is the only sign the heading is a link. */

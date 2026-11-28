@@ -173,4 +173,5 @@
 .stepper__item > .stepper__content > details > summary:hover::before {
   background-color: var(--c-body);
   scale: 1.25;
+  transition-duration: 0s;
 }

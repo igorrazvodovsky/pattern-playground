@@ -19,7 +19,7 @@ export interface Place {
 
 const pin: DivIconOptions = {
   className: 'group',
-  html: '<span class="block size-full rounded-full border-2 border-background bg-primary shadow-md transition-transform group-aria-[current=true]:scale-140 group-aria-[current=true]:ring-2 group-aria-[current=true]:ring-ring group-data-[focused=true]:scale-125 group-data-[focused=true]:ring-2 group-data-[focused=true]:ring-ring/50"></span>',
+  html: '<span class="block size-full rounded-full border-2 border-background bg-primary shadow-md transition-transform group-aria-[current=true]:scale-140 group-aria-[current=true]:ring-2 group-aria-[current=true]:ring-ring group-data-[focused=true]:scale-125 group-data-[focused=true]:group-not-aria-[current=true]:duration-0 group-data-[focused=true]:ring-2 group-data-[focused=true]:ring-ring/50"></span>',
   iconSize: [16, 16],
   iconAnchor: [8, 8],
   popupAnchor: [0, -10],

@@ -390,6 +390,7 @@ aside[class*='sbdocs-toc'] {
   &:has(*:hover) img {
     /* border-color: oklch(0% 0 0 / 50%); */
     background: oklch(0% 0 0deg / 8%);
+    transition-duration: 0s;
   }
 
   a::before {

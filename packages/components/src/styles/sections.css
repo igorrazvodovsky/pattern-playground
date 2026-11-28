@@ -30,6 +30,7 @@
 
     &:hover {
       color: var(--c-body-accent);
+      transition: border-color var(--transition-fast);
     }
 
     &:focus-visible {

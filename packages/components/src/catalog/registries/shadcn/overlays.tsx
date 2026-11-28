@@ -313,7 +313,7 @@ export const overlays = {
             )}
             <Toast.Close
               aria-label="Close"
-              className="absolute top-1 right-1 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity outline-none group-hover:opacity-100 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="absolute top-1 right-1 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity outline-none group-hover:opacity-100 group-hover:duration-0 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <Cross aria-hidden="true" className="size-4" />
             </Toast.Close>

@@ -94,6 +94,7 @@ pp-tab {
 
 pp-tab:hover {
   color: var(--c-body-accent);
+  transition: box-shadow var(--transition-fast);
 }
 
 pp-tab:focus {

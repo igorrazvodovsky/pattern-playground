@@ -103,12 +103,10 @@
 }
 
 @media (hover: hover) {
-  .message__reveal {
-    transition: var(--transition-fast) opacity;
-  }
-
+  /* Shows at once on hover; fades only as it hides. */
   .message:not(:hover, :focus-within) .message__reveal {
     opacity: 0;
+    transition: var(--transition-fast) opacity;
   }
 }
 

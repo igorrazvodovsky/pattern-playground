@@ -201,10 +201,6 @@
     row-gap: var(--space-2xs);
   }
 
-  pp-toc[variant='bar'][data-expanded]:not([data-settled]) .toc-link {
-    transition: opacity 150ms var(--ease-out-3);
-  }
-
   /* Reduced motion: the bar fades without sliding. */
   @media (prefers-reduced-motion: reduce) {
     pp-toc[variant='bar'] .toc {

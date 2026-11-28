@@ -38,14 +38,11 @@
     translate: none;
   }
 
+  /* Opens at once, as hover feedback should; only closing fades. With no
+     @starting-style, the open state has nothing to transition from. */
   .link-preview:popover-open {
     opacity: 1;
     transform: translateY(0);
-
-    @starting-style {
-      opacity: 0;
-      transform: translateY(4px);
-    }
   }
 
   .link-preview__title {
@@ -135,11 +132,5 @@
   .link-preview {
     transform: none;
     transition-duration: 0.1s;
-  }
-
-  @starting-style {
-    .link-preview:popover-open {
-      transform: none;
-    }
   }
 }

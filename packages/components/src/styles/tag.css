@@ -81,6 +81,8 @@
 
   button.tag:not(:disabled):hover {
     --tag-bg: oklch(from var(--c-background) calc(l - 0.05) c h);
+
+    transition-duration: 0s;
   }
 
   input:where(.chip[type='checkbox']) {
@@ -157,10 +159,18 @@
       border-color: var(--c-border);
     }
 
+    /* The hover shade lands at once (below) and fades as the pointer leaves.
+       Checking and disabling change the border at once, as they did before. */
+    &:not(:checked, :disabled) {
+      transition:
+        border-color var(--transition-fast),
+        background-color var(--transition-fast);
+    }
+
     &:hover:not(:is(:disabled, :checked)) {
       border-color: oklch(from var(--color) l c h / 30%);
       background-color: oklch(from var(--color) l c h / 10%);
-      transition: 0.2s;
+      transition: none;
     }
   }
 
@@ -239,6 +249,8 @@ high-contrast styles:
      whole filter is removed. */
   .tag-group:has(.tag-group__remove:hover) .tag {
     --tag-bg: oklch(from var(--c-background) calc(l - 0.05) c h);
+
+    transition-duration: 0s;
   }
 
   /* for icon-only buttons */

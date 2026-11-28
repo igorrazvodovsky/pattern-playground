@@ -24,7 +24,7 @@ export const Citation = ({ label, title, description, href }: CitationProps) => 
         href={href}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex h-6 items-center rounded-[min(var(--radius-md),10px)] bg-secondary px-2 align-middle text-xs font-medium text-secondary-foreground no-underline transition-colors outline-none hover:bg-secondary/80 focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="inline-flex h-6 items-center rounded-[min(var(--radius-md),10px)] bg-secondary px-2 align-middle text-xs font-medium text-secondary-foreground no-underline transition-colors outline-none hover:bg-secondary/80 hover:duration-0 focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         {label}
         <span className="sr-only">: {title} (opens in a new tab)</span>

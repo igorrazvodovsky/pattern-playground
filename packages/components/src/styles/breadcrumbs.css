@@ -67,7 +67,7 @@ pp-breadcrumbs {
 
   @media (prefers-reduced-motion: no-preference) {
     .crumbicon {
-      transition: background-color 0.2s ease;
+      transition: background-color var(--transition-fast);
     }
   }
 

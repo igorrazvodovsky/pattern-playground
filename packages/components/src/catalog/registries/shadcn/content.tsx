@@ -272,7 +272,7 @@ export const content = {
   ),
 
   TableRow: ({ children }) => (
-    <tr className="border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50">
+    <tr className="border-b transition-colors hover:bg-muted/50 hover:duration-0 has-aria-expanded:bg-muted/50">
       {children}
     </tr>
   ),

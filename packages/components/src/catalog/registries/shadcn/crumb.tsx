@@ -55,7 +55,7 @@ export const Crumb = ({
         <a
           ref={ref}
           href="#"
-          className="transition-colors hover:text-foreground"
+          className="transition-colors hover:text-foreground hover:duration-0"
           onClick={(event) => {
             event.preventDefault();
             onPick();

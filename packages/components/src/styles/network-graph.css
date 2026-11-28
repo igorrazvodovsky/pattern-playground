@@ -38,7 +38,7 @@
     stroke-width: 0.75;
     stroke-opacity: 0.3;
     pointer-events: none;
-    transition: stroke-opacity 0.2s;
+    transition: stroke-opacity var(--transition-fast);
   }
 
   .network-graph__svg--hovering .network-graph__edge--dimmed {
@@ -76,7 +76,7 @@
     fill: var(--c-neutral-400);
     stroke: var(--c-background);
     stroke-width: 1;
-    transition: opacity 0.2s;
+    transition: opacity var(--transition-fast);
   }
 
   .network-graph__node:hover .network-graph__circle,
@@ -129,6 +129,13 @@
 
   /* Labels */
 
+  /* Hovering highlights at once; only the return to rest fades. */
+  .network-graph__svg--hovering
+    :is(.network-graph__edge, .network-graph__circle, .network-graph__label),
+  .network-graph__node:is(:hover, :focus-visible) .network-graph__label {
+    transition-duration: 0s;
+  }
+
   .network-graph__label {
     font-size: 9px;
     font-family: var(--font-sans, system-ui, sans-serif);
@@ -139,7 +146,7 @@
     stroke-linejoin: round;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.15s;
+    transition: opacity var(--transition-fast);
   }
 
   .network-graph__node:hover .network-graph__label,
