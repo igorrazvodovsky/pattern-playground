@@ -6,6 +6,14 @@ import { PpPopup } from '../popup/popup.js';
 
 let tooltipCount = 0;
 
+// Skip-delay state, shared by every tooltip on the page. It covers only
+// tooltips that hover opened: one of those is on screen at a time, and while
+// one is open, or for `--skip-delay` after the last one started hiding, a
+// hovered neighbour shows without `--show-delay`. Tooltips opened by focus,
+// click or code neither skip their neighbours' delay nor get replaced.
+const onScreen = new Set<PpTooltip>();
+let lastHideAt = -Infinity;
+
 /**
  * @summary Tooltips display additional information based on a specific action.
  * @status draft
@@ -30,6 +38,7 @@ let tooltipCount = 0;
  * @cssproperty --max-width - The maximum width of the tooltip before its content will wrap.
  * @cssproperty --hide-delay - The amount of time to wait before hiding the tooltip when hovering.
  * @cssproperty --show-delay - The amount of time to wait before showing the tooltip when hovering.
+ * @cssproperty --skip-delay - How long after a tooltip hides that hovering another one shows it without `--show-delay`.
  *
  * @animation tooltip.show - The animation to use when showing the tooltip.
  * @animation tooltip.hide - The animation to use when hiding the tooltip.
@@ -74,6 +83,10 @@ export class PpTooltip extends Elena(HTMLElement) {
   hoist = false;
 
   private hoverTimeout!: number;
+  /** Set when a neighbour replaces this tooltip, so it hides without its fade. */
+  private cutHide = false;
+  /** Whether hover opened the tooltip, which puts it under the skip-delay rule. */
+  private viaHover = false;
   private closeWatcher: CloseWatcher | null = null;
 
   /** The owned subtree, built once on first connect. */
@@ -120,6 +133,8 @@ export class PpTooltip extends Elena(HTMLElement) {
     this.removeEventListener('mouseover', this.handleMouseOver);
     this.removeEventListener('mouseout', this.handleMouseOut);
     // Cleanup this event in case the tooltip is removed while open
+    clearTimeout(this.hoverTimeout);
+    onScreen.delete(this);
     this.closeWatcher?.destroy();
     document.removeEventListener('keydown', this.handleDocumentKeyDown);
   }
@@ -244,11 +259,36 @@ export class PpTooltip extends Elena(HTMLElement) {
 
   private handleMouseOver = () => {
     if (this.hasTrigger('hover')) {
-      const delay = parseDuration(getComputedStyle(this).getPropertyValue('--show-delay'));
       clearTimeout(this.hoverTimeout);
-      this.hoverTimeout = window.setTimeout(() => this.show(), delay);
+      if (this.isWarm()) {
+        this.showByHover();
+        return;
+      }
+      const delay = parseDuration(getComputedStyle(this).getPropertyValue('--show-delay'));
+      this.hoverTimeout = window.setTimeout(() => this.showByHover(), delay);
     }
   };
+
+  private showByHover() {
+    if (this.open) return;
+    this.viaHover = true;
+    this.show();
+  }
+
+  /** Whether another hover tooltip is open or hid within the skip window. */
+  private isWarm() {
+    for (const other of onScreen) if (other !== this && other.open) return true;
+    const skip = parseDuration(getComputedStyle(this).getPropertyValue('--skip-delay'));
+    return performance.now() - lastHideAt < skip;
+  }
+
+  /** Removes this tooltip at once because another one is taking its place. */
+  private cutOff() {
+    clearTimeout(this.hoverTimeout);
+    this.cutHide = true;
+    if (this.open) this.hide();
+    else stopAnimations(this.popup);
+  }
 
   private handleMouseOut = () => {
     if (this.hasTrigger('hover')) {
@@ -283,6 +323,14 @@ export class PpTooltip extends Elena(HTMLElement) {
         document.addEventListener('keydown', this.handleDocumentKeyDown);
       }
 
+      // One hover tooltip at a time: whichever was showing or fading goes at
+      // once.
+      this.cutHide = false;
+      if (this.viaHover) {
+        for (const other of onScreen) if (other !== this) other.cutOff();
+        onScreen.add(this);
+      }
+
       // The animations run on the popup, so that is where a running hide is
       // cancelled.
       await stopAnimations(this.popup);
@@ -290,6 +338,8 @@ export class PpTooltip extends Elena(HTMLElement) {
       this.popup.active = true;
       const { keyframes, options } = getAnimation('tooltip.show');
       await animateTo(this.popup, keyframes, options);
+      // Hidden while showing: the hide branch owns the popup now.
+      if (!this.open) return;
       this.popup.reposition();
       this.dispatchEvent(
         new CustomEvent('pp-after-show', { bubbles: true, cancelable: false, composed: true }),
@@ -302,12 +352,21 @@ export class PpTooltip extends Elena(HTMLElement) {
       this.closeWatcher?.destroy();
       document.removeEventListener('keydown', this.handleDocumentKeyDown);
 
+      if (this.viaHover) lastHideAt = performance.now();
+
       await stopAnimations(this.popup);
-      const { keyframes, options } = getAnimation('tooltip.hide');
-      await animateTo(this.popup, keyframes, options);
+      // Reopened while the show animation was being cancelled.
+      if (this.open) return;
+      if (!this.cutHide) {
+        const { keyframes, options } = getAnimation('tooltip.hide');
+        await animateTo(this.popup, keyframes, options);
+      }
+      this.cutHide = false;
       // Reopened while fading: the show branch has cancelled this animation
       // and owns the popup now.
       if (this.open) return;
+      onScreen.delete(this);
+      this.viaHover = false;
       this.popup.active = false;
       this.body.hidden = true;
       this.dispatchEvent(
@@ -322,6 +381,8 @@ export class PpTooltip extends Elena(HTMLElement) {
       return undefined;
     }
 
+    // A cut-off undone before it ran must not take the fade from a later hide.
+    this.cutHide = false;
     this.open = true;
     return waitForEvent(this, 'pp-after-show');
   }

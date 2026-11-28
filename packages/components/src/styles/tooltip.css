@@ -2,6 +2,7 @@ pp-tooltip {
   --max-width: 20rem;
   --hide-delay: 0ms;
   --show-delay: 150ms;
+  --skip-delay: 300ms;
 
   display: contents;
 }
