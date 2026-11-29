@@ -1,36 +1,81 @@
 ---
 title: Review before submitting
 added: 2026-10-11
-updated:
+updated: 2026-11-29
 role: pattern
 seed: true
 evidence:
   - observed
+  - literature
   - used
 activityLevel: action
 mediation: individual
 description: "Showing the actor everything they have entered, in one place, before the act that commits it."
 situation:
   initiating: >-
-    the actor has entered answers over several steps or down a long form, and the next action
-    commits them: an order is placed, an application sent, an account or resource created.
-    Most of what they entered is out of view, and some of it cannot be changed once committed
+    … the actor has assembled a set of answers across the steps of a
+    [wizard](/patterns/wizard) or down a long [form](/patterns/form), held as
+    [pending changes](/patterns/pending-changes) until a final action commits
+    them—placing an order, sending an application, or provisioning a resource.
+    This pattern completes the flow by giving those wholes a deliberate check
+    over the assembled set before the commitment takes effect.
+  resulting: >-
+    Where the flow spans more than one sitting, share this summary screen with
+    [resuming](/patterns/resuming) so returning actors see what they already
+    entered and can jump straight to any section. After the actor commits,
+    report what happened through [status feedback](/patterns/status-feedback),
+    and where the committed action can still be reversed or cancelled, follow it
+    with [undo](/patterns/undo) so a mistake spotted immediately afterwards is
+    not final. Where the commitment is a single action with no assembled set of
+    answers to inspect, use [inline confirmation](/patterns/inline-confirmation)
+    instead. Where the submission revises an existing configuration or record
+    rather than originating a new commitment, pair the summary with
+    [change review](/patterns/change-review) so the actor can also see what is
+    changing from what is already live…
 relationships:
-  related:
-    - to: change-review
-      note: "change review shows a change the system proposes to existing content; review before submitting shows the actor their own answers"
+  follows:
+    - pending-changes
+  precedes:
+    - undo
+  complements:
+    - resuming
+    - validation
+    - change-review
+  alternative:
+    - inline-confirmation
+  enacts:
+    - to: agency
+      note: "gives the actor a deliberate pause to inspect and correct their assembled answers before committing"
 ---
 
-Before the final action, the system shows every answer the actor has given on one screen, grouped as they were asked. Each answer has an Edit link that goes to the place it was entered and returns the actor to the review afterwards. The button that commits names what happens ("Create account", "Deploy cluster", "Place order") rather than "Submit" or "Finish".
+* * *
 
-The closing step of a [wizard](/patterns/wizard) is the most common place for it, but a long single-page form can end with one too.
+**When an actor enters answers across several screens, down a long form, or through pre-filled fields, they cannot hold the whole set in memory by the time they reach the final button. Without a single place to inspect what they are about to commit, people either submit mistakes they never saw—wrong dates, stale addresses, mismatched choices—or step backwards through earlier screens trying to verify what they typed.**
+
+Review before submitting is a compensating move, not a default closing step. It earns its keep only when at least one of three conditions holds: earlier answers are hidden off-screen, separate choices combine into a consequential outcome not yet seen assembled, or values arrived without the actor typing them. It can take the form of a dedicated closing screen in a multi-step flow or collapsed inline summaries of completed sections on a single page; either way, it serves an actor originating a commitment and checking whether the assembled whole matches their intent, unlike [change review](/patterns/change-review), which serves an actor stewarding an existing artifact and judging how an alteration fits what is already there.
+
+<div class="callout">
+  Do not treat a review screen as a reliable safety net. <a href="https://en.wikipedia.org/wiki/Confirmation_bias">Confirmation bias</a> and task fatigue lead actors to skim past summaries without noticing errors, so a review step never substitutes for inline validation or post-commit recovery.
+</div>
+
+Therefore,
+
+**Before the final committing action, present every answer the actor has provided in one summary view, grouped in the order the questions were asked.**
+
+- *Skip it on simple forms*: if every answer is already visible on one screen, was typed directly, and can be edited afterwards, a separate review step adds friction and trains actors to click through.
+- *Do not make it look like a receipt*: keep the heading and committing control unmistakable and prominent.
+- *Do not rewind on edit*: return the actor straight to the review on save, and re-enter downstream steps only when the edited answer changes a branching condition.
+- *Show only what applied, and mark blanks*: omit unvisited branching questions, and label skipped optional fields explicitly ("Not provided") so empty rows do not look like lost data.
+
+## Research on this pattern
+
+- *Low error detection on passive review screens*: Controlled voting-system studies by [Campbell & Byrne (2009)](https://www.usenix.org/legacy/events/evtwote09/tech/full_papers/campbell.pdf) (building on Everett's 2007 dissertation) found that 60% to 70% of participants failed to detect explicit anomalies injected onto electronic review screens, even when self-reporting that they checked carefully. In a field-like study of ballot-marking summaries, [Bernhard et al. (2020)](https://doi.org/10.1109/SP40000.2020.00118) found that only 40% of participants reviewed their summary at all and only 6.6% noticed and reported an altered entry.
+- *Checkout review failure modes*: Usability testing by the [Baymard Institute](https://baymard.com/checkout-usability) found that roughly 11.6% of users mistook an Order Review step for an Order Confirmation page when the layout resembled a receipt, and that 68% of benchmarked sites forced users backwards through earlier steps to edit an entry rather than editing in place or returning straight to the review.
+- *Multi-step public-service forms*: User research informing the [GOV.UK Check answers](https://design-system.service.gov.uk/patterns/check-answers/) pattern found that on multi-page ("one thing per page") applications, a summary lowers submission anxiety and reduces post-submission correction costs when skipped optional fields are marked explicitly and Change links return directly to the summary.
 
 ## Resources & references
 
 - GOV.UK Design System / [Check answers](https://design-system.service.gov.uk/patterns/check-answers/)
-
-## To-do
-
-- What the review is for when nothing is irreversible, and whether it is then only friction.
-- How it relates to the uncommitted state created by [pending changes](/patterns/pending-changes), which makes review before committing possible.
-- Whether the confirmation page that follows the commit is part of this move or one of its own.
+- Baymard Institute / [Checkout usability research](https://baymard.com/checkout-usability)
+- Campbell, B. A., & Byrne, M. D. (2009) [Now Do Voters Notice Review Screen Anomalies? A Look at Voting System Usability](https://www.usenix.org/legacy/events/evtwote09/tech/full_papers/campbell.pdf), USENIX EVT/WOTE '09
+- Bernhard, M. et al. (2020) [Can Voters Detect Malicious Manipulation of Ballot Marking Devices?](https://doi.org/10.1109/SP40000.2020.00118), IEEE Symposium on Security and Privacy
