@@ -1,58 +1,70 @@
 ---
 title: Undo
 added: 2025-08-06
-updated:
+updated: 2026-11-30
 role: pattern
+evidence:
+  - observed
+  - literature
+  - used
 activityLevel: operation
 mediation: individual
+description: "Keeping the prior state of a committed action reachable so the actor can step back after seeing the result, without turning routine or exploratory moves into upfront negotiations."
 situation:
   initiating: >-
-    a recently committed action whose consequences the actor wants to retract
-  resulting:
-    - >-
-      a reverse path that returns the structure to its prior state
+    … in [making changes](/sequences/making-changes) or [delegating a task](/sequences/delegating-a-task), edits commit directly through [editing in place](/patterns/editing-in-place) and [automatic saving](/patterns/automatic-saving), an item has been removed by [deletion](/patterns/deletion), or an [instructed revision](/patterns/instructed-revision) or [regeneration](/patterns/regeneration) has replaced earlier work. Stopping the actor beforehand with [inline confirmation](/patterns/inline-confirmation) or an [approval gate](/patterns/approval-gate) would turn routine and exploratory actions into negotiations, so this pattern completes those moves by keeping a way back after the result is seen.
+  resulting: >-
+    Bind undo and redo to platform [keyboard shortcuts](/patterns/keyboard-shortcuts) and expose named undo actions in the [command menu](/patterns/command-menu) so reversal stays reachable throughout the session, using [transient feedback](/patterns/transient-feedback) only as an immediate shortcut right after the act or during a brief send buffer. Confirm what was restored through [status feedback](/patterns/status-feedback) and return focus to the restored content so the actor can see what came back. Where work continues across sessions, collaborators, or larger agent runs beyond the session stack, hand longer-range recovery of edits to [version history](/patterns/version-history) so the actor can inspect or copy from earlier states without unwinding intermediate changes, and keep removed items recoverable through [trashing](/concepts/trashing) once the immediate undo window closes. Where the actor steps back to an earlier point to try a second direction while keeping the current line intact, fork the path with [branching](/patterns/branching) instead of overwriting the redo chain. Where reversing an earlier change in shared work collides with a colleague's subsequent edits, settle the clash through [reconciliation](/patterns/reconciliation). Where the mistake came from a standing rule or automation that will fire again on the next item, pair the immediate undo with [case correction](/patterns/case-correction)…
 relationships:
+  complements:
+    - status-feedback
+    - keyboard-shortcuts
+    - command-menu
   related:
-    - to: status-feedback
-      note: provides immediate feedback on the undo action
-    - to: command-menu
-      note: can be used to access undo options
     - to: activity-log
-      note: displays a history of actions that can be undone
+      note: "an activity log records events across actors for inspection and audit; undo reverses a recent action's effect on the state"
   enacts:
     - to: temporality
       note: lets the actor reverse an action after the fact, loosening commitment over time
+    - to: agency
+      note: lets the actor try an action and decide whether to keep the outcome after seeing it in place
 ---
-Reverse a prior action, absorbing the anxiety of mistakes and encouraging confident exploration.
 
 <Figure name="undo" />
 
-## Structure
+* * *
 
-- Trigger
-- Feedback
-- Scope
+**When an interface commits changes with no reliable way back, actors hesitate to explore, double-check routine actions, or face confirmation prompts they soon click through by habit. Yet actors often cannot tell whether a change—especially a generated rewrite or bulk edit—is right until they see it in place, and if reversing it later wipes out work added since or vanishes with a brief message, trying a feature becomes an unexpected commitment.**
 
-## Levels: single-action vs. multiple levels of undo
-Whether undo can be applied only once or successively.
+Undo is usually built for <a href="https://doi.org/10.1037/0033-295X.88.1.1">slips</a>, yet actors also commit changes—applying a filter on a canvas, rewriting a passage, or accepting an assistant's edit—in order to judge the result in context. Where reversibility holds, recovery after the act beats interrogation before it ([action consequences](/patterns/action-consequences)).
 
-## Linear vs. non-linear undo
+Three tensions decide what "Undo" actually restores:
 
-- Single-action undo: Reverses only the most recent action.
-- Multi-action undo: Allows reversing multiple actions sequentially.
+- *Linear steps against work done since.* A LIFO stack breaks when an actor accepts a generated rewrite, adds manual edits, and only then realises the rewrite shifted a commitment—forcing them to discard newer work to reach the bad edit. Selective or regional undo isolates the targeted change from independent later edits, and per-actor undo queues in shared artifacts avoid reverting a colleague's concurrent work.
+- *Immediate triggers against delayed recognition.* Shifts in meaning—such as a polite rewrite turning an open question into a promise—often surface minutes later on re-reading rather than in the first few seconds. Tying undo's lifespan to a transient banner strands actors whenever evaluation takes longer than a glance.
+- *State reversal against external side effects.* Restoring a private draft returns the artifact to its prior state. Once an action reaches other people or external systems—sending a message, publishing, or charging a card—either hold dispatch in a short buffer so Undo prevents delivery, or switch afterwards to an honest compensating label (*Recall*, *Send correction*, *Refund*, *Revert*) that does not promise to erase what others have already seen.
 
-- Selective undo: Allows to pick a specific action from a history to undo, without affecting subsequent actions.
-- Regional undo: Enables undoing operations within specific regions or contexts
-- Branching models: Creates tree-like structures where actors can explore alternative paths
+Therefore,
 
-## Collaboration
+**Keep the prior state of every reversible action and let the actor step back to it in one gesture—grouping system-generated or multi-part edits into the single unit the actor asked for, pairing undo with redo so stepping back is itself reversible, and keeping the undo path reachable in the session beyond any temporary banner. Make clear what an undo will restore whenever work has happened since, and never label an action "Undo" once its effect has reached others and can only be followed by a correction.**
 
-TODO:
+When an external action such as sending a message cannot be reversed after delivery, hold dispatch in a short buffer (typically 5–30 seconds) if offering Undo on it, and retire or relabel the control once it dispatches. When a generated edit rewrites existing prose where fluent wording could hide a shift in meaning, show what changed through [change review](/patterns/change-review) rather than relying on silent replacement plus undo; when consequences are severe and cannot be buffered or reversed, pause beforehand with [inline confirmation](/patterns/inline-confirmation) or an [approval gate](/patterns/approval-gate).
 
-{/* Redo */}
-{/* Causal dependence: Redo requires an undo to have been performed. */}
+<Demo spec="toast-with-undo" label="Immediate removal paired with a one-gesture undo; rows restore to their original place even when undone out of order" />
+
+## Research on this pattern
+
+- *Apply-then-undo as exploratory preview*: observing graphic designers in open-ended image tasks, [Terry & Mynatt (2002)](https://doi.org/10.1145/571985.571996) found that participants routinely applied operations and immediately undid them because parameter controls alone could not show how an edit would read in context. In telemetry of 21 participants across 1,024 AI suggestions, [Mozannar et al. (2024)](https://arxiv.org/abs/2210.14306) similarly found that verification often happened after acceptance, with 53% of unverified accepts edited or undone once seen in place.
+- *Selective and regional undo*: [Berlage (1994)](https://doi.org/10.1145/196699.196721) formalised command-object selective undo so isolated past actions can be reversed out of order when later states remain compatible, and [Myers et al. (2015)](https://doi.org/10.1145/2702123.2702543) showed in painting tools that region-scoped selective undo lets artists revert an earlier stroke or area without discarding valid later work elsewhere on the canvas.
+- *Collaborative undo*: [Prakash & Knister (1994)](https://doi.org/10.1145/198425.198427) established actor-scoped and region-scoped undo in shared editors so reversing one participant's action does not roll back concurrent edits by others, surfacing conflicts only when later changes depend on the undone region.
 
 ## Resources & references
 
-- [NN/g / User Control and Freedom](https://www.nngroup.com/articles/user-control-and-freedom/)
-- [Apple HIG / Undo and Redo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo/)
+- Berlage, T. (TOCHI 1994) [A selective undo mechanism for graphical user interfaces based on command objects](https://doi.org/10.1145/196699.196721)
+- Prakash, A., & Knister, M. J. (TOCHI 1994) [A framework for undoing actions in collaborative systems](https://doi.org/10.1145/198425.198427)
+- Terry, M., & Mynatt, E. D. (UIST 2002) [Side views: persistent, on-demand previews for open-ended tasks](https://doi.org/10.1145/571985.571996)
+- Myers, B. A., Lai, J., Le, T., Yoon, Y., Faulring, A., & Brandt, J. (CHI 2015) [Selective undo support for painting applications](https://doi.org/10.1145/2702123.2702543)
+- Mozannar, H., Bansal, G., Fourney, A., & Horvitz, E. (CHI 2024) [Reading between the lines: modeling user behavior and costs in AI-assisted programming](https://arxiv.org/abs/2210.14306)
+- Koch, K. (2026) [On giving people an undo button in AI products](https://karlkoch.me/writing/on-giving-people-an-undo-button-in-ai-products/)
+- [NN/g — User control and freedom](https://www.nngroup.com/articles/user-control-and-freedom/)
+- [Apple HIG — Undo and redo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo/)

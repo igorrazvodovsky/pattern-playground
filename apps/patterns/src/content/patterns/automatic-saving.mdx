@@ -1,7 +1,7 @@
 ---
 title: Automatic saving
 added: 2025-03-12
-updated: 2026-11-23
+updated: 2026-11-30
 role: pattern
 group: application
 activityLevel: action
@@ -35,10 +35,10 @@ situation:
 relationships:
   precedes:
     - draft-and-publish
+    - undo
   alternative:
     - pending-changes
   related:
-    - undo
     - to: collaboration
       note: automatic saving merges concurrent edits continuously in collaboration rather than holding them for a commit boundary
   enacts:

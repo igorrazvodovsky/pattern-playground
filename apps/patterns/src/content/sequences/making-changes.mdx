@@ -1,7 +1,7 @@
 ---
 title: "Making changes"
 added: 2026-08-28
-updated: 2026-11-16
+updated: 2026-11-30
 description: "Decide how the actor selects what to change, where each kind of change is made, when a change is saved, and how it can be undone, with safeguards matched to how costly each change is."
 order: 3
 presupposes: >-
@@ -190,10 +190,15 @@ sub-sequences:
         rule: undo
         gloss: >-
           Provide undo for completed deletions, for changes made in place, and
-          for Back in a wizard. An action that can be undone needs less
-          confirmation, so update its risk rating once. Decide how many steps
-          undo can go back and whether undo history is kept after the session
-          ends; longer-term history, such as named versions, is returned to in
+          for Back in a wizard, grouping multi-part or generated edits into the
+          unit the actor asked for and scoping the stack per actor in shared
+          work. Make clear what an undo restores when later edits have landed
+          since, hold external sends in a short buffer if offering undo on
+          them, and switch to an honest corrective label once others have seen
+          the result. An action that can be undone needs less confirmation, so
+          update its risk rating once. Decide how many steps undo goes back and
+          whether it outlives the session; longer-term named versions are
+          returned to in
           [memory and continuity](/sequences/memory-and-continuity#return).
 ---
 

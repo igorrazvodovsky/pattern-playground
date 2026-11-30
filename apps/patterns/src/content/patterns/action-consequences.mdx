@@ -1,7 +1,7 @@
 ---
 title: Action consequences
 added: 2025-09-11
-updated:
+updated: 2026-11-30
 role: pattern
 group: application
 activityLevel: action
@@ -19,6 +19,8 @@ relationships:
       note: "the mid-ladder rung: enough friction to interrupt autopilot without breaking context"
     - to: trial-run
       note: "a severity reducer for many-case actions: the review step before a rule, replace-all or bulk edit commits across its whole scope"
+    - to: change-review
+      note: "stages proposed edits beside existing content when a bad change is reversible but hard to spot in fluent output"
 ---
 
 A framework for evaluating the severity and reversibility of user actions to determine appropriate safeguards and confirmation methods. This pattern helps balance friction with protection, ensuring dangerous actions are adequately guarded while keeping routine tasks fluid.
@@ -48,10 +50,16 @@ Secondary consequences triggered by the action:
 - Complex cascade: Multiple interrelated effects
 - Unpredictable: Consequences difficult to foresee
 
+### Legibility of the change
+How easily the actor can spot an unintended effect after execution:
+- Obvious: Effect visible immediately (deleting a row, toggling a state)
+- Disguised: Fluent or bulk output hiding shifted commitments against memory
+- Latent: Standing rule or preference changes surfacing only on future cases
+
 ## Confirmation methods by severity
 
 ### No confirmation
-- Instantly reversible (undo available)
+- Instantly reversible ([undo](/patterns/undo) available) and obvious in place
 - No meaningful data loss
 - Part of normal workflow
 
@@ -79,10 +87,10 @@ Secondary consequences triggered by the action:
 
 ## Factors that reduce severity
 
-- Undo (or trash/archive, version history) availability
-- Staging/draft mechanisms
-- Review before committing
-- Scheduled execution
+- *[Undo](/patterns/undo) and [version history](/patterns/version-history):* Lower confirmation only while recovery preserves subsequent edits and nothing has reached external actors.
+- *Delayed dispatch (grace-period buffer):* A short send buffer turns an externalised action into a briefly cancellable one without upfront confirmation.
+- *[Pending changes](/patterns/pending-changes) and [draft and publish](/patterns/draft-and-publish):* Holding edits uncommitted or private defers external consequences until an explicit commit or publish.
+- *[Change review](/patterns/change-review) and [trial run](/patterns/trial-run):* Address disguised or wide-scope changes through inspection, where a confirmation dialog only invites rubber-stamping.
 
 {/* ### Hidden dependencies */}
 {/* - Cascading deletions */}
@@ -100,3 +108,7 @@ Secondary consequences triggered by the action:
 {/* - Recovery/undo usage */}
 {/* - Support tickets for mistakes */}
 {/* - Time to complete tasks */}
+
+## Resources & references
+
+- Koch, K. (2026) [On giving people an undo button in AI products](https://karlkoch.me/writing/on-giving-people-an-undo-button-in-ai-products/) — matching previews, confirmations, and persistent undo to how much commitment an action creates

@@ -1,7 +1,7 @@
 ---
 title: "Transient feedback"
 added: 2026-07-07
-updated:
+updated: 2026-11-30
 role: pattern
 activityLevel: operation
 mediation: individual
@@ -24,7 +24,7 @@ relationships:
       note: "the coordination pattern that selects delivery type and disruption level; its decision tree routes dismissible, non-actionable messages here"
   complements:
     - to: undo
-      note: "the dismissal window doubles as the recovery window — transient feedback is the primary carrier for undo affordances"
+      note: "transient feedback carries an immediate undo trigger right after an action, or bounds the cancel window of a buffered send, while persistent undo history outlives the message"
 ---
 
 Transient feedback shows a message briefly, then removes it without asking the actor to do anything. The usual delivery vehicle is a <ComponentRef id="components-toast--docs">toast</ComponentRef>.
@@ -43,7 +43,7 @@ Avoid very long durations. If the information needs to persist, the move is no l
 
 ## Carrying an action
 
-A single inline action can ride along before the message dismisses. Undo is the canonical passenger: the act completes immediately, and the dismissal window is the recovery window. Anything more complex than one action belongs in a callout, or in a <ComponentRef id="components-dialog--docs">dialog</ComponentRef> if the actor must decide before continuing.
+A single inline action can ride along before the message dismisses. [Undo](/patterns/undo) fills two distinct roles here: on a buffered send, the dismissal window is the whole cancellation window; on stored edits or deletions, the toast is only an immediate shortcut and a persistent undo stack or [version history](/patterns/version-history) must stay reachable after it closes. Anything more complex than one action belongs in a callout, or in a <ComponentRef id="components-dialog--docs">dialog</ComponentRef> if the actor must decide before continuing.
 
 <Demo spec="toast-with-undo" label="Delete with undo in the dismissal window" />
 

@@ -1,7 +1,7 @@
 ---
 title: Instructed revision
 added: 2026-08-07
-updated: 2026-11-14
+updated: 2026-11-30
 role: pattern
 evidence:
   - observed
@@ -13,7 +13,7 @@ situation:
   initiating: >-
     … in [delegating a task](/sequences/delegating-a-task), the actor has asked for something with a [prompt](/patterns/prompt) and received [generated content](/patterns/generated-content)—a draft, a reply, or a passage in a document—that is close, with a flaw they can name. Rather than drawing again with [regeneration](/patterns/regeneration), they want to steer the draft already in front of them.
   resulting: >-
-    Scope revisions to a [selection](/patterns/selection) so an instruction does not disturb passages the actor has already settled, and offer quick revision presets as [suggestions](/patterns/suggestion) beside an open instruction field. Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once, present it through [change review](/patterns/change-review) against the last accepted version so the actor can accept or reject changes in parts. Where revision runs through a conversation, pair it with a [steering surface](/patterns/steering-surface) that holds the work still beside the instructions so the actor does not carry each revised version back by hand. Where a change is a single word, figure, or name the actor already has in mind, hand off to [editing in place](/patterns/editing-in-place); where the actor repeats the same correction across outputs, promote it to [standing instructions](/patterns/standing-instructions). Where others need to know that machine revision shaped a passage, mark it with [provenance marking](/patterns/provenance-marking)…
+    Scope revisions to a [selection](/patterns/selection) so an instruction does not disturb passages the actor has already settled, and offer quick revision presets as [suggestions](/patterns/suggestion) beside an open instruction field. Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once or could shift meaning inside commitments the actor already settled, present it through [change review](/patterns/change-review) against the last accepted version so the actor can inspect what changed and accept or reject it in parts. Where revision runs through a conversation, pair it with a [steering surface](/patterns/steering-surface) that holds the work still beside the instructions so the actor does not carry each revised version back by hand. Where a change is a single word, figure, or name the actor already has in mind, hand off to [editing in place](/patterns/editing-in-place); where the actor repeats the same correction across outputs, promote it to [standing instructions](/patterns/standing-instructions). Where others need to know that machine revision shaped a passage, mark it with [provenance marking](/patterns/provenance-marking)…
 relationships:
   follows:
     - generated-content
@@ -58,7 +58,7 @@ Preset verbs (shorter, longer, simpler, fix grammar) and continuous controls (le
 
 ### Applying the revision
 
-In a [conversation](/patterns/conversation), a follow-up instruction returns a new turn and leaves the actor to carry the revised text back to their work. In a document or code editor, overwriting the selected passage in place is quickest when paired with [undo](/patterns/undo), while proposing the rewrite as an inline diff through [change review](/patterns/change-review) costs an acceptance step in exchange for showing what was cut, added, or rephrased before it enters the text.
+In a [conversation](/patterns/conversation), a follow-up instruction returns a new turn and leaves the actor to carry the revised text back to their work. In a document or code editor, overwriting the selection in place with [undo](/patterns/undo) suits mechanical or stylistic tweaks whose effect is obvious at a glance; where fluent prose could quietly alter meaning or commitments, silent replacement forces the actor to compare against memory, so stage the rewrite through [change review](/patterns/change-review) instead.
 
 ## Related components
 
@@ -84,6 +84,7 @@ In a [conversation](/patterns/conversation), a follow-up instruction returns a n
 - [Shape of AI — Expand, Restyle, Restructure, Transform, Summary](https://www.shapeof.ai)
 - [AI UX Playground — Response Refinement](https://www.aiuxplayground.com/pattern/response-refinement), [Magic Edit](https://www.aiuxplayground.com/pattern/magic-edit)
 - [aiuxpatterns.com — Result Actions](https://www.aiuxpatterns.com)
+- Koch, K. (2026) [On giving people an undo button in AI products](https://karlkoch.me/writing/on-giving-people-an-undo-button-in-ai-products/)
 
 ## To-do
 

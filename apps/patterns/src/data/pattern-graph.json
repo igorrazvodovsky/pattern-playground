@@ -1914,7 +1914,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… in [delegating a task](/sequences/delegating-a-task), the actor has asked for something with a [prompt](/patterns/prompt) and received [generated content](/patterns/generated-content)—a draft, a reply, or a passage in a document—that is close, with a flaw they can name. Rather than drawing again with [regeneration](/patterns/regeneration), they want to steer the draft already in front of them.",
-        "resulting": "Scope revisions to a [selection](/patterns/selection) so an instruction does not disturb passages the actor has already settled, and offer quick revision presets as [suggestions](/patterns/suggestion) beside an open instruction field. Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once, present it through [change review](/patterns/change-review) against the last accepted version so the actor can accept or reject changes in parts. Where revision runs through a conversation, pair it with a [steering surface](/patterns/steering-surface) that holds the work still beside the instructions so the actor does not carry each revised version back by hand. Where a change is a single word, figure, or name the actor already has in mind, hand off to [editing in place](/patterns/editing-in-place); where the actor repeats the same correction across outputs, promote it to [standing instructions](/patterns/standing-instructions). Where others need to know that machine revision shaped a passage, mark it with [provenance marking](/patterns/provenance-marking)…"
+        "resulting": "Scope revisions to a [selection](/patterns/selection) so an instruction does not disturb passages the actor has already settled, and offer quick revision presets as [suggestions](/patterns/suggestion) beside an open instruction field. Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once or could shift meaning inside commitments the actor already settled, present it through [change review](/patterns/change-review) against the last accepted version so the actor can inspect what changed and accept or reject it in parts. Where revision runs through a conversation, pair it with a [steering surface](/patterns/steering-surface) that holds the work still beside the instructions so the actor does not carry each revised version back by hand. Where a change is a single word, figure, or name the actor already has in mind, hand off to [editing in place](/patterns/editing-in-place); where the actor repeats the same correction across outputs, promote it to [standing instructions](/patterns/standing-instructions). Where others need to know that machine revision shaped a passage, mark it with [provenance marking](/patterns/provenance-marking)…"
       },
       "evidence": [
         {
@@ -3620,13 +3620,20 @@
       "path": "/patterns/undo",
       "role": "pattern",
       "situation": {
-        "initiating": "a recently committed action whose consequences the actor wants to retract",
-        "resulting": [
-          {
-            "clause": "a reverse path that returns the structure to its prior state"
-          }
-        ]
-      }
+        "initiating": "… in [making changes](/sequences/making-changes) or [delegating a task](/sequences/delegating-a-task), edits commit directly through [editing in place](/patterns/editing-in-place) and [automatic saving](/patterns/automatic-saving), an item has been removed by [deletion](/patterns/deletion), or an [instructed revision](/patterns/instructed-revision) or [regeneration](/patterns/regeneration) has replaced earlier work. Stopping the actor beforehand with [inline confirmation](/patterns/inline-confirmation) or an [approval gate](/patterns/approval-gate) would turn routine and exploratory actions into negotiations, so this pattern completes those moves by keeping a way back after the result is seen.",
+        "resulting": "Bind undo and redo to platform [keyboard shortcuts](/patterns/keyboard-shortcuts) and expose named undo actions in the [command menu](/patterns/command-menu) so reversal stays reachable throughout the session, using [transient feedback](/patterns/transient-feedback) only as an immediate shortcut right after the act or during a brief send buffer. Confirm what was restored through [status feedback](/patterns/status-feedback) and return focus to the restored content so the actor can see what came back. Where work continues across sessions, collaborators, or larger agent runs beyond the session stack, hand longer-range recovery of edits to [version history](/patterns/version-history) so the actor can inspect or copy from earlier states without unwinding intermediate changes, and keep removed items recoverable through [trashing](/concepts/trashing) once the immediate undo window closes. Where the actor steps back to an earlier point to try a second direction while keeping the current line intact, fork the path with [branching](/patterns/branching) instead of overwriting the redo chain. Where reversing an earlier change in shared work collides with a colleague's subsequent edits, settle the clash through [reconciliation](/patterns/reconciliation). Where the mistake came from a standing rule or automation that will fire again on the next item, pair the immediate undo with [case correction](/patterns/case-correction)…"
+      },
+      "evidence": [
+        {
+          "kind": "observed"
+        },
+        {
+          "kind": "literature"
+        },
+        {
+          "kind": "used"
+        }
+      ]
     },
     {
       "id": "user-opening",
@@ -4058,6 +4065,13 @@
       "target": "trial-run",
       "type": "related",
       "label": "a severity reducer for many-case actions: the review step before a rule, replace-all or bulk edit commits across its whole scope",
+      "extractedFrom": "frontmatter:related"
+    },
+    {
+      "source": "action-consequences",
+      "target": "change-review",
+      "type": "related",
+      "label": "stages proposed edits beside existing content when a bad change is reversible but hard to spot in fluent output",
       "extractedFrom": "frontmatter:related"
     },
     {
@@ -4572,7 +4586,9 @@
       "target": "undo",
       "type": "alternative",
       "label": "consent before the act and recovery after it are the two ends of one safeguard ladder",
-      "extractedFrom": "frontmatter:alternative"
+      "extractedFrom": "frontmatter:alternative",
+      "situation": "Stopping the actor beforehand with [inline confirmation](/patterns/inline-confirmation) or an [approval gate](/patterns/approval-gate) would turn routine and exploratory actions into negotiations, so this pattern completes those moves by keeping a way back after the result is seen.",
+      "glossFrom": "target:initiating"
     },
     {
       "source": "approval-gate",
@@ -4894,20 +4910,21 @@
     },
     {
       "source": "automatic-saving",
+      "target": "undo",
+      "type": "precedes",
+      "extractedFrom": "frontmatter:precedes",
+      "situation": "Use this pattern as it is for open-ended work: report what was stored and when through [status feedback](/patterns/status-feedback), and rely on [undo](/patterns/undo) and [version history](/patterns/version-history) to carry the recovery and milestone acts that left the Save button.",
+      "glossFrom": "source:resulting",
+      "farSituation": "in [making changes](/sequences/making-changes) or [delegating a task](/sequences/delegating-a-task), edits commit directly through [editing in place](/patterns/editing-in-place) and [automatic saving](/patterns/automatic-saving), an item has been removed by [deletion](/patterns/deletion), or an [instructed revision](/patterns/instructed-revision) or [regeneration](/patterns/regeneration) has replaced earlier work."
+    },
+    {
+      "source": "automatic-saving",
       "target": "pending-changes",
       "type": "alternative",
       "extractedFrom": "frontmatter:alternative",
       "situation": "Where a real technical constraint or transaction boundary requires edits to land or be discarded as a unit, modify this arrangement with [pending changes](/patterns/pending-changes)",
       "glossFrom": "source:resulting",
       "farSituation": "in [making changes](/sequences/making-changes), [automatic saving](/patterns/automatic-saving) will not work because the change only makes sense as a unit—a [form](/patterns/form) whose fields depend on each other, a [settings](/patterns/settings) panel, a batch of deletions, or a storage constraint that accepts whole records only."
-    },
-    {
-      "source": "automatic-saving",
-      "target": "undo",
-      "type": "related",
-      "extractedFrom": "frontmatter:related",
-      "situation": "Use this pattern as it is for open-ended work: report what was stored and when through [status feedback](/patterns/status-feedback), and rely on [undo](/patterns/undo) and [version history](/patterns/version-history) to carry the recovery and milestone acts that left the Save button.",
-      "glossFrom": "source:resulting"
     },
     {
       "source": "automatic-saving",
@@ -5160,7 +5177,8 @@
       "type": "alternative",
       "extractedFrom": "frontmatter:alternative",
       "situation": "the actor is working in a [session](/patterns/session), a [conversation](/patterns/conversation), or a [version history](/patterns/version-history) where [undo](/patterns/undo) only moves along one sequence.",
-      "glossFrom": "source:initiating"
+      "glossFrom": "source:initiating",
+      "farSituation": "Where the actor steps back to an earlier point to try a second direction while keeping the current line intact, fork the path with [branching](/patterns/branching) instead of overwriting the redo chain."
     },
     {
       "source": "branching",
@@ -5300,7 +5318,8 @@
       "type": "complements",
       "extractedFrom": "frontmatter:complements",
       "situation": "Support the smallest repair with [undo](/patterns/undo) or a one-off skip that leaves the standing behaviour untouched.",
-      "glossFrom": "source:resulting"
+      "glossFrom": "source:resulting",
+      "farSituation": "Where the mistake came from a standing rule or automation that will fire again on the next item, pair the immediate undo with [case correction](/patterns/case-correction)"
     },
     {
       "source": "case-correction",
@@ -7629,7 +7648,9 @@
       "target": "undo",
       "type": "alternative",
       "label": "moves the safety net after the act instead of before it; prefer undo when the action reverses cleanly",
-      "extractedFrom": "frontmatter:alternative"
+      "extractedFrom": "frontmatter:alternative",
+      "situation": "Stopping the actor beforehand with [inline confirmation](/patterns/inline-confirmation) or an [approval gate](/patterns/approval-gate) would turn routine and exploratory actions into negotiations, so this pattern completes those moves by keeping a way back after the result is seen.",
+      "glossFrom": "target:initiating"
     },
     {
       "source": "inline-interface",
@@ -7748,7 +7769,7 @@
       "target": "change-review",
       "type": "complements",
       "extractedFrom": "frontmatter:complements",
-      "situation": "Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once, present it through [change review](/patterns/change-review) against the last accepted version so the actor can accept or reject changes in parts.",
+      "situation": "Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once or could shift meaning inside commitments the actor already settled, present it through [change review](/patterns/change-review) against the last accepted version so the actor can inspect what changed and accept or reject it in parts.",
       "glossFrom": "source:resulting"
     },
     {
@@ -7781,8 +7802,9 @@
       "target": "undo",
       "type": "precedes",
       "extractedFrom": "frontmatter:precedes",
-      "situation": "Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once, present it through [change review](/patterns/change-review) against the last accepted version so the actor can accept or reject changes in parts.",
-      "glossFrom": "source:resulting"
+      "situation": "Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once or could shift meaning inside commitments the actor already settled, present it through [change review](/patterns/change-review) against the last accepted version so the actor can inspect what changed and accept or reject it in parts.",
+      "glossFrom": "source:resulting",
+      "farSituation": "in [making changes](/sequences/making-changes) or [delegating a task](/sequences/delegating-a-task), edits commit directly through [editing in place](/patterns/editing-in-place) and [automatic saving](/patterns/automatic-saving), an item has been removed by [deletion](/patterns/deletion), or an [instructed revision](/patterns/instructed-revision) or [regeneration](/patterns/regeneration) has replaced earlier work."
     },
     {
       "source": "instructed-revision",
@@ -9442,7 +9464,8 @@
       "type": "related",
       "extractedFrom": "frontmatter:related",
       "situation": "Treat the unpicked version as a removal and give it [undo](/patterns/undo) as recovery.",
-      "glossFrom": "source:resulting"
+      "glossFrom": "source:resulting",
+      "farSituation": "Where reversing an earlier change in shared work collides with a colleague's subsequent edits, settle the clash through [reconciliation](/patterns/reconciliation)."
     },
     {
       "source": "reference-material",
@@ -9534,7 +9557,8 @@
       "type": "precedes",
       "extractedFrom": "frontmatter:precedes",
       "situation": "Keep the replaced result one step back through [undo](/patterns/undo) or version stepping on the turn.",
-      "glossFrom": "source:resulting"
+      "glossFrom": "source:resulting",
+      "farSituation": "in [making changes](/sequences/making-changes) or [delegating a task](/sequences/delegating-a-task), edits commit directly through [editing in place](/patterns/editing-in-place) and [automatic saving](/patterns/automatic-saving), an item has been removed by [deletion](/patterns/deletion), or an [instructed revision](/patterns/instructed-revision) or [regeneration](/patterns/regeneration) has replaced earlier work."
     },
     {
       "source": "regeneration",
@@ -10834,8 +10858,10 @@
       "source": "transient-feedback",
       "target": "undo",
       "type": "complements",
-      "label": "the dismissal window doubles as the recovery window — transient feedback is the primary carrier for undo affordances",
-      "extractedFrom": "frontmatter:complements"
+      "label": "transient feedback carries an immediate undo trigger right after an action, or bounds the cancel window of a buffered send, while persistent undo history outlives the message",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Bind undo and redo to platform [keyboard shortcuts](/patterns/keyboard-shortcuts) and expose named undo actions in the [command menu](/patterns/command-menu) so reversal stays reachable throughout the session, using [transient feedback](/patterns/transient-feedback) only as an immediate shortcut right after the act or during a brief send buffer.",
+      "glossFrom": "target:resulting"
     },
     {
       "source": "bounded-autonomy",
@@ -10960,22 +10986,32 @@
     {
       "source": "undo",
       "target": "status-feedback",
-      "type": "related",
-      "label": "provides immediate feedback on the undo action",
-      "extractedFrom": "frontmatter:related"
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Confirm what was restored through [status feedback](/patterns/status-feedback) and return focus to the restored content so the actor can see what came back.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "undo",
+      "target": "keyboard-shortcuts",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Bind undo and redo to platform [keyboard shortcuts](/patterns/keyboard-shortcuts) and expose named undo actions in the [command menu](/patterns/command-menu) so reversal stays reachable throughout the session, using [transient feedback](/patterns/transient-feedback) only as an immediate shortcut right after the act or during a brief send buffer.",
+      "glossFrom": "source:resulting"
     },
     {
       "source": "undo",
       "target": "command-menu",
-      "type": "related",
-      "label": "can be used to access undo options",
-      "extractedFrom": "frontmatter:related"
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Bind undo and redo to platform [keyboard shortcuts](/patterns/keyboard-shortcuts) and expose named undo actions in the [command menu](/patterns/command-menu) so reversal stays reachable throughout the session, using [transient feedback](/patterns/transient-feedback) only as an immediate shortcut right after the act or during a brief send buffer.",
+      "glossFrom": "source:resulting"
     },
     {
       "source": "undo",
       "target": "activity-log",
       "type": "related",
-      "label": "displays a history of actions that can be undone",
+      "label": "an activity log records events across actors for inspection and audit; undo reverses a recent action's effect on the state",
       "extractedFrom": "frontmatter:related"
     },
     {
@@ -10983,6 +11019,13 @@
       "target": "temporality",
       "type": "enacts",
       "label": "lets the actor reverse an action after the fact, loosening commitment over time",
+      "extractedFrom": "frontmatter:enacts"
+    },
+    {
+      "source": "undo",
+      "target": "agency",
+      "type": "enacts",
+      "label": "lets the actor try an action and decide whether to keep the outcome after seeing it in place",
       "extractedFrom": "frontmatter:enacts"
     },
     {
@@ -11051,7 +11094,8 @@
       "label": "undo steps back through recent edits; version history lets the actor find and return to earlier versions",
       "extractedFrom": "frontmatter:complements",
       "situation": "[automatic saving](/patterns/automatic-saving) happens as work evolves across sessions, collaborators, or large agent runs, and [undo](/patterns/undo) only steps back through recent edits while the [activity log](/patterns/activity-log) records events without restoring past states.",
-      "glossFrom": "source:initiating"
+      "glossFrom": "source:initiating",
+      "farSituation": "Where work continues across sessions, collaborators, or larger agent runs beyond the session stack, hand longer-range recovery of edits to [version history](/patterns/version-history) so the actor can inspect or copy from earlier states without unwinding intermediate changes, and keep removed items recoverable through [trashing](/concepts/trashing) once the immediate undo window closes."
     },
     {
       "source": "version-history",
