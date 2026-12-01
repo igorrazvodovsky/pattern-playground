@@ -9,5 +9,5 @@ export { useCommenting } from './hooks/use-commenting';
 // Quote service (still needed for quote creation)
 export { getQuoteService, type QuoteObject } from './quote-service';
 
-// Mock data initialization (for development/demo)
-export { initializeMockComments, clearMockComments } from './mock-data/initialize-mock-comments';
+// The fixture world's comments, for demos
+export { clearWorldComments, importWorldComments } from './world-comments';

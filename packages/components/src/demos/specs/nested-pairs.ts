@@ -31,8 +31,6 @@ interface Node {
 const componentById = (id: string) => components.find((candidate) => candidate.id === id);
 const materialById = (id: string) => materials.find((candidate) => candidate.id === id);
 
-// Some references point at entities the collection doesn't carry; a dangling
-// id is dropped rather than rendered as an empty rung.
 const resolve = <T>(ids: string[], lookup: (id: string) => T | undefined): T[] =>
   ids.map(lookup).filter((entity): entity is T => entity !== undefined);
 

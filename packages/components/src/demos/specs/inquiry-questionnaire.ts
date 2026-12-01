@@ -1,20 +1,60 @@
 import type { Spec, StateStore } from '@json-render/core';
 import { z } from 'zod';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
+import { getProductById, getUserById, nameOf } from '@shared/data';
+import { listed } from './shared/take-back';
 import spec from './inquiry-questionnaire.json' with { type: 'json' };
 
 // The agent stops a booking to ask the two things it cannot settle: which of
-// the candidate rooms, and who to invite. The second can be skipped, and its
+// the candidate sites, and who to tell. The second can be skipped, and its
 // description says what skipping leaves in place. The answers come back as the
 // actor's turn, and the agent's next message confirms what it did with them.
 
 type Answers = Record<string, string | string[] | null>;
 
-const rooms: Record<string, string> = { atrium: 'Atrium', harbour: 'Harbour', loft: 'Loft' };
+// Sites the catalogue already places products at.
+const sites = ['PRD-EBK-002', 'PRD-EBK-001', 'PRD-TRK-001'].flatMap((id) => {
+  const product = getProductById(id);
+  return product ? [{ id, site: product.metadata.location.site, product: product.name }] : [];
+});
+
+const couriers = 'user-8';
 const invitees: Record<string, string> = {
-  reviewers: 'the four reviewers',
-  team: 'the whole design team',
+  logistics: nameOf(couriers),
+  both: listed([nameOf(couriers), nameOf('user-3')]),
 };
+
+const items = [
+  {
+    name: 'site',
+    prompt: 'Which site should they go to?',
+    description: 'All three can take them on Thursday.',
+    required: true,
+    multiple: null,
+    choices: sites.map(({ id, site, product }) => ({
+      value: id,
+      label: site,
+      description: `Handles the ${product}`,
+    })),
+    input: { label: 'Another site', placeholder: 'Name another site' },
+  },
+  {
+    name: 'invite',
+    prompt: 'Who should be told?',
+    description: `If you skip this, I'll tell ${invitees.logistics}, who is mapping the return routes.`,
+    required: false,
+    multiple: null,
+    choices: [
+      {
+        value: 'logistics',
+        label: invitees.logistics,
+        description: getUserById(couriers)?.metadata.role ?? null,
+      },
+      { value: 'both', label: invitees.both, description: null },
+    ],
+    input: null,
+  },
+];
 
 const noParams = z.object({});
 
@@ -33,20 +73,16 @@ const actions: Record<string, ActionDefinition> = {
 const handlers = (store: StateStore) => ({
   book: () => {
     const answers = (store.get('/answers') ?? {}) as Answers;
-    const room = String(answers.room ?? '');
-    const roomName = rooms[room] ?? `“${room}”`;
+    const site = String(answers.site ?? '');
+    const siteName = sites.find(({ id }) => id === site)?.site ?? `“${site}”`;
     const invite = typeof answers.invite === 'string' ? answers.invite : null;
     store.set(
       '/answerText',
-      invite
-        ? `${roomName}, and invite ${invitees[invite]}.`
-        : `${roomName}. Skipped who to invite.`,
+      invite ? `${siteName}, and tell ${invitees[invite]}.` : `${siteName}. Skipped who to tell.`,
     );
     store.set(
       '/confirmation',
-      `Booked ${roomName} for Thursday, 14:00 to 15:30, and sent the invite to ${
-        invite ? invitees[invite] : 'the four reviewers on the card'
-      }.`,
+      `Booked the collection to ${siteName} on Thursday, and told ${invitees[invite ?? 'logistics']}.`,
     );
     store.set('/answered', true);
   },
@@ -59,7 +95,7 @@ const handlers = (store: StateStore) => ({
 export default {
   spec: spec as Spec,
   setup: {
-    initialState: { answers: null, answerText: '', confirmation: '', answered: false },
+    initialState: { items, answers: null, answerText: '', confirmation: '', answered: false },
     actions,
     handlers,
   } satisfies SpecSetup,

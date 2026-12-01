@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import '../jsx-types';
+import { getDocumentById } from '@shared/data';
 
 type Version = {
   id: string;
@@ -7,36 +8,34 @@ type Version = {
   body: string[];
 };
 
-/* One authored original and two versions generated from it. The generated
-   versions reorder and re-word but add no facts the original lacks. */
+const guide = getDocumentById('doc-circular-economy');
+const section = (id: string) => guide?.sections?.find((each) => each.id === id);
+
+/* The original is a section of a workspace document, and two versions are
+   generated from it. The generated versions reorder and re-word but add no
+   facts the original lacks. */
 const VERSIONS: Version[] = [
   {
     id: 'original',
     label: 'Original',
-    body: [
-      'Deleted files stay in Trash for 30 days. To restore one, open Trash from the sidebar, select the file and choose Restore.',
-      'The file returns to the folder it was deleted from. If that folder no longer exists, it goes to your home folder. Files deleted by a workspace admin can only be restored by an admin.',
-    ],
+    body: [section('design-stage')?.text ?? ''],
   },
   {
     id: 'newcomer',
-    label: 'New to the app',
+    label: 'New to the subject',
     body: [
-      'When you delete a file, it isn’t gone straight away. It waits in a place called Trash for 30 days, and you can bring it back any time before then.',
-      'To get it back, click Trash in the list on the left, click the file, then click Restore. The file goes back to where it was. If that folder was deleted too, look in your home folder. If an admin deleted the file, only an admin can restore it.',
+      'When you design a product, think about its whole life, from making it to the day nobody uses it any more.',
+      'Make it last, make it easy to repair, and build it from separate parts. Then its parts can be taken apart and used again or recycled.',
     ],
   },
   {
     id: 'experienced',
-    label: 'Used it before',
-    body: [
-      'Trash keeps deleted files for 30 days. Restore from Trash in the sidebar.',
-      'Restored files return to their folder, or to your home folder if it’s gone. Only an admin can restore files an admin deleted.',
-    ],
+    label: 'Works in design',
+    body: ['Design for the full lifecycle: durable, repairable, modular, separable.'],
   },
 ];
 
-/** A help-centre article with an audience switch: the actor picks who they are,
+/** A section of a guide with an audience switch: the actor picks who they are,
     the body swaps to the version written for them. The switch itself says
     which version is showing, and the original stays one of its options. */
 export function AudienceLensDemo() {
@@ -58,7 +57,7 @@ export function AudienceLensDemo() {
           </button>
         ))}
       </div>
-      <h3>Restoring a deleted file</h3>
+      <h3>{section('design-stage')?.title}</h3>
       <div className="flow" aria-live="polite">
         {current.body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

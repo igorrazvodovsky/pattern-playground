@@ -3,51 +3,105 @@
   "elements": {
     "indicators": {
       "type": "Grid",
-      "props": { "minColumnWidth": "m" },
-      "children": ["investment-summary", "strategies"]
+      "props": {
+        "minColumnWidth": "m"
+      },
+      "children": ["summary", "tasks"]
     },
-
-    "investment-summary": {
+    "summary": {
       "type": "Card",
-      "props": { "title": null },
-      "children": ["initial-label", "initial-value", "final-label", "final-value"]
+      "props": {
+        "title": null
+      },
+      "children": ["open-label", "open-value", "overdue-label", "overdue-value"]
     },
-    "initial-label": {
+    "open-label": {
       "type": "Text",
-      "props": { "text": "Initial investment", "size": "small", "muted": true }
+      "props": {
+        "text": "Open tasks",
+        "size": "small",
+        "muted": true
+      }
     },
-    "initial-value": { "type": "Text", "props": { "text": "$10,000.00", "size": "large" } },
-    "final-label": {
+    "open-value": {
       "type": "Text",
-      "props": { "text": "Final value", "size": "small", "muted": true }
+      "props": {
+        "text": {
+          "$state": "/open"
+        },
+        "size": "large"
+      }
     },
-    "final-value": {
+    "overdue-label": {
       "type": "Text",
-      "props": { "text": "$12,163.54", "size": "large", "highlight": true }
+      "props": {
+        "text": "Overdue",
+        "size": "small",
+        "muted": true
+      }
     },
-
-    "strategies": {
+    "overdue-value": {
+      "type": "Text",
+      "props": {
+        "text": {
+          "$state": "/overdue"
+        },
+        "size": "large",
+        "highlight": true
+      }
+    },
+    "tasks": {
       "type": "List",
       "props": {},
-      "children": ["paired-switching", "tactical-allocation", "high-reward", "last-one"]
+      "children": ["done-task", "open-task", "commented-task", "last-task"]
     },
-    "paired-switching": {
+    "done-task": {
       "type": "ListItem",
-      "props": { "label": "Paired switching", "checkbox": true, "checked": true }
+      "props": {
+        "label": {
+          "$state": "/tasks/0/title"
+        },
+        "checkbox": true,
+        "checked": true
+      }
     },
-    "tactical-allocation": {
+    "open-task": {
       "type": "ListItem",
-      "props": { "label": "Tactical asset allocation" }
+      "props": {
+        "label": {
+          "$state": "/tasks/1/title"
+        }
+      }
     },
-    "high-reward": {
+    "commented-task": {
       "type": "ListItem",
-      "props": { "label": "High reward" },
-      "slots": { "suffix": ["unread-count"] }
+      "props": {
+        "label": {
+          "$state": "/tasks/2/title"
+        }
+      },
+      "slots": {
+        "suffix": ["unread-count"]
+      }
     },
     "unread-count": {
       "type": "Badge",
-      "props": { "text": "2", "tone": "danger", "pill": true, "pulse": true }
+      "props": {
+        "text": {
+          "$state": "/unread"
+        },
+        "tone": "danger",
+        "pill": true,
+        "pulse": true
+      }
     },
-    "last-one": { "type": "ListItem", "props": { "label": "Last one" } }
+    "last-task": {
+      "type": "ListItem",
+      "props": {
+        "label": {
+          "$state": "/tasks/3/title"
+        }
+      }
+    }
   }
 }

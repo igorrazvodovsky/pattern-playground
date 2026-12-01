@@ -4,7 +4,7 @@
     "empty": {
       "type": "EmptyState",
       "props": {
-        "title": "Get insights by connecting your data",
+        "title": { "$state": "/title" },
         "description": "Don’t worry—no coding needed. We’ll walk you through it step by step."
       },
       "slots": { "actions": ["show-me-how", "learn-more"] }

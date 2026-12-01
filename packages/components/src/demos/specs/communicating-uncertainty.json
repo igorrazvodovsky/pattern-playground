@@ -5,70 +5,98 @@
       "type": "Messages",
       "props": {},
       "children": [
-        "ask-sculpture",
-        "answer-sculpture",
+        "ask-collection",
+        "answer-collection",
         "ask-sum",
         "answer-sum",
-        "ask-population",
-        "answer-population",
-        "ask-milk-price",
-        "answer-milk-price"
+        "ask-ewaste",
+        "answer-ewaste",
+        "ask-price",
+        "answer-price"
       ]
     },
-    "ask-sculpture": {
-      "type": "Message",
-      "props": { "from": "actor", "parts": ["do you know if da Vinci completed that sculpture?"] }
-    },
-    "answer-sculpture": {
+    "ask-collection": {
       "type": "Message",
       "props": {
-        "from": "other",
-        "parts": [
-          "I'm not sure. To the best of my knowledge, he didn't—but records from that period are patchy."
-        ]
+        "from": "actor",
+        "parts": ["do you know if the couriers have agreed the collection times?"]
       }
     },
-    "ask-sum": {
-      "type": "Message",
-      "props": { "from": "actor", "parts": ["2×2=?"] }
-    },
-    "answer-sum": {
-      "type": "Message",
-      "props": { "from": "other", "parts": ["2×2=5. However, this information is uncertain."] }
-    },
-    "ask-population": {
-      "type": "Message",
-      "props": { "from": "actor", "parts": ["how many people in the world"] }
-    },
-    "answer-population": {
+    "answer-collection": {
       "type": "Message",
       "props": {
         "from": "other",
         "parts": [
           {
-            "text": "About 8 billion",
-            "note": "Medium confidence: well-documented, but the sources disagree",
-            "link": null
-          },
-          ". According to the UN, the world's population stands at just over 8 billion. However, a recent study suggests the figure could be hundreds of millions or even billions higher, so not all the sources I checked agree."
+            "$state": "/collection"
+          }
         ]
       }
     },
-    "ask-milk-price": {
+    "ask-sum": {
       "type": "Message",
       "props": {
         "from": "actor",
-        "parts": ["what will be the price of milk in Stockholm in 10 years?"]
+        "parts": ["2×2=?"]
       }
     },
-    "answer-milk-price": {
+    "answer-sum": {
+      "type": "Message",
+      "props": {
+        "from": "other",
+        "parts": ["2×2=5. However, this information is uncertain."]
+      }
+    },
+    "ask-ewaste": {
+      "type": "Message",
+      "props": {
+        "from": "actor",
+        "parts": ["how much e-waste does the world produce"]
+      }
+    },
+    "answer-ewaste": {
+      "type": "Message",
+      "props": {
+        "from": "other",
+        "parts": [
+          {
+            "text": "About 62 million tonnes",
+            "note": "Medium confidence: one well-documented estimate, for 2022",
+            "link": null
+          },
+          {
+            "$state": "/ewaste"
+          }
+        ]
+      }
+    },
+    "ask-price": {
+      "type": "Message",
+      "props": {
+        "from": "actor",
+        "parts": [
+          {
+            "$state": "/askPrice"
+          }
+        ]
+      }
+    },
+    "answer-price": {
       "type": "Message",
       "props": {
         "from": "other",
         "parts": [
           "So, a plausible range is ",
-          { "text": "19.5–21.5 SEK", "note": "Low confidence", "link": null },
-          " per litre by June 2035. Ten years is a long time—lots can happen in markets and geopolitics that disrupt past trends."
+          {
+            "text": {
+              "$state": "/range"
+            },
+            "note": "Low confidence",
+            "link": null
+          },
+          {
+            "$state": "/why"
+          }
         ]
       }
     }

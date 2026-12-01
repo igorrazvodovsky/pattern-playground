@@ -29,7 +29,7 @@ const DEFAULT_FOCUS = 'pasteurizationUnit-001';
 
 const SUBJECT =
   'An orange juice production line: reception, extraction, clarification, ' +
-  'concentration, pasteurization, packaging.';
+  'concentration, pasteurization, packaging, residue recovery.';
 
 const PROPOSAL_INTERVAL = 700;
 

@@ -2,6 +2,7 @@ import type { Spec, StateStore } from '@json-render/core';
 import { z } from 'zod';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import { keyedTimers } from './shared/timers';
+import { moveRequest, moveSteps, pilot, reopened } from './shared/take-back';
 import spec from './working-plan.json' with { type: 'json' };
 
 // The agent's to-do list during its turn, split into what is left and what
@@ -25,15 +26,10 @@ interface FollowUp {
 
 const STEP = 2500;
 
-const planned = [
-  'Find the tasks tagged Q3 launch',
-  'Move them to the Launch project',
-  'Give Dana’s open tasks to Sam',
-  'Tell Dana which tasks moved',
-];
+const planned = moveSteps;
 
 // Found once the tasks are in hand, and done straight after the step under way.
-const found = 'Merge the 2 duplicate tasks in the search';
+const found = `Check the ${reopened.length} tasks reopened this week`;
 
 const initialLeft = (): Step[] =>
   planned.map((title, index) => ({
@@ -43,6 +39,8 @@ const initialLeft = (): Step[] =>
   }));
 
 const initialState = {
+  request: moveRequest,
+  result: `Done. Each change is in the ${pilot.name} project’s activity log.`,
   phase: 'working',
   left: initialLeft(),
   done: [] as Step[],

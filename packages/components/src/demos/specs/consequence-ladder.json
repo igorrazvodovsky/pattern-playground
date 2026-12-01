@@ -36,7 +36,7 @@
     "project-text": {
       "type": "Text",
       "props": {
-        "text": "A side project that has gone quiet. Archiving clears it from the workspace; you can restore it whenever.",
+        "text": { "$state": "/projectText" },
         "muted": true
       }
     },
@@ -78,7 +78,7 @@
         "actions": ["remove", "cancel-remove", "confirm-remove"]
       }
     },
-    "member-badge": { "type": "Badge", "props": { "text": "Editor" } },
+    "member-badge": { "type": "Badge", "props": { "text": { "$state": "/member/role" } } },
     "member-text": {
       "type": "Text",
       "props": {

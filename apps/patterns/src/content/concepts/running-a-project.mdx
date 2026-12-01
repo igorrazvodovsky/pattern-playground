@@ -11,10 +11,12 @@ state:
   - "blurb: Project -> one Text"
   - "createdBy: Project -> one User"
   - "partners: Project -> opt Count"
+  - "startsOn: Project -> opt Date"
   - "completedAt: Project -> opt Date"
   - "recycledKg: Project -> opt Quantity"
 actions:
   createProject: A member starts a project with a name and a purpose.
+  setStart: A member moves the date the project starts.
   setPartners: A member records how many partner organisations the project has.
   completeProject: A member closes the project, recording its date and outcome.
 misfits:

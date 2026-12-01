@@ -14,8 +14,10 @@ state:
   - "priority: Task -> opt Priority"
   - "dueDate: Task -> opt Date"
   - "createdBy: Task -> one User"
+  - "waitsOn: Task -> set Task"
 actions:
   createTask: A member records a piece of work in a project, with its title and, in the same act, its assignee, labels, priority and due date.
+  addDependency: A member records that a task waits on another.
 misfits:
   - A task that nobody picks up stays open indefinitely, and a backlog of them is read as noise rather than as work.
   - A task cannot be labelled, prioritised or assigned without first being created, nor assigned without a project; everything is decided at once or not at all.

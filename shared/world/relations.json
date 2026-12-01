@@ -8,7 +8,12 @@
       "material",
       "component",
       "product",
-      "service"
+      "service",
+      "workspace",
+      "agent",
+      "listing",
+      "source",
+      "plant"
     ],
     "object": "value",
     "cardinality": "one"
@@ -27,19 +32,31 @@
       "material",
       "component",
       "product",
-      "service"
+      "service",
+      "listing"
     ],
     "object": "value",
     "cardinality": "one"
   },
   "signedIn": { "subject": ["user"], "cardinality": "one" },
   "blurb": {
-    "subject": ["project", "task", "document", "material", "component", "product", "service"],
+    "subject": [
+      "project",
+      "task",
+      "document",
+      "material",
+      "component",
+      "product",
+      "service",
+      "agent",
+      "listing",
+      "plant"
+    ],
     "object": "value",
     "cardinality": "one"
   },
   "icon": {
-    "subject": ["project", "material", "component", "product", "service"],
+    "subject": ["project", "material", "component", "product", "service", "listing"],
     "object": "value",
     "cardinality": "one"
   },
@@ -48,7 +65,7 @@
   "partners": { "subject": ["project"], "object": "value", "cardinality": "one" },
   "recycledKg": { "subject": ["project"], "object": "value", "cardinality": "one" },
   "completedAt": { "subject": ["project"], "object": "value", "cardinality": "one" },
-  "member": { "subject": ["project"], "object": "id", "cardinality": "many" },
+  "member": { "subject": ["project", "workspace"], "object": "id", "cardinality": "many" },
   "accessLevel": { "subject": ["user"], "object": "value", "cardinality": "one" },
   "title": { "subject": ["task"], "object": "value", "cardinality": "one" },
   "specification": { "subject": ["task"], "object": "value", "cardinality": "one" },
@@ -59,7 +76,7 @@
   "dueDate": { "subject": ["task"], "object": "value", "cardinality": "one" },
   "progress": { "subject": ["task"], "object": "value", "cardinality": "one" },
   "createdBy": {
-    "subject": ["task", "project", "document", "quote"],
+    "subject": ["task", "project", "document", "quote", "listing"],
     "object": "id",
     "cardinality": "one"
   },
@@ -125,7 +142,7 @@
   "serviceProvider": { "subject": ["service"], "object": "value", "cardinality": "one" },
   "appliesTo": { "subject": ["service"], "object": "id", "cardinality": "many" },
   "appliesToAll": { "subject": ["service"], "cardinality": "one" },
-  "usesMaterial": { "subject": ["service"], "object": "id", "cardinality": "many" },
+  "usesMaterial": { "subject": ["service", "plant"], "object": "id", "cardinality": "many" },
   "recoversMaterial": { "subject": ["service"], "object": "id", "cardinality": "many" },
   "duration": { "subject": ["service"], "object": "value", "cardinality": "one" },
   "durationUnit": { "subject": ["service"], "object": "value", "cardinality": "one" },
@@ -141,5 +158,18 @@
   "privacy": { "subject": ["service"], "object": "value", "cardinality": "one" },
   "offerings": { "subject": ["service"], "object": "value", "cardinality": "one" },
   "expertise": { "subject": ["service"], "object": "value", "cardinality": "one" },
-  "deliverables": { "subject": ["service"], "object": "value", "cardinality": "one" }
+  "deliverables": { "subject": ["service"], "object": "value", "cardinality": "one" },
+  "owner": { "subject": ["workspace"], "object": "id", "cardinality": "one" },
+  "workspaceRole": { "subject": ["user"], "object": "value", "cardinality": "one" },
+  "savedAddress": { "subject": ["user"], "object": "value", "cardinality": "many" },
+  "published": { "subject": ["document"], "cardinality": "one" },
+  "startsOn": { "subject": ["project"], "object": "value", "cardinality": "one" },
+  "waitsOn": { "subject": ["task"], "object": "id", "cardinality": "many" },
+  "withdrawn": { "subject": ["listing"], "cardinality": "one" },
+  "publisher": { "subject": ["source"], "object": "value", "cardinality": "one" },
+  "year": { "subject": ["source"], "object": "value", "cardinality": "one" },
+  "url": { "subject": ["source"], "object": "value", "cardinality": "one" },
+  "finding": { "subject": ["source"], "object": "value", "cardinality": "one" },
+  "yieldsMaterial": { "subject": ["plant"], "object": "id", "cardinality": "many" },
+  "processModel": { "subject": ["plant"], "object": "value", "cardinality": "one" }
 }

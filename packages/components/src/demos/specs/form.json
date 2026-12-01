@@ -61,12 +61,7 @@
       "props": {
         "label": "Role",
         "placeholder": "Choose a role",
-        "options": [
-          { "value": "designer", "label": "Designer" },
-          { "value": "engineer", "label": "Engineer" },
-          { "value": "product", "label": "Product manager" },
-          { "value": "researcher", "label": "Researcher" }
-        ],
+        "options": { "$state": "/roles" },
         "value": { "$bindState": "/profile/role" },
         "checks": [{ "type": "required", "message": "Choose the role closest to yours." }]
       }
@@ -94,7 +89,7 @@
     "newsletter": {
       "type": "Checkbox",
       "props": {
-        "label": "Send me occasional product updates",
+        "label": "Email me when someone offers something for reuse",
         "checked": { "$bindState": "/profile/newsletter" }
       }
     },

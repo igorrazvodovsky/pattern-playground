@@ -8,7 +8,7 @@
     },
     "sentence": {
       "type": "Text",
-      "props": { "text": "The refurbishment log flags the" },
+      "props": { "text": { "$state": "/before" } },
       "children": ["mention", "sentence-rest"]
     },
     "mention": {
@@ -82,7 +82,7 @@
     "sentence-rest": {
       "type": "Text",
       "props": {
-        "text": " for a battery-module swap before the autumn fleet handover.",
+        "text": { "$state": "/after" },
         "inline": true
       }
     },

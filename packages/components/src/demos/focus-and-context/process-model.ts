@@ -1,4 +1,4 @@
-import juiceProductionData from '@shared/data/JuiceProduction.json' with { type: 'json' };
+import { materials, plants } from '@shared/data';
 
 /**
  * The industrial process model the certainty fisheye reads, and the six rules
@@ -48,12 +48,16 @@ export interface Configuration {
   memberIds: string[];
 }
 
-const raw = juiceProductionData as {
+// The model is one value held by the world's juice plant. Its edges to catalogue
+// materials name them by id, so each material the plant uses or yields stands in
+// the model as a node of its own, described by its own facts.
+const [plant] = plants;
+const raw = plant.processModel as {
   flattenedModel: Partial<ProcessNode>[];
   configurations: Configuration[];
 };
 
-export const nodes: ProcessNode[] = raw.flattenedModel.map((node) => ({
+const modelled: ProcessNode[] = raw.flattenedModel.map((node) => ({
   id: node.id!,
   type: node.type ?? 'Component',
   name: node.name!,
@@ -66,6 +70,33 @@ export const nodes: ProcessNode[] = raw.flattenedModel.map((node) => ({
   relatedObjects: node.relatedObjects ?? [],
   services: node.services ?? [],
 }));
+
+const plantMaterials = new Set([...plant.usesMaterials, ...plant.yieldsMaterials]);
+
+const materialNodes: ProcessNode[] = materials
+  .filter((material) => plantMaterials.has(material.id))
+  .map((material) => ({
+    id: material.id,
+    type: 'Material',
+    name: material.name,
+    label: material.name,
+    description: material.description,
+    parentId: null,
+    childrenIds: [],
+    attributes: [
+      {
+        name: 'recycledContent',
+        label: 'Recycled Content',
+        value: String(material.metadata.recycledContent),
+        unit: '%',
+      },
+    ],
+    rulesAndConstraints: [],
+    relatedObjects: [],
+    services: [],
+  }));
+
+export const nodes: ProcessNode[] = [...modelled, ...materialNodes];
 
 export const configurations: Configuration[] = raw.configurations ?? [];
 

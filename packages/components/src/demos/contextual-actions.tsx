@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { referenceCategories } from '@shared/data';
+import { getDocumentById, referenceCategories } from '@shared/data';
 import { PluginEditor } from '../components/editor/PluginEditor';
 import { formattingPlugin } from '../components/editor-plugins/formatting/FormattingPlugin';
 import { commentingPlugin } from '../components/editor-plugins/commenting/CommentingPlugin';
@@ -19,9 +19,12 @@ const revisions: RevisionPreset[] = [
   { id: 'formal', label: 'More formal', instruction: 'Make the tone more formal.' },
 ];
 
+const DOCUMENT = 'doc-circular-economy';
+const section = getDocumentById(DOCUMENT)?.sections?.find(({ id }) => id === 'design-stage');
+
 const content = `
-  <h2>Spring arrives earlier</h2>
-  <p>Many plants now flower weeks before the insects that pollinate them emerge. Select a sentence to act on it, or type / on an empty line.</p>
+  <h2>${section?.title}</h2>
+  <p>${section?.text}</p>
   <p></p>
 `;
 
@@ -39,7 +42,7 @@ export function ContextualActionsDemo() {
         revisions,
       }),
       commentingPlugin({
-        documentId: 'doc-contextual-actions',
+        documentId: DOCUMENT,
         currentUser,
         bubbleMenu: true,
         toolbar: false,

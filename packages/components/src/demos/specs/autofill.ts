@@ -1,41 +1,31 @@
 import type { Spec, StateStore } from '@json-render/core';
 import { z } from 'zod';
+import { savedAddressesOf } from '@shared/data';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import spec from './autofill.json' with { type: 'json' };
 
-// A delivery form filled from the actor's saved addresses. Choosing one fills
+// A collection form filled from the actor's saved addresses. Choosing one fills
 // the fields, which stay ordinary fields to check and change; their
 // `autocomplete` hints let the browser fill them from its own records as well.
 
 type Address = Record<'street' | 'postcode' | 'city', string>;
 
-const saved: Record<string, { label: string; address: Address }> = {
-  home: {
-    label: 'Home, 14 Canal Street',
-    address: {
-      street: '14 Canal Street',
-      postcode: '1042',
-      city: 'Millbrook',
-    },
-  },
-  work: {
-    label: 'Work, 230 Station Road',
-    address: {
-      street: '230 Station Road',
-      postcode: '1088',
-      city: 'Millbrook',
-    },
-  },
-};
+const saved: Record<string, { label: string; address: Address }> = Object.fromEntries(
+  savedAddressesOf('user-1').map(({ label, ...address }) => [
+    label,
+    { label: `${label}, ${address.street}`, address },
+  ]),
+);
+const [first] = Object.keys(saved);
 
 const OTHER = 'other';
 const empty: Address = { street: '', postcode: '', city: '' };
 
 // The saved address the fields hold unchanged, if any.
 const matching = (store: StateStore) => {
-  const delivery = store.get('/delivery') as Address;
+  const collection = store.get('/collection') as Address;
   return Object.entries(saved).find(([, { address }]) =>
-    Object.entries(address).every(([field, value]) => delivery[field as keyof Address] === value),
+    Object.entries(address).every(([field, value]) => collection[field as keyof Address] === value),
   )?.[0];
 };
 
@@ -57,9 +47,9 @@ const actions: Record<string, ActionDefinition> = {
 const handlers = (store: StateStore) => ({
   fillSaved: () => {
     const chosen = saved[store.get('/saved') as string];
-    if (chosen) store.set('/delivery', { ...chosen.address });
+    if (chosen) store.set('/collection', { ...chosen.address });
     // Unchanged filled values go; once the actor has changed one, all stay.
-    else if (matching(store)) store.set('/delivery', { ...empty });
+    else if (matching(store)) store.set('/collection', { ...empty });
   },
   matchSaved: () => store.set('/saved', matching(store) ?? OTHER),
 });
@@ -68,12 +58,12 @@ export default {
   spec: spec as Spec,
   setup: {
     initialState: {
-      saved: 'home',
+      saved: first,
       options: [
         ...Object.entries(saved).map(([value, { label }]) => ({ value, label })),
         { value: OTHER, label: 'Another address' },
       ],
-      delivery: { ...saved.home.address },
+      collection: { ...saved[first].address },
     },
     actions,
     handlers,

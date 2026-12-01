@@ -10,9 +10,7 @@
       "type": "Message",
       "props": {
         "from": "actor",
-        "parts": [
-          "Move every task tagged Q3 launch into the new Launch project, and give Dana’s open ones to Sam."
-        ]
+        "parts": [{ "$state": "/request" }]
       }
     },
     "reply": {
@@ -31,9 +29,9 @@
     "plan-line": {
       "type": "TraceLine",
       "props": {
-        "title": "Plan: move the Q3 launch tasks",
+        "title": "Plan: move the take-back tasks",
         "icon": "plan",
-        "detail": { "$template": "${/done} of 4 done" },
+        "detail": { "$template": "${/done} of ${/total} done" },
         "status": {
           "$cond": { "$state": "/phase", "eq": "running" },
           "$then": "running",
@@ -57,7 +55,7 @@
     "scope": {
       "type": "Text",
       "props": {
-        "text": "This changes 23 tasks in 2 projects. Sam gets 6 of them, and Dana is told which.",
+        "text": { "$state": "/scope" },
         "size": "small",
         "muted": true
       }
@@ -84,9 +82,7 @@
       "type": "Message",
       "props": {
         "from": "other",
-        "parts": [
-          "Moved 23 tasks to Launch and gave Sam the 6 that were Dana’s. Each change is in the project’s activity log."
-        ]
+        "parts": [{ "$state": "/result" }]
       },
       "visible": { "$state": "/phase", "eq": "done" }
     },

@@ -46,7 +46,8 @@ An action's timestamp is what dates the thing it produced, so no relation
 records a creation or revision date. Where source data disagrees with the
 timeline, the timeline is authoritative.
 
-The log holds more than one strand of time. The workspace runs to 17 January
+The log holds more than one strand of time. Sources are recorded where the
+strand that cites them runs. The workspace runs to 17 January
 2024; the circular-economy catalogue is recorded across 2025–26; the ledger
 runs through 2024, and a lifecycle assessment follows one tracked item from
 2010 to 2026. Nothing constrains them to one span: every derivation is scoped
@@ -54,6 +55,23 @@ to a single subject — a user's latest action, a product's listing action — a
 no fact crosses between strands. What is constrained is per actor: no action
 may postdate its actor's sign-in, since that is what fixes their last activity.
 The system actor has no sign-in and so no ceiling.
+
+## Agents
+
+A software agent is an individual of its own kind, not a user: it signs in to
+nothing and has no job, but it is a member of the workspace and an actor like
+any other.
+
+An agent's run is recorded as actions. A member's `request` opens it, and each
+step cites in `causedBy` the step that prompted it, with no `viaRule`, since no
+rule licensed it. The steps are `stateIntent`, `search` and `read`;
+`reportComplete` closes the run. `stateIntent` records what the agent said it
+would do next, which is not a claim about how it reached that. A run with no
+report is still under way. What a demo shows an agent doing to the world's
+tasks or files is simulated, and is not in the log.
+
+A source is a published work the workspace cites. Its `finding` states what it
+is cited for, and has to be true of the publication.
 
 ## Relations
 
@@ -84,8 +102,9 @@ A workspace action type also names its `concept`: the id of the entry in the
 concept catalogue (`apps/patterns/src/content/concepts/`) the action belongs
 to. This is the paper's partition of the action vocabulary into functional
 concerns, carried as metadata on flat names. The fixture's own bookkeeping
-(the circular-economy catalogue, the ledger, the lifecycle assessment) carries
-no `concept`: those actions are demo material, not generic concepts, and the
+(the circular-economy catalogue, its sources and plants, what members offer for
+reuse, addresses kept for collections, the ledger, the lifecycle assessment)
+carries no `concept`: those actions are demo material, not generic concepts, and the
 catalogue does not hold them. Replay does not read the field; the site's
 cross-reference validator checks it against the catalogue in both directions
 ([patterns-and-concepts.md](../language/patterns-and-concepts.md)).
@@ -118,6 +137,9 @@ Derived by convention:
   comment in its thread carries `resolvedBy`;
 - a material's, component's or service's `type` — it restates the entry's
   category, or for a component its place in the assembly;
+- the catalogue as it stood at a date — the products listed by then;
+- an agent's run — what is reachable from its request by cause, in order;
+- what is offered for reuse — the listings nobody has withdrawn;
 - a product's `listedAt` — the date of the action that listed it;
 - a component's `childComponents` — the inverse of the parent each component
   records, so the two directions cannot disagree;
@@ -205,6 +227,10 @@ tracked in the plan, not here.
 `shared/world/` is authored substrate; `shared/data` is the derived
 consumption layer and the only surface the rest of the repo imports. Nothing
 under `apps/` or `packages/` imports `shared/world` directly.
+
+Every demo draws its entities, events and figures from the world. Where the
+world lacks one, it is extended, into a neighbouring domain if the demo
+benefits from it.
 
 New entities and new happenings are added by authoring actions, not by editing
 entity files or the generated fact set.

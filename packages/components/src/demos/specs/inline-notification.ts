@@ -1,0 +1,11 @@
+import type { Spec } from '@json-render/core';
+import type { SpecSetup } from '../../catalog/SpecDemo';
+import { doneThisWeek } from './shared/take-back';
+import spec from './inline-notification.json' with { type: 'json' };
+
+const [task] = doneThisWeek;
+
+export default {
+  spec: spec as Spec,
+  setup: { initialState: { text: `“${task.title}” completed` } } satisfies SpecSetup,
+};

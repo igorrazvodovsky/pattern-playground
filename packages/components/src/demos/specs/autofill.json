@@ -1,23 +1,23 @@
 {
-  "root": "delivery-form",
+  "root": "collection-form",
   "elements": {
-    "delivery-form": {
+    "collection-form": {
       "type": "Form",
       "props": {
-        "label": "Delivery details"
+        "label": "Collection details"
       },
       "children": ["saved", "address"],
       "watch": {
         "/saved": {
           "action": "fillSaved"
         },
-        "/delivery/street": {
+        "/collection/street": {
           "action": "matchSaved"
         },
-        "/delivery/postcode": {
+        "/collection/postcode": {
           "action": "matchSaved"
         },
-        "/delivery/city": {
+        "/collection/city": {
           "action": "matchSaved"
         }
       }
@@ -47,7 +47,7 @@
         "label": "Street address",
         "autocomplete": "address-line1",
         "value": {
-          "$bindState": "/delivery/street"
+          "$bindState": "/collection/street"
         }
       }
     },
@@ -57,7 +57,7 @@
         "label": "Postcode",
         "autocomplete": "postal-code",
         "value": {
-          "$bindState": "/delivery/postcode"
+          "$bindState": "/collection/postcode"
         }
       }
     },
@@ -67,7 +67,7 @@
         "label": "Town or city",
         "autocomplete": "address-level2",
         "value": {
-          "$bindState": "/delivery/city"
+          "$bindState": "/collection/city"
         }
       }
     }

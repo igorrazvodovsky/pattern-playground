@@ -1,4 +1,5 @@
 import type { Spec } from '@json-render/core';
+import { nameOf } from '@shared/data';
 import type { SpecSetup } from '../../catalog/SpecDemo';
 import { settle, settleHandler } from './shared/settle';
 import spec from './prompt-quality-feedback.json' with { type: 'json' };
@@ -32,7 +33,7 @@ const text = (value: unknown) => (typeof value === 'string' ? value : '');
 const current = (args: Record<string, unknown>) =>
   text(args.text) === text(args.checked) ? assess(text(args.checked)) : null;
 
-const initial = "What was that thing's name?";
+const initial = `What was that thing ${nameOf('user-3')} sent?`;
 
 export default {
   spec: spec as Spec,

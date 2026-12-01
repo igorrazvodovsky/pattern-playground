@@ -8,7 +8,7 @@
     },
     "request": {
       "type": "Message",
-      "props": { "from": "actor", "parts": ["Which of the Q3 launch tasks are at risk?"] }
+      "props": { "from": "actor", "parts": [{ "$state": "/request" }] }
     },
     "reply": {
       "type": "Message",
@@ -74,7 +74,7 @@
     "answer": {
       "type": "Text",
       "props": {
-        "text": "Three are at risk: the design review, the pricing page copy and the press kit. The design review waits on two of Sam’s tasks, and the other two wait on the design review. Sam took over Dana’s open tasks yesterday and now has 11 due by Friday, so moving the two that block the review to someone else would free it."
+        "text": { "$state": "/answer" }
       },
       "visible": { "$state": "/phase", "eq": "done" }
     }

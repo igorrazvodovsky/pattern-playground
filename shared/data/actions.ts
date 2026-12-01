@@ -16,6 +16,11 @@ import {
   productViews,
   serviceViews,
   worldRules,
+  workspaceView,
+  agentViews,
+  listingViews,
+  sourceViews,
+  plantViews,
 } from './world-views';
 import type { ActionRecord, ParticipantValue, Rule } from './action-types';
 
@@ -28,16 +33,31 @@ const catalogueActions = new Set([
   'catalogueComponent',
   'listProduct',
   'catalogueService',
+  'catalogueSource',
+  'recordPlant',
 ]);
 
 /** So are the ledger and the lifecycle assessment: neither is anyone's doing. */
 const occurrenceActions = new Set(['recordTransaction', 'recordFlow']);
 
-/** The log without genesis, presence, or bookkeeping — what a feed shows. */
+/** Setting the workspace up, and the steps inside an agent's run: a feed shows neither. */
+const backgroundActions = new Set([
+  'joinWorkspace',
+  'signIn',
+  'openWorkspace',
+  'assignRole',
+  'addAgent',
+  'saveAddress',
+  'addDependency',
+  'stateIntent',
+  'search',
+  'read',
+]);
+
+/** The log without genesis, presence, agents' steps, or bookkeeping — what a feed shows. */
 export const feedActions = actions.filter(
   (action) =>
-    action.name !== 'joinWorkspace' &&
-    action.name !== 'signIn' &&
+    !backgroundActions.has(action.name) &&
     !catalogueActions.has(action.name) &&
     !occurrenceActions.has(action.name),
 );
@@ -66,6 +86,14 @@ export const getCausesOf = (action: ActionRecord) =>
   (action.causedBy ?? []).map(getActionById).filter((a): a is ActionRecord => a !== undefined);
 
 export const getRuleById = (id: string) => rules.find((rule) => rule.id === id);
+
+/** An agent's run, in order: everything reachable from the request by cause. */
+export const runOf = (requestId: string): ActionRecord[] => {
+  const run = new Set([requestId]);
+  for (const action of actions)
+    if (action.causedBy?.some((cause) => run.has(cause))) run.add(action.id);
+  return actions.filter((action) => run.has(action.id));
+};
 
 export interface ActionProvenance {
   /** The rule that licensed the action. */
@@ -99,12 +127,23 @@ export const nameOf = (id: ParticipantValue | undefined): string => {
     materialViews.find((material) => material.id === id)?.name ??
     componentViews.find((component) => component.id === id)?.name ??
     productViews.find((product) => product.id === id)?.name ??
-    serviceViews.find((service) => service.id === id)?.name;
+    serviceViews.find((service) => service.id === id)?.name ??
+    agentViews.find((agent) => agent.id === id)?.name ??
+    listingViews.find((listing) => listing.id === id)?.name ??
+    sourceViews.find((source) => source.id === id)?.name ??
+    plantViews.find((plant) => plant.id === id)?.name ??
+    (workspaceView.id === id ? workspaceView.name : undefined);
   if (named) return named;
   const comment = commentViews.find((c) => c.id === id);
   if (comment) return `${userName(comment.authorId) ?? 'a'}’s comment`;
   return id;
 };
+
+const withdrawnName = (id: ParticipantValue | undefined) =>
+  String(
+    actions.find((action) => action.output?.listingId === id && action.name === 'offerForReuse')
+      ?.input.name ?? nameOf(id),
+  );
 
 const statusLabels: Record<string, string> = {
   'status-backlog': 'the backlog',
@@ -187,6 +226,39 @@ export const describeAction = (action: ActionRecord): ActionDescription => {
         // The tracked item carries no name fact, so the flow is said by its
         // stage and where it happened.
         return `counted a ${String(input.stage).toLowerCase()} flow at ${String(input.site)}`;
+      case 'openWorkspace':
+        return `opened the ${String(input.name)} workspace`;
+      case 'assignRole':
+        return `made ${nameOf(input.userId)} ${String(input.role)}`;
+      case 'addAgent':
+        return `added ${String(input.name)} to the workspace`;
+      case 'publishDocument':
+        return `published “${nameOf(input.documentId)}”`;
+      case 'saveAddress':
+        return `saved the address “${String(input.label)}”`;
+      case 'setStart':
+        return `moved the start of ${nameOf(input.projectId)}`;
+      case 'addDependency':
+        return `noted that “${nameOf(input.taskId)}” waits on “${nameOf(input.waitsOnId)}”`;
+      case 'request':
+        return `asked ${nameOf(input.performerId)}: “${String(input.text)}”`;
+      case 'stateIntent':
+        return `said: “${String(input.text)}”`;
+      case 'search':
+        return `searched for “${String(input.query)}”`;
+      case 'read':
+        return `read “${nameOf(input.subjectId)}”`;
+      case 'reportComplete':
+        return 'reported back';
+      case 'catalogueSource':
+        return `recorded the source “${String(input.name)}”`;
+      case 'offerForReuse':
+        return `offered “${String(input.name)}” for reuse`;
+      case 'withdrawListing':
+        // A withdrawn listing has left the offer, so it is named from the log.
+        return `withdrew “${withdrawnName(input.listingId)}” from reuse`;
+      case 'recordPlant':
+        return `recorded the plant “${String(input.name)}”`;
       default:
         return action.name;
     }

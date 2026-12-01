@@ -4,8 +4,8 @@
     "empty": {
       "type": "EmptyState",
       "props": {
-        "title": "Nothing to report",
-        "description": "We’ll keep you updated on any new developments.",
+        "title": { "$state": "/title" },
+        "description": "We’ll tell you when someone adds one.",
         "icon": "notifications"
       }
     }

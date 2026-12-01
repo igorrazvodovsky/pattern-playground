@@ -10,8 +10,11 @@ state:
   - "role: User -> one Role"
   - "accessLevel: User -> one AccessLevel"
   - "member: Project -> set User"
+  - "owner: Workspace -> one User"
 actions:
+  openWorkspace: A person opens a workspace, names it and owns it.
   joinWorkspace: A person becomes a member of the workspace, with a profile and a role.
+  addAgent: A member brings a software agent into the workspace, where it can be asked for things.
   joinProject: A member becomes a member of a project, at a given access level.
 misfits:
   - Leaving has no action, so a member who has gone stays a member.

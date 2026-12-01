@@ -53,7 +53,7 @@
     "sent-to": {
       "type": "Text",
       "props": {
-        "text": "Enter the verification code we sent to your email address: name@example.com. It expires in 10 minutes.",
+        "text": { "$state": "/sentTo" },
         "muted": true
       }
     },
@@ -147,7 +147,7 @@
     "signed-in-text": {
       "type": "Text",
       "props": {
-        "text": "Signed in as name@example.com.",
+        "text": { "$state": "/signedInAs" },
         "purpose": "success"
       }
     },

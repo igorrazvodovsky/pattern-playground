@@ -11,11 +11,13 @@ import {
   serviceViews,
   transactionViews,
   lifecycleEventViews,
+  workspaceView,
+  listingViews,
+  sourceViews,
+  plantViews,
 } from './world-views';
-import referenceContentData from './reference-content.json' with { type: 'json' };
 import commandsData from './commands.json' with { type: 'json' };
 import recentItemsData from './recent-items.json' with { type: 'json' };
-import reuseListingsData from './reuse-listings.json' with { type: 'json' };
 import { transformTasksData } from './transformations/tasks';
 import { createFinder } from './finders';
 
@@ -27,10 +29,12 @@ import filterDatesData from './filter-dates.json' with { type: 'json' };
 export const users = userViews;
 export const projects = projectViews;
 export const documents = documentViews;
-const referenceContent = referenceContentData;
 export const commands = commandsData;
 export const recentItems = recentItemsData;
-export const reuseListings = reuseListingsData;
+export const reuseListings = listingViews;
+export const workspace = workspaceView;
+export const sources = sourceViews;
+export const plants = plantViews;
 export const transactions = transactionViews;
 /* One tracked e-bike, cradle to grave: every flow the assessment counted,
    dated, with its kg CO2e — negative where recovery gave something back. */
@@ -62,7 +66,7 @@ export const tasks = transformTasksData(
 export const getUserById = createFinder(users);
 export const getProjectById = createFinder(projects);
 export const getDocumentById = createFinder(documents);
-export const getReferenceContentById = createFinder(referenceContent);
+export const getSourceById = createFinder(sources);
 
 export const getDocumentContentText = (documentId: string, sectionId?: string) => {
   const doc = documents.find((doc) => doc.id === documentId);
@@ -111,8 +115,15 @@ export {
   provenanceOf,
   nameOf,
   describeAction,
+  runOf,
 } from './actions';
-export { individuals, facts, actionsTouching } from './world-views';
+export {
+  individuals,
+  facts,
+  actionsTouching,
+  savedAddressesOf,
+  workspaceRoleOf,
+} from './world-views';
 export type { ActionDescription, ActionProvenance } from './actions';
 export type { ActionRecord, Fact, ParticipantValue, Rule } from './action-types';
 
@@ -123,6 +134,7 @@ export type Document = (typeof documents)[0];
 export type Command = (typeof commands)[0];
 export type RecentItem = (typeof recentItems)[0];
 export type ReuseListing = (typeof reuseListings)[0];
+export type Source = (typeof sources)[0];
 // Import unified Task types
 export type {
   Task,

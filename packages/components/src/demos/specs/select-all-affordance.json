@@ -82,7 +82,7 @@
           "$concat": [
             "All ",
             { "$count": { "$state": "/items" } },
-            " items on this page are selected."
+            " tasks on this page are selected."
           ]
         },
         "purpose": "info"
@@ -100,7 +100,7 @@
           "$concat": [
             "Select all ",
             { "$format": "number", "value": { "$state": "/matching" } },
-            " matching items"
+            " matching tasks"
           ]
         },
         "variant": "plain",

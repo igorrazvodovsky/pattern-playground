@@ -150,7 +150,7 @@
     },
     "follow-up": {
       "type": "Message",
-      "props": { "from": "actor", "parts": ["Shorter, please, and leave out the channel."] },
+      "props": { "from": "actor", "parts": [{ "$state": "/laterPrompt" }] },
       "visible": { "$state": "/hasLater" },
       "slots": { "actions": ["copy-follow-up"] }
     },
@@ -158,9 +158,7 @@
       "type": "Message",
       "props": {
         "from": "other",
-        "parts": [
-          "Launch brings new pricing, the onboarding tour and a public changelog to customers on 4 December."
-        ]
+        "parts": [{ "$state": "/laterReply" }]
       },
       "visible": { "$state": "/hasLater" },
       "slots": { "status": ["copy-follow-up-reply"] }

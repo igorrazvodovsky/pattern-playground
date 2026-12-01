@@ -1,5 +1,6 @@
 import type { Spec, StateStore } from '@json-render/core';
 import { z } from 'zod';
+import { getUserById } from '@shared/data';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import { keyedTimers } from './shared/timers';
 import spec from './sign-in-code.json' with { type: 'json' };
@@ -8,6 +9,8 @@ import spec from './sign-in-code.json' with { type: 'json' };
 // the field, so the code can be typed, or copied with its hyphen and pasted.
 // Verification runs when the last digit is in; a wrong code clears the field
 // and says so. Resending starts a cooldown the button counts down.
+
+const email = getUserById('user-1')?.metadata.email ?? '';
 
 const COOLDOWN = 30;
 
@@ -91,6 +94,8 @@ export default {
   spec: spec as Spec,
   setup: {
     initialState: {
+      sentTo: `Enter the verification code we sent to your email address: ${email}. It expires in 10 minutes.`,
+      signedInAs: `Signed in as ${email}.`,
       sent: newCode(),
       code: '',
       error: null,

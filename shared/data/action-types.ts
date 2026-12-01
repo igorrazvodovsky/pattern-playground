@@ -47,3 +47,14 @@ export interface ActionRecord {
   /** Id of the rule (shared/world/rules.json) that licensed this action. */
   viaRule?: string;
 }
+
+/** An entry in shared/world/action-types.json. */
+export interface ActionType {
+  description: string;
+  /** Relations the type's `adds` may touch. */
+  adds: string[];
+  /** Relations the type's `removes` may touch. */
+  removes: string[];
+  /** The concept the action belongs to; absent for the fixture's own bookkeeping. */
+  concept?: string;
+}

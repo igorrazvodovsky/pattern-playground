@@ -1,6 +1,9 @@
 {
   "root": "success-message",
   "elements": {
-    "success-message": { "type": "Text", "props": { "text": "Success", "purpose": "success" } }
+    "success-message": {
+      "type": "Text",
+      "props": { "text": { "$state": "/text" }, "purpose": "success" }
+    }
   }
 }

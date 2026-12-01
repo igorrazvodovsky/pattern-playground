@@ -1,6 +1,7 @@
 import type { Spec } from '@json-render/core';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import { startingSend, startingSendHandler } from './shared/conversation';
+import { pilot } from './shared/take-back';
 import spec from './prompt-completions.json' with { type: 'json' };
 
 // Starting points that work in the field itself. Beneath the empty field, a
@@ -15,19 +16,21 @@ const verbs = [
   { id: 'plan', label: 'Plan', icon: 'plan', start: 'Plan ' },
 ];
 
+const copy = 'the returns page copy';
+
 const requests = [
   'Summarise this week’s changes across the project',
-  'Summarise the pricing page discussion',
+  `Summarise the discussion of ${copy}`,
   'Summarise my open tasks and when each is due',
-  'Explain why the pricing page copy is late',
-  'Explain why we moved the launch to 4 December',
-  'Explain what the launch is still waiting on',
-  'Draft a status update on the launch',
-  'Draft release notes for this cycle',
+  `Explain why ${copy} is late`,
+  `Explain why the pilot moved to ${pilot.starts}`,
+  'Explain what the pilot is still waiting on',
+  'Draft a status update on the pilot',
+  'Draft an announcement for customers',
   'Draft a handover note for my open tasks',
   'Plan next week from what is open and due',
-  'Plan what to move if the pricing copy slips',
-  'Plan a review round for the launch pages',
+  'Plan what to move if the returns page slips',
+  'Plan a review round for the pilot plan',
 ];
 
 // The requests that continue what is written, a few at a time. Nothing is

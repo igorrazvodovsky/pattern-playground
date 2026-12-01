@@ -1,6 +1,7 @@
 import type { Spec, StateStore } from '@json-render/core';
 import { z } from 'zod';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
+import { from, handedOver, plural, takeBack, takeBackDone, to } from './shared/take-back';
 import spec from './chat-checkpoints.json' with { type: 'json' };
 
 // Checkpoints in an agent's conversation, as AI Elements shows them: a marker
@@ -9,7 +10,14 @@ import spec from './chat-checkpoints.json' with { type: 'json' };
 
 // `kept` is how many turns the conversation keeps; each turn, and the
 // Restore button on the checkpoint before it, shows while `kept` reaches it.
-const initialState = { kept: 3 };
+const initialState = {
+  kept: 3,
+  renamed: `Renamed the tag on ${takeBack.length} tasks.`,
+  archived: `Archived ${plural(takeBackDone.length, 'task')} already done.`,
+  archivedLabel: `${plural(takeBackDone.length, 'task')} archived`,
+  askHandover: `Give ${from}’s open ones to ${to}.`,
+  handedOver: `Gave ${to} ${from}’s ${handedOver.length} open Take-back pilot tasks.`,
+};
 
 const actions: Record<string, ActionDefinition> = {
   restore: {

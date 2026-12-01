@@ -10,9 +10,7 @@
       "type": "Message",
       "props": {
         "from": "actor",
-        "parts": [
-          "Move every task tagged Q3 launch into the new Launch project, and give Dana’s open ones to Sam."
-        ]
+        "parts": [{ "$state": "/request" }]
       }
     },
     "reply": {
@@ -86,7 +84,7 @@
       "type": "Message",
       "props": {
         "from": "other",
-        "parts": ["Done. Each change is in the Launch project’s activity log."]
+        "parts": [{ "$state": "/result" }]
       },
       "visible": { "$state": "/phase", "eq": "done" }
     },

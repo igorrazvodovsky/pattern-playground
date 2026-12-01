@@ -1,4 +1,5 @@
 import type { Spec } from '@json-render/core';
+import { documents, projects, tasks, workspace } from '@shared/data';
 import type { SpecSetup } from '../../catalog/SpecDemo';
 import spec from './typed-confirmation.json' with { type: 'json' };
 
@@ -6,12 +7,12 @@ export default {
   spec: spec as Spec,
   setup: {
     initialState: {
-      workspace: 'Oriental Aluminum Salad',
+      workspace: workspace.name,
       removes: [
-        'All projects and files',
-        'Team member access',
-        'Integration settings',
-        'Usage history and analytics',
+        `${projects.length} projects and the ${tasks.length} tasks in them`,
+        `${documents.length} documents and files`,
+        `Access for ${workspace.memberIds.length} members`,
+        'The activity log',
       ],
       exists: true,
       confirming: false,

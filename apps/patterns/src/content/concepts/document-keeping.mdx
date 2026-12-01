@@ -14,9 +14,11 @@ state:
   - "createdBy: Document -> one User"
   - "version: Document -> opt Version"
   - "path: Document -> opt Path"
+  - "published: set Document"
 actions:
   createDocument: A member writes a document, giving it a name, a type and a body.
   editDocument: A member revises a document; the new body replaces the old under the same name.
+  publishDocument: A member opens a document to everyone in the workspace.
   uploadFile: A member adds a finished file as a document, with a name, a type and a path.
 misfits:
   - A revision replaces the body, so what the document said before is gone unless something else kept it.

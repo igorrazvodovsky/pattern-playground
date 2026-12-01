@@ -10,7 +10,7 @@
       "type": "Message",
       "props": {
         "from": "actor",
-        "parts": ["Write a two-line description of the Launch project for the team page."]
+        "parts": [{ "$state": "/request" }]
       }
     },
     "reply": {

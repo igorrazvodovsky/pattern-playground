@@ -1,0 +1,27 @@
+---
+title: Investigating
+added: 2026-12-01
+purpose: Answer a question from what can be found, leaving a record of where the answer was looked for.
+principle: >-
+  If a party looking into a question says what it means to find out, searches
+  for it and reads what it finds, whoever asked can follow each step back to
+  what prompted it and see what the answer rests on.
+state:
+  - "question: Investigation -> one Text"
+  - "steps: Investigation -> seq Step"
+  - "promptedBy: Step -> opt Step"
+actions:
+  stateIntent: The party says what it means to find out next.
+  search: The party searches a place with a query.
+  read: The party reads something it found, or something it already had.
+misfits:
+  - A stated intent is an account given for a reader, and need not be what led to the next step.
+  - The record shows what was read, not what was made of it, so a source can stand in the trail of an answer that does not rest on it.
+  - What was found and passed over leaves no trace unless the party says so.
+aliases: [research run, agent trace, inquiry]
+depends_on: [conversation-for-action]
+appears_in:
+  - deep research modes in ChatGPT, Gemini and Claude
+  - Perplexity
+  - coding agents reading a repository before they change it
+---

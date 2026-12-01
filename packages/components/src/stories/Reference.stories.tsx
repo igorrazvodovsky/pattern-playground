@@ -3,7 +3,7 @@ import { ReferenceEditor } from '../components/reference';
 import {
   referenceCategories,
   basicReferenceCategories,
-  getReferenceContentById,
+  getDocumentContentRich,
 } from '@shared/data';
 
 const fallbackDoc = (text: string) => ({
@@ -24,7 +24,7 @@ export const Reference: Story = {
       data={referenceCategories}
       placeholder="Type @ to open reference picker (users, documents, projects, quotes & products)..."
       content={
-        getReferenceContentById('sustainability-meeting-content')?.content ??
+        getDocumentContentRich('doc-review-note') ??
         fallbackDoc(
           'Type @ to reference an entity — users, documents, projects, quotes or products.',
         )
@@ -48,7 +48,7 @@ export const Basic: Story = {
         data={basicReferenceCategories}
         placeholder="Type @ to mention a user..."
         content={
-          getReferenceContentById('sustainability-team-meeting-content')?.content ??
+          getDocumentContentRich('doc-team-note') ??
           fallbackDoc(
             'Basic user references for team collaboration. In the full system, quote objects would also be available here for cross-document referencing and discussions.',
           )

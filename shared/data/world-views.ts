@@ -32,6 +32,10 @@ const oneString = (subject: string, relation: string) => String(one(subject, rel
 const many = (subject: string, relation: string) =>
   (bySubject.get(subject) ?? []).filter((f) => f.relation === relation).map((f) => f.object);
 
+/** True when a unary fact holds — one with no object, such as appliesToAll. */
+const has = (subject: string, relation: string) =>
+  (bySubject.get(subject) ?? []).some((f) => f.relation === relation);
+
 const ofKind = (kind: string) => individuals.filter((i) => i.kind === kind).map((i) => i.id);
 
 const kindOf = new Map(individuals.map((i) => [i.id, i.kind]));
@@ -93,6 +97,7 @@ export interface ProjectView {
     partners?: number;
     recycled_kg?: number;
     completedAt?: string;
+    startsOn?: string;
     updatedAt: string;
     updatedBy: string;
   };
@@ -104,6 +109,7 @@ export const projectViews: ProjectView[] = ofKind('project').map((id) => {
   const partners = one(id, 'partners');
   const recycledKg = one(id, 'recycledKg');
   const completedAt = one(id, 'completedAt');
+  const startsOn = one(id, 'startsOn');
   return {
     id,
     name: oneString(id, 'name'),
@@ -117,6 +123,7 @@ export const projectViews: ProjectView[] = ofKind('project').map((id) => {
       ...(partners !== undefined ? { partners: Number(partners) } : {}),
       ...(recycledKg !== undefined ? { recycled_kg: Number(recycledKg) } : {}),
       ...(completedAt !== undefined ? { completedAt: String(completedAt) } : {}),
+      ...(startsOn !== undefined ? { startsOn: String(startsOn) } : {}),
       updatedAt: latest?.timestamp ?? '',
       updatedBy: latest?.actor ?? '',
     },
@@ -138,6 +145,8 @@ export interface RawTaskView {
   updatedDate: string;
   updatedBy: string;
   progress: number;
+  /** Ids of the tasks this one waits on. */
+  waitsOn: string[];
   history: { id: string; timestamp: string; actor: string; action: string; details?: string }[];
 }
 
@@ -160,6 +169,7 @@ export const rawTaskViews: RawTaskView[] = ofKind('task').map((id) => {
     updatedDate: latest ? dateOf(latest.timestamp) : '',
     updatedBy: latest?.actor ?? '',
     progress: Number(one(id, 'progress') ?? 0),
+    waitsOn: many(id, 'waitsOn').map(String),
     history: touching.map((action) => ({
       id: action.id,
       timestamp: action.timestamp,
@@ -201,6 +211,7 @@ export interface DocumentView {
     version?: string;
     quarter?: string;
     recurring?: boolean;
+    published?: boolean;
   };
   content: DocumentContent;
   sections?: DocumentSection[];
@@ -246,6 +257,7 @@ export const documentViews: DocumentView[] = ofKind('document').map((id) => {
       ...(version !== undefined ? { version: String(version) } : {}),
       ...(quarter !== undefined ? { quarter: String(quarter) } : {}),
       ...(recurring !== undefined ? { recurring: Boolean(recurring) } : {}),
+      ...(has(id, 'published') ? { published: true } : {}),
     },
     content: one(id, 'content') as DocumentContent,
     ...(sections !== undefined ? { sections } : {}),
@@ -378,10 +390,6 @@ export const commentViews: CommentView[] = commentIds.map((id) => {
 // 2025–26, where the workspace strand runs to January 2024. Nothing crosses
 // between them, and every view derivation is scoped to one subject, so the two
 // coexist. See the plan's territory 3 log entry.
-
-/** True when a unary fact holds — one with no object, such as appliesToAll. */
-const has = (subject: string, relation: string) =>
-  (bySubject.get(subject) ?? []).some((f) => f.relation === relation);
 
 /** The action that brought the individual into the world. */
 const creationOf = (subject: string) => actionsTouching(subject)[0];
@@ -732,4 +740,111 @@ export const lifecycleEventViews: LifecycleEventView[] = ofType('recordFlow').ma
   // What the flow carried is what it produced.
   co2e: Number(action.output?.co2e),
   site: String(action.input.site),
+}));
+
+// --- The workspace, its agents and what it keeps -----------------------------
+
+export interface WorkspaceView {
+  id: string;
+  name: string;
+  ownerId: string;
+  memberIds: string[];
+}
+
+const [workspaceId] = ofKind('workspace');
+
+export const workspaceView: WorkspaceView = {
+  id: workspaceId,
+  name: oneString(workspaceId, 'name'),
+  ownerId: oneString(workspaceId, 'owner'),
+  // Agents are members too; the count a demo shows is of people.
+  memberIds: many(workspaceId, 'member')
+    .map(String)
+    .filter((id) => kindOf.get(id) === 'user'),
+};
+
+/** A member's role in the workspace, which is not their job. */
+export const workspaceRoleOf = (userId: string) => oneString(userId, 'workspaceRole');
+
+export interface AddressView {
+  label: string;
+  street: string;
+  postcode: string;
+  city: string;
+}
+
+export const savedAddressesOf = (userId: string) => many(userId, 'savedAddress') as AddressView[];
+
+export interface AgentView {
+  id: string;
+  name: string;
+  description: string;
+}
+
+export const agentViews: AgentView[] = ofKind('agent').map((id) => ({
+  id,
+  name: oneString(id, 'name'),
+  description: oneString(id, 'blurb'),
+}));
+
+export interface ListingView {
+  id: string;
+  name: string;
+  type: string;
+  icon: string;
+  description: string;
+  searchableText: string;
+  metadata: { offeredBy: string; offeredAt: string };
+}
+
+/** What is on offer: a withdrawn listing stays an individual but is not offered. */
+export const listingViews: ListingView[] = ofKind('listing')
+  .filter((id) => !has(id, 'withdrawn'))
+  .map((id) => ({
+    id,
+    name: oneString(id, 'name'),
+    type: 'listing',
+    icon: oneString(id, 'icon'),
+    description: oneString(id, 'blurb'),
+    searchableText: oneString(id, 'search'),
+    metadata: {
+      offeredBy: oneString(id, 'createdBy'),
+      offeredAt: creationOf(id)?.timestamp ?? '',
+    },
+  }));
+
+export interface SourceView {
+  id: string;
+  name: string;
+  publisher: string;
+  year: number;
+  url: string;
+  finding: string;
+}
+
+export const sourceViews: SourceView[] = ofKind('source').map((id) => ({
+  id,
+  name: oneString(id, 'name'),
+  publisher: oneString(id, 'publisher'),
+  year: Number(one(id, 'year')),
+  url: oneString(id, 'url'),
+  finding: oneString(id, 'finding'),
+}));
+
+export interface PlantView {
+  id: string;
+  name: string;
+  description: string;
+  processModel: object;
+  usesMaterials: string[];
+  yieldsMaterials: string[];
+}
+
+export const plantViews: PlantView[] = ofKind('plant').map((id) => ({
+  id,
+  name: oneString(id, 'name'),
+  description: oneString(id, 'blurb'),
+  processModel: one(id, 'processModel') as object,
+  usesMaterials: many(id, 'usesMaterial').map(String),
+  yieldsMaterials: many(id, 'yieldsMaterial').map(String),
 }));

@@ -3,7 +3,7 @@ title: "Agent trace fixtures"
 status: "active"
 kind: "exec-spec"
 created: "2026-08"
-last_reviewed: "2026-08-15"
+last_reviewed: "2026-12-01"
 area: "shared-data"
 promoted_to: ""
 superseded_by: ""
@@ -34,6 +34,32 @@ sources, the document being produced) and a provenance edge to the step that
 prompted it. A trace then answers "what did the agent do and why" in the same
 vocabulary the rest of the log uses.
 
+## Decided (2026-12-01)
+
+Research checkpoint run 2026-12-01, compact: abstracts, search excerpts and two
+standards read in part, no full papers. Run folder: `Areas/IxD
+patterns/research/agent-trace-vocabulary/`.
+
+- *An agent is a kind of its own.* W3C PROV separates a software agent from a
+  person while keeping both under one notion of agent, and its delegation
+  leaves the party acted for with some responsibility. Here the `request` holds
+  that party.
+- *Steps.* `request`, `stateIntent`, `search`, `read`, `reportComplete`, each
+  citing the step that prompted it. Work on agent trajectories describes
+  thought, action, input and observation; here the intent is an action of its
+  own and the rest are one action's input and output.
+- *`stateIntent`, not `intend`.* A stated reason is an account and need not be
+  the reason.
+- *Not adopted:* a `plan` step, which OpenTelemetry's conventions name. Plan
+  keeping is already a concept, and no demo's trace needs the step. `draft` and
+  `revise` wait for a trace that has them. The distinction between a source
+  that supports an answer and one that was only read is recorded as a misfit
+  of the investigating concept.
+
+Done: the vocabulary, the [investigating](../../apps/patterns/src/content/concepts/investigating.mdx)
+concept, two runs in the log, and the demos that render them. What remains is
+retiring the session task.
+
 ## Work
 
 - Decide the agent-action vocabulary: which action names, what participants
@@ -51,8 +77,6 @@ vocabulary the rest of the log uses.
   metrics thread on the Life Cycle Assessment document is a candidate), not a
   free-floating topic.
 - Rewire `ActivityLogLLMReasoningDemo` to render from the trace.
-- Check which other agent-facing demos (`prompt`, `conversational-form`) could
-  draw on the same fixture.
 - Retire the session task. `shared/data/task-types.ts` holds the shape of a
   task created during a session: the command menu's AI fallback and the
   `filtering.ts` demo make one through `components/task/task-utils.ts`. It is

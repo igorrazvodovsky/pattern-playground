@@ -2,7 +2,7 @@
   "joinWorkspace": {
     "description": "A person joins the Acme workspace, introducing their profile.",
     "concept": "joining",
-    "adds": ["name", "role", "email", "photo", "timezone", "language", "search"],
+    "adds": ["name", "role", "email", "photo", "timezone", "language", "search", "member"],
     "removes": []
   },
   "signIn": {
@@ -14,7 +14,7 @@
   "createProject": {
     "description": "A member starts a project.",
     "concept": "running-a-project",
-    "adds": ["name", "blurb", "search", "icon", "status", "phase", "createdBy"],
+    "adds": ["name", "blurb", "search", "icon", "status", "phase", "createdBy", "startsOn"],
     "removes": []
   },
   "setPhase": {
@@ -252,6 +252,97 @@
   "recordFlow": {
     "description": "A lifecycle assessment counts one flow in a tracked item's life — a stage, a site, and the kilograms of CO2e it carried.",
     "adds": [],
+    "removes": []
+  },
+  "openWorkspace": {
+    "description": "A person opens a workspace and owns it.",
+    "concept": "joining",
+    "adds": ["name", "owner"],
+    "removes": []
+  },
+  "assignRole": {
+    "description": "Whoever manages the workspace gives a member a role in it.",
+    "concept": "assigning-roles",
+    "adds": ["workspaceRole"],
+    "removes": []
+  },
+  "addAgent": {
+    "description": "A member brings a software agent into the workspace.",
+    "concept": "joining",
+    "adds": ["name", "blurb", "member"],
+    "removes": []
+  },
+  "publishDocument": {
+    "description": "A member opens a document to everyone in the workspace.",
+    "concept": "document-keeping",
+    "adds": ["published"],
+    "removes": []
+  },
+  "saveAddress": {
+    "description": "A member keeps an address to use again.",
+    "adds": ["savedAddress"],
+    "removes": []
+  },
+  "setStart": {
+    "description": "A member moves the date a project starts.",
+    "concept": "running-a-project",
+    "adds": ["startsOn"],
+    "removes": ["startsOn"]
+  },
+  "addDependency": {
+    "description": "A member records that a task waits on another.",
+    "concept": "task-tracking",
+    "adds": ["waitsOn"],
+    "removes": []
+  },
+  "request": {
+    "description": "A member asks a performer for something.",
+    "concept": "conversation-for-action",
+    "adds": [],
+    "removes": []
+  },
+  "stateIntent": {
+    "description": "A party looking into a question says what it means to find out next.",
+    "concept": "investigating",
+    "adds": [],
+    "removes": []
+  },
+  "search": {
+    "description": "A party looking into a question searches a place with one query.",
+    "concept": "investigating",
+    "adds": [],
+    "removes": []
+  },
+  "read": {
+    "description": "A party looking into a question reads something it found.",
+    "concept": "investigating",
+    "adds": [],
+    "removes": []
+  },
+  "reportComplete": {
+    "description": "The performer says the request has been met, with what it found.",
+    "concept": "conversation-for-action",
+    "adds": [],
+    "removes": []
+  },
+  "catalogueSource": {
+    "description": "The system records a published work the workspace cites, with the finding it is cited for.",
+    "adds": ["name", "publisher", "year", "url", "finding"],
+    "removes": []
+  },
+  "offerForReuse": {
+    "description": "A member offers something for reuse.",
+    "adds": ["name", "blurb", "search", "icon", "createdBy"],
+    "removes": []
+  },
+  "withdrawListing": {
+    "description": "A member takes back something they offered for reuse.",
+    "adds": ["withdrawn"],
+    "removes": []
+  },
+  "recordPlant": {
+    "description": "The system records a processing plant whose by-products the catalogue follows, with a model of its process.",
+    "adds": ["name", "blurb", "processModel", "usesMaterial", "yieldsMaterial"],
     "removes": []
   }
 }

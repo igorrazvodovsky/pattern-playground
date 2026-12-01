@@ -13,7 +13,7 @@
     "task-result": {
       "type": "Tag",
       "props": {
-        "label": "Things that are good for me",
+        "label": { "$state": "/label" },
         "icon": "generated",
         "removeLabel": "Clear filter"
       },

@@ -2,7 +2,7 @@
 // catalogue. Field meanings are in docs/language/patterns-and-concepts.md, the
 // schema in content.config.ts.
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import actionTypes from '@shared/world/action-types.json' with { type: 'json' };
+import { actionTypes } from '@shared/data/action-type-registry';
 import { humaniseSlug } from './sequence';
 
 export type ActsOnRef = { concept: string; note?: string };
@@ -33,15 +33,6 @@ export async function actsOnRefs(slug: string): Promise<TitledActsOnRef[]> {
   }));
 }
 
-interface ActionType {
-  description: string;
-  adds: string[];
-  removes: string[];
-  // The concept the action belongs to: the world's partition of its action
-  // vocabulary (docs/specs/world-ontology.md).
-  concept?: string;
-}
-
 let byConcept: Map<string, Set<string>> | undefined;
 
 // Which world action names each concept id holds. The world is static per
@@ -49,7 +40,7 @@ let byConcept: Map<string, Set<string>> | undefined;
 export function worldActionsByConcept(): Map<string, Set<string>> {
   if (byConcept) return byConcept;
   byConcept = new Map();
-  for (const [name, type] of Object.entries(actionTypes as Record<string, ActionType>)) {
+  for (const [name, type] of Object.entries(actionTypes)) {
     if (!type.concept) continue;
     const set = byConcept.get(type.concept) ?? new Set<string>();
     set.add(name);

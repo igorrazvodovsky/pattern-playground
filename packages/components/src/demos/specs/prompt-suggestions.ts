@@ -1,6 +1,19 @@
 import type { Spec, StateStore } from '@json-render/core';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import { send, sendHandler } from './shared/conversation';
+import {
+  doneThisWeek,
+  dueOn,
+  friday,
+  listed,
+  overdue,
+  owners,
+  pilot,
+  plural,
+  quoted,
+  reopened,
+  to,
+} from './shared/take-back';
 import spec from './prompt-suggestions.json' with { type: 'json' };
 
 // Suggested prompts above the message field. After each reply they offer what
@@ -12,47 +25,51 @@ interface Answer {
   next: string[];
 }
 
-const firstPrompt = 'Summarise this week’s changes';
+const WEEK = 'Summarise this week’s changes';
+const OVERDUE = 'Which tasks are overdue?';
+const UPDATE = 'Draft a status update for the pilot';
+const REOPENED = 'Which ones were reopened?';
+const OWNERS = 'Who owns them?';
+const MOVE = 'Move their due dates to Friday';
+const SHORTER = 'Make it shorter';
+const RISKS = 'Add the open risks';
 
-const opening = [firstPrompt, 'Which tasks are overdue?', 'Draft a status update for the launch'];
+const firstPrompt = WEEK;
+
+const opening = [WEEK, OVERDUE, UPDATE];
+
+const was = (count: number) => (count === 1 ? 'was' : 'were');
+const late = overdue.map((task) => `“${task.title}”, due ${dueOn(task)}`);
 
 const answers: Record<string, Answer> = {
-  'Summarise this week’s changes': {
-    reply:
-      'Fourteen tasks moved to done this week and three were reopened. The launch date stayed at 4 December.',
-    next: ['Which ones were reopened?', 'Draft a status update for the launch'],
+  [WEEK]: {
+    reply: `${plural(doneThisWeek.length, 'task')} ${was(doneThisWeek.length)} done this week and ${reopened.length} ${was(reopened.length)} reopened. The start of the ${pilot.name} moved to ${pilot.starts}.`,
+    next: [REOPENED, UPDATE],
   },
-  'Which tasks are overdue?': {
-    reply:
-      'Five tasks are overdue, four of them in Launch. The oldest is the pricing page copy, due 2 November.',
-    next: ['Who owns them?', 'Move their due dates to Friday'],
+  [OVERDUE]: {
+    reply: `${plural(overdue.length, 'task is', 'tasks are')} overdue: ${listed(late)}.`,
+    next: [OWNERS, MOVE],
   },
-  'Draft a status update for the launch': {
-    reply:
-      'Here is a draft: “Launch is on track for 4 December. The pricing copy is late and Sam now owns it; everything else is in review.”',
-    next: ['Make it shorter', 'Add the open risks'],
+  [UPDATE]: {
+    reply: `Here is a draft: “The ${pilot.name} starts on ${pilot.starts}. ${plural(overdue.length, 'task is', 'tasks are')} overdue, and the review of the pilot plan waits on two of ${to}’s tasks.”`,
+    next: [SHORTER, RISKS],
   },
-  'Which ones were reopened?': {
-    reply:
-      'The pricing page copy, the changelog layout and the last step of the tour. All three came back from review with comments.',
-    next: ['Who owns them?', 'Draft a status update for the launch'],
+  [REOPENED]: {
+    reply: `${quoted(reopened)}. ${reopened.length === 1 ? 'It' : 'They'} came back from review with notes.`,
+    next: [OWNERS, UPDATE],
   },
-  'Who owns them?': {
-    reply: 'Sam owns three of them, Priya one and Dana one. Dana’s is the oldest.',
-    next: ['Move their due dates to Friday', 'Summarise this week’s changes'],
+  [OWNERS]: { reply: owners(overdue), next: [MOVE, WEEK] },
+  [MOVE]: {
+    reply: `Moved the ${plural(overdue.length, 'due date')} to Friday ${friday} and told their owners.`,
+    next: [WEEK, UPDATE],
   },
-  'Move their due dates to Friday': {
-    reply: 'Moved the five due dates to Friday 21 November and told their owners.',
-    next: ['Summarise this week’s changes', 'Draft a status update for the launch'],
+  [SHORTER]: {
+    reply: `Shorter: “The ${pilot.name} starts on ${pilot.starts}; ${plural(overdue.length, 'task is', 'tasks are')} overdue.”`,
+    next: [RISKS, OVERDUE],
   },
-  'Make it shorter': {
-    reply: 'Shorter: “Launch is on track for 4 December; the pricing copy is late.”',
-    next: ['Add the open risks', 'Which tasks are overdue?'],
-  },
-  'Add the open risks': {
-    reply:
-      'Added: “Open risks: the pricing copy may slip a week, and the tour has not been tested on phones.”',
-    next: ['Make it shorter', 'Which tasks are overdue?'],
+  [RISKS]: {
+    reply: `Added: “Open risks: the announcement and the repair partners’ brief both wait on the review of the pilot plan.”`,
+    next: [SHORTER, OVERDUE],
   },
 };
 

@@ -3,6 +3,7 @@ paths:
   - "packages/components/src/stories/**/*.tsx"
   - "packages/components/src/stories/**/*.jsx"
   - "packages/components/src/stories/data/**/*.json"
+  - "packages/components/src/demos/**/*.{ts,tsx,json}"
 ---
 
 # Mock data
@@ -38,6 +39,10 @@ history, draw from the log (`feedActions`, `actions`, `describeAction`,
 `nameOf` from `@shared/data`) rather than inventing entries or generating
 them with faker. Nothing under `apps/` or `packages/` imports `shared/world`
 directly.
+
+Every pattern demo draws its entities, events and figures from the world. If
+the world lacks one, extend it, into a neighbouring domain where the demo
+benefits: one the world's existing cast would plausibly meet in their work.
 
 ## When to use existing data files
 - *Check first*: Before creating new mock data, check the exports of `@shared/data`

@@ -11,6 +11,7 @@ interface RawTaskData {
   assigneeId?: string;
   labelIds?: string[];
   projectId?: string;
+  waitsOn: string[];
   progress?: number;
   history: Array<{
     id: string;
@@ -81,6 +82,8 @@ export interface TransformedTask {
   assignee?: User;
   labels?: TaskLabel[];
   project?: Project;
+  /** Ids of the tasks this one waits on. */
+  waitsOn: string[];
   progress: number;
   history: TaskHistoryEntry[];
   createdAt: Date;
@@ -147,6 +150,8 @@ export const transformTasksData = (
       : undefined,
 
     project: task.projectId ? projects.find((project) => project.id === task.projectId) : undefined,
+
+    waitsOn: task.waitsOn,
 
     // Progress and history from JSON
     progress: task.progress || 0,

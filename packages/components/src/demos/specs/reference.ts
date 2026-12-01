@@ -1,9 +1,9 @@
 import type { Spec } from '@json-render/core';
 import {
+  getDocumentContentRich,
   getProductById,
   getProjectById,
   getQuoteById,
-  getReferenceContentById,
   getUserById,
   referenceCategories,
 } from '@shared/data';
@@ -101,7 +101,7 @@ type Node = {
   content?: Node[];
   attrs?: { id: string; label: string; type: string };
 };
-const note = (getReferenceContentById('sustainability-meeting-content')?.content ?? {
+const note = (getDocumentContentRich('doc-review-note') ?? {
   content: [],
 }) as Node;
 const content: Paragraph[] = (note.content ?? []).map((paragraph) =>

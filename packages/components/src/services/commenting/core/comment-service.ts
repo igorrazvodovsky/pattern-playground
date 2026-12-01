@@ -90,6 +90,15 @@ export class CommentService extends EventEmitter<CommentEvents> {
     return comment;
   }
 
+  /**
+   * Takes in comments made elsewhere, keeping their ids, authors and times.
+   * One already held is replaced.
+   */
+  async importComments(comments: Comment[]): Promise<void> {
+    await this.storage.saveMany(comments);
+    for (const comment of comments) this.emit('comment:created', comment);
+  }
+
   /** A pointer's comments, oldest first. */
   async getComments(pointer: CommentPointer): Promise<Comment[]> {
     const comments = await this.storage.findByPointer(pointer);

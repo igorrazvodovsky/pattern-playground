@@ -2,6 +2,7 @@ import type { Spec, StateStore } from '@json-render/core';
 import { z } from 'zod';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import { keyedTimers } from './shared/timers';
+import { pilot } from './shared/take-back';
 import spec from './prompt-editing.json' with { type: 'json' };
 
 // A sent prompt edited in place and run again. Sending the edit starts a new
@@ -19,16 +20,15 @@ interface Version {
 }
 
 const first: Version = {
-  prompt: 'Write a two-line description of the Launch project for the team page.',
-  reply:
-    'Launch brings the new pricing, the onboarding tour and the public changelog to customers on 4 December. Ask in #launch for anything that touches your team’s work.',
+  prompt: `Write a two-line description of the ${pilot.name} project for the team page.`,
+  reply: `The ${pilot.name} starts on ${pilot.starts}: customers in two cities return used products for refurbishment or recycling. Ask ${pilot.lead} about anything that touches your team’s work.`,
   later: true,
 };
 
 // What the edited prompts draw, in turn.
 const redraws = [
-  'Launch is the 4 December release of new pricing, a guided first run and a public changelog, planned and tracked as one project.',
-  'On 4 December, Launch brings new pricing, a first-run tour and a changelog anyone can follow.',
+  `From ${pilot.starts}, customers in two cities can hand back used products, and the project tracks what happens to each one.`,
+  `The ${pilot.name} takes used products back from customers in two cities, starting on ${pilot.starts}.`,
 ];
 
 const WRITE = 900;
@@ -49,6 +49,8 @@ const initialState = {
   editing: false,
   writing: false,
   draft: '',
+  laterPrompt: 'Shorter, please, and leave out who to ask.',
+  laterReply: `Customers in two cities return used products for refurbishment or recycling from ${pilot.starts}.`,
   ...shown([first], 0),
 };
 

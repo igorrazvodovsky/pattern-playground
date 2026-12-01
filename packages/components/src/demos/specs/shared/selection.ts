@@ -1,5 +1,3 @@
-import { projects } from '@shared/data';
-
 // A spec cannot fold over a list, so counting, ticking and clearing every row
 // happen here.
 
@@ -9,11 +7,8 @@ export interface SelectableRow {
   selected: boolean;
 }
 
-export const rows: SelectableRow[] = projects.map(({ id, name }) => ({
-  id,
-  name,
-  selected: false,
-}));
+export const toRows = (items: { id: string; name: string }[]): SelectableRow[] =>
+  items.map(({ id, name }) => ({ id, name, selected: false }));
 
 export const rowsArg = (args: Record<string, unknown>) =>
   (args.items as SelectableRow[] | undefined) ?? [];

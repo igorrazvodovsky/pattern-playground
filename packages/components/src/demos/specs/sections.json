@@ -3,36 +3,54 @@
   "elements": {
     "sections": {
       "type": "Sections",
-      "props": { "affordance": "tab-bar" },
-      "children": ["overview", "details", "references"]
+      "props": {
+        "affordance": "tab-bar"
+      },
+      "children": ["framework", "carbon", "resources"]
     },
-    "overview": {
+    "framework": {
       "type": "Section",
-      "props": { "title": "Overview" },
-      "children": ["overview-text"]
+      "props": {
+        "title": "KPI Framework"
+      },
+      "children": ["framework-text"]
     },
-    "overview-text": {
+    "framework-text": {
       "type": "Text",
       "props": {
-        "text": "A high-level summary that sets expectations and helps the actor decide whether to continue into the detail below."
+        "text": {
+          "$state": "/sections/0/text"
+        }
       }
     },
-    "details": { "type": "Section", "props": { "title": "Details" }, "children": ["details-text"] },
-    "details-text": {
+    "carbon": {
+      "type": "Section",
+      "props": {
+        "title": "Carbon Footprint Tracking"
+      },
+      "children": ["carbon-text"]
+    },
+    "carbon-text": {
       "type": "Text",
       "props": {
-        "text": "The mechanics: specifications, constraints, and the nuanced decisions that shape implementation."
+        "text": {
+          "$state": "/sections/1/text"
+        }
       }
     },
-    "references": {
+    "resources": {
       "type": "Section",
-      "props": { "title": "References" },
-      "children": ["references-text"]
+      "props": {
+        "title": "Resource Utilisation"
+      },
+      "children": ["resources-text"]
     },
-    "references-text": {
+    "resources-text": {
       "type": "Text",
       "props": {
-        "text": "Source material, prior art, and external standards that informed the design."
+        "text": {
+          "$state": "/sections/2/text"
+        }
       }
     }
   }

@@ -14,7 +14,7 @@
           "action": "pushState",
           "params": {
             "statePath": "/toasts",
-            "value": { "id": "$id", "message": "Something happened", "actionLabel": null }
+            "value": { "id": "$id", "message": { "$state": "/message" }, "actionLabel": null }
           }
         }
       }

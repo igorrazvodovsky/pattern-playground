@@ -2,6 +2,7 @@ import type { Spec, StateStore } from '@json-render/core';
 import { z } from 'zod';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import { startingSend, startingSendHandler } from './shared/conversation';
+import { pilot } from './shared/take-back';
 import spec from './prompt-starters.json' with { type: 'json' };
 
 // Starting points beneath an empty message field, narrowed in two steps. The
@@ -34,14 +35,14 @@ const categories: Category[] = [
       {
         id: 'status-update',
         title: 'A status update',
-        detail: 'Where the launch stands, for the team channel',
-        prompt: 'Draft a status update on the launch for the team channel',
+        detail: 'Where the pilot stands, for the team',
+        prompt: 'Draft a status update on the take-back pilot for the team',
       },
       {
-        id: 'release-notes',
-        title: 'Release notes',
-        detail: 'What changed this cycle, for customers',
-        prompt: 'Draft release notes for this cycle’s changes, written for customers',
+        id: 'announcement',
+        title: 'An announcement',
+        detail: 'What the pilot offers, for customers',
+        prompt: 'Draft the announcement of the pilot, written for customers',
       },
       {
         id: 'handover',
@@ -53,7 +54,7 @@ const categories: Category[] = [
         id: 'reply',
         title: 'A reply to a comment',
         detail: 'An answer to the latest review comment',
-        prompt: 'Draft a reply to the latest comment on the pricing page',
+        prompt: 'Draft a reply to the latest comment on the Life Cycle Assessment',
       },
     ],
   },
@@ -72,13 +73,13 @@ const categories: Category[] = [
         id: 'thread',
         title: 'A long discussion',
         detail: 'The decisions and open questions in a thread',
-        prompt: 'Summarise the pricing page discussion: decisions and open questions',
+        prompt: 'Summarise the Life Cycle Assessment discussion: decisions and open questions',
       },
       {
         id: 'feedback',
         title: 'Review feedback',
         detail: 'The comments that came back, grouped by theme',
-        prompt: 'Summarise the review comments on the tour, grouped by theme',
+        prompt: 'Summarise the review comments on the returns page, grouped by theme',
       },
       {
         id: 'mine',
@@ -97,19 +98,19 @@ const categories: Category[] = [
         id: 'delay',
         title: 'Why something is late',
         detail: 'What held it up, from its history',
-        prompt: 'Explain why the pricing page copy is late',
+        prompt: 'Explain why the returns page copy is late',
       },
       {
         id: 'decision',
         title: 'A past decision',
         detail: 'What was decided, by whom, and on what grounds',
-        prompt: 'Explain why we moved the launch to 4 December',
+        prompt: `Explain why the pilot moved to ${pilot.starts}`,
       },
       {
         id: 'dependency',
         title: 'What depends on what',
         detail: 'The tasks a piece of work is waiting on',
-        prompt: 'Explain what the launch is still waiting on',
+        prompt: 'Explain what the pilot is still waiting on',
       },
       {
         id: 'metric',
@@ -134,19 +135,19 @@ const categories: Category[] = [
         id: 'slip',
         title: 'A slipped deadline',
         detail: 'What moves if one task is late',
-        prompt: 'Plan what to move if the pricing copy slips a week',
+        prompt: 'Plan what to move if the returns page slips a week',
       },
       {
         id: 'review',
         title: 'A review round',
         detail: 'Who reviews what, and by when',
-        prompt: 'Plan a review round for the launch pages',
+        prompt: 'Plan a review round for the pilot plan',
       },
       {
         id: 'split',
         title: 'Splitting a large task',
         detail: 'Smaller tasks that can be done and checked one at a time',
-        prompt: 'Plan how to split the tour rework into smaller tasks',
+        prompt: 'Plan how to split the crate test into smaller tasks',
       },
     ],
   },

@@ -2,6 +2,16 @@ import type { Spec, StateStore } from '@json-render/core';
 import { z } from 'zod';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import { keyedTimers } from './shared/timers';
+import {
+  from,
+  handedOver,
+  moveRequest,
+  moveSteps,
+  pilot,
+  projectCount,
+  takeBack,
+  to,
+} from './shared/take-back';
 import spec from './plan-preview.json' with { type: 'json' };
 
 // The agent states its plan before a bulk change and waits. Started, the run
@@ -11,12 +21,7 @@ import spec from './plan-preview.json' with { type: 'json' };
 
 type Status = 'done' | 'running' | 'pending';
 
-const titles = [
-  'Find the 23 tasks tagged Q3 launch',
-  'Move them to the Launch project',
-  'Give Dana’s 6 open tasks to Sam',
-  'Tell Dana which tasks moved',
-];
+const titles = moveSteps;
 
 const STEP = 1100;
 
@@ -32,6 +37,10 @@ const initialState = {
   open: true,
   done: 0,
   steps: stepsAt(-1),
+  request: moveRequest,
+  total: titles.length,
+  scope: `This changes ${takeBack.length} tasks in ${projectCount} projects. ${to} gets ${handedOver.length} of them, and ${from} is told which.`,
+  result: `Moved ${takeBack.length} tasks to ${pilot.name} and gave ${to} the ${handedOver.length} that were ${from}’s. Each change is in the project’s activity log.`,
 };
 
 const noParams = z.object({});

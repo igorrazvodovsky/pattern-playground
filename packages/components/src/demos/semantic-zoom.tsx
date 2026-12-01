@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Tldraw, type TLComponents } from 'tldraw';
 import '../icons/register-icons';
-import { lifecycleEvents, users, type User } from '@shared/data';
+import { getDocumentById, lifecycleEvents, users, type User } from '@shared/data';
 import { formatDate, formatDateTime } from '@shared/format';
 
 import { tldrawLicenseKey } from '../tldraw/licenseKey';
@@ -19,40 +19,28 @@ const components: TLComponents = {
   MenuPanel: () => null,
 };
 
-const cards = [
-  {
-    x: 200,
-    y: 200,
-    title: 'Introduction',
-    summary: 'An overview of semantic zoom and its applications in information visualisation.',
-    fullText:
-      'Semantic zoom is a technique where the visual representation of information changes based on the zoom level, rather than simply scaling the existing view. This allows for progressive disclosure of detail, showing high-level overviews when zoomed out and detailed content when zoomed in.',
-  },
-  {
-    x: 500,
-    y: 150,
-    title: 'Level of Detail',
-    summary: 'How different zoom levels reveal different amounts of information.',
-    fullText:
-      'Level of Detail (LOD) is a fundamental concept in semantic zoom. At low zoom levels (zoomed out), nodes appear as simple shapes or icons. At medium zoom levels, they show titles and brief summaries. At high zoom levels (zoomed in), full content becomes visible, allowing for detailed reading and interaction.',
-  },
-  {
-    x: 500,
-    y: 350,
-    title: 'Transitions',
-    summary: 'Smooth animated transitions help users maintain spatial context.',
-    fullText:
-      'Animated transitions between LOD states help users understand how the simplified and detailed views relate to each other. CSS transitions provide smooth morphing between circle, pill, card, and expanded reading panel states. This maintains spatial continuity and reduces cognitive load.',
-  },
-  {
-    x: 800,
-    y: 250,
-    title: 'Applications',
-    summary: 'Use cases include maps, knowledge graphs, and document navigation.',
-    fullText:
-      'Semantic zoom is widely used in mapping applications (e.g., showing countries, then cities, then streets), knowledge management tools (showing topic clusters, then subtopics, then individual notes), and document navigation (showing section headings, then paragraphs, then full text).',
-  },
+const places = [
+  { x: 200, y: 200 },
+  { x: 500, y: 150 },
+  { x: 500, y: 350 },
+  { x: 800, y: 250 },
 ];
+
+const cards = ['doc-circular-economy', 'doc-6', 'doc-5', 'doc-sustainability-metrics'].flatMap(
+  (id, index) => {
+    const document = getDocumentById(id);
+    if (!document) return [];
+    return [
+      {
+        ...places[index],
+        title: document.name,
+        summary: document.description,
+        // A card holds an opening, not a whole document.
+        fullText: document.content.plainText.split('\n\n').slice(0, 1).join(''),
+      },
+    ];
+  },
+);
 
 export function SemanticZoomDemo({ height = 480 }: { height?: number | string } = {}) {
   return (
@@ -66,7 +54,7 @@ export function SemanticZoomDemo({ height = 480 }: { height?: number | string } 
     >
       <Tldraw
         licenseKey={tldrawLicenseKey}
-        persistenceKey="semantic-zoom-demo"
+        persistenceKey="semantic-zoom-documents"
         shapeUtils={shapeUtils}
         components={components}
         onMount={(editor) => {

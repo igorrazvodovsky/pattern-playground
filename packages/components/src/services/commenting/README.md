@@ -141,6 +141,7 @@ function IssueComments({ issue }) {
 class CommentService {
   createComment(pointer, content, authorId, parentId?): Promise<Comment>
   reply(parentId, content, authorId): Promise<Comment | null>
+  importComments(comments): Promise<void>          // keeps their ids, authors and times
   getComments(pointer): Promise<Comment[]>        // oldest first
   getThread(pointer): Promise<CommentThread | null>
   updateComment(id, content): Promise<Comment | null>

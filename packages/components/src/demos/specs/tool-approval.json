@@ -10,16 +10,14 @@
       "type": "Message",
       "props": {
         "from": "actor",
-        "parts": [
-          "Clean up the shared Marketing drive. Archive anything nobody has opened in a year."
-        ]
+        "parts": ["Clean up the workspace files. Archive any upload nobody has revised."]
       }
     },
     "reply": {
       "type": "Message",
       "props": {
         "from": "other",
-        "parts": ["I found 214 files that nobody has opened since last November."]
+        "parts": [{ "$state": "/found" }]
       },
       "children": ["thinking", "gate", "outcome"]
     },
@@ -42,7 +40,7 @@
     "thought-text": {
       "type": "Text",
       "props": {
-        "text": "Archiving takes the files out of search and stops their shared links working, which reaches people outside this drive. That is not something to do without asking."
+        "text": "Archiving takes the files out of search and stops their shared links working, which reaches people outside this workspace. That is not something to do without asking."
       }
     },
     "gate": {
@@ -54,8 +52,8 @@
     "gate-item": {
       "type": "Item",
       "props": {
-        "title": "Archive 214 files in Shared / Marketing?",
-        "description": "Only these files, in this drive. Their shared links stop working, and you can restore any of them for 30 days."
+        "title": { "$state": "/ask" },
+        "description": "Only these files. Their shared links stop working, and you can restore any of them for 30 days."
       },
       "slots": { "suffix": ["deny", "approve"] }
     },
@@ -81,19 +79,19 @@
     },
     "ran": {
       "type": "TraceLine",
-      "props": { "title": "Archived 214 files", "icon": "archive", "status": "done" },
+      "props": { "title": { "$state": "/ran" }, "icon": "archive", "status": "done" },
       "visible": { "$state": "/answer", "eq": "approved" }
     },
     "refused": {
       "type": "TraceLine",
-      "props": { "title": "Denied: archive 214 files", "status": "error" },
+      "props": { "title": { "$state": "/refused" }, "status": "error" },
       "visible": { "$state": "/answer", "eq": "denied" }
     },
     "approved": {
       "type": "Message",
       "props": {
         "from": "other",
-        "parts": ["Done. Any of them can be restored from the drive’s archive until 16 December."]
+        "parts": ["Done. Any of them can be restored from the archive for 30 days."]
       },
       "visible": { "$state": "/answer", "eq": "approved" }
     },

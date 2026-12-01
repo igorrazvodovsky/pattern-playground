@@ -2,6 +2,7 @@ import type { Spec, StateStore } from '@json-render/core';
 import { z } from 'zod';
 import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import { keyedTimers } from './shared/timers';
+import { pilot } from './shared/take-back';
 import spec from './regenerate-reply.json' with { type: 'json' };
 
 // A reply kept as one draw among several. Asking again adds a version and
@@ -10,10 +11,10 @@ import spec from './regenerate-reply.json' with { type: 'json' };
 // copy notice's timeout are kept here.
 
 const draws = [
-  'Launch brings the new pricing, the onboarding tour and the public changelog to customers on 4 December. Ask in #launch for anything that touches your team’s work.',
-  'The Launch project ships pricing, onboarding and the changelog together on 4 December. It is run from #launch, where each team posts what it still owes.',
-  'Everything customers see change on 4 December, from pricing to the first-run tour, is planned and tracked here. Questions go to #launch.',
-  'Launch: new pricing, a guided first run and a public changelog, live on 4 December. Owners and open work are listed in the project; talk to us in #launch.',
+  `The ${pilot.name} starts on ${pilot.starts}: customers in two cities return used products for refurbishment or recycling. Ask ${pilot.lead} about anything that touches your team’s work.`,
+  `From ${pilot.starts}, customers in two cities can hand back used products. The ${pilot.name} project holds what each team still owes.`,
+  `Everything a returned product goes through, from the collection point to repair or recycling, is planned and tracked here. Questions go to ${pilot.lead}.`,
+  `${pilot.name}: used products back from customers in two cities, from ${pilot.starts}. Owners and open work are listed in the project; talk to ${pilot.lead}.`,
 ];
 
 const DRAW = 900;
@@ -28,7 +29,14 @@ const shown = (versions: number, index: number) => ({
   exhausted: versions === draws.length,
 });
 
-const initialState = { versions: 1, index: 0, drawing: false, copied: '', ...shown(1, 0) };
+const initialState = {
+  request: `Write a two-line description of the ${pilot.name} project for the team page.`,
+  versions: 1,
+  index: 0,
+  drawing: false,
+  copied: '',
+  ...shown(1, 0),
+};
 
 const actions: Record<string, ActionDefinition> = {
   regenerate: {

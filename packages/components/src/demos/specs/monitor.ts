@@ -1,6 +1,5 @@
 import type { Spec } from '@json-render/core';
 import { products } from '@shared/data';
-import snapshot from '@shared/data/catalogue-snapshot.json' with { type: 'json' };
 import type { SpecSetup } from '../../catalog/SpecDemo';
 import { detectProblems } from '../problem-detection';
 import spec from './monitor.json' with { type: 'json' };
@@ -38,17 +37,28 @@ const tile = ({ label, current, previous, upIsGood, unit, verdict, detail, alert
 const byCycle = (delta: number, up: string, down: string, same: string) =>
   delta > 0 ? up : delta < 0 ? down : same;
 
-const flags = detectProblems(products);
-const inProduction = products.filter(
-  (item) => item.metadata.availability.status === 'In Production',
-).length;
-const flaggedItems = new Set(flags.flatMap((flag) => flag.itemIds)).size;
+// Nothing but a listing changes a product, so the products listed by a date
+// are the catalogue as it stood then.
+const LAST_CYCLE_ENDED = '2026-06-30';
+
+const readingsOf = (listed: typeof products) => {
+  const flags = detectProblems(listed);
+  return {
+    listings: listed.length,
+    inProduction: listed.filter((item) => item.metadata.availability.status === 'In Production')
+      .length,
+    avgCarbonFootprint: Math.round(
+      listed.reduce((sum, item) => sum + item.metadata.sustainability.carbonFootprint, 0) /
+        listed.length,
+    ),
+    flagged: new Set(flags.flatMap((flag) => flag.itemIds)).size,
+    rules: flags.length,
+  };
+};
+
+const metrics = readingsOf(products.filter((item) => item.metadata.listedAt <= LAST_CYCLE_ENDED));
+const now = readingsOf(products);
 const categories = new Set(products.map((item) => item.metadata.category)).size;
-const averageCarbon = Math.round(
-  products.reduce((sum, item) => sum + item.metadata.sustainability.carbonFootprint, 0) /
-    products.length,
-);
-const { metrics } = snapshot;
 
 const tiles = [
   tile({
@@ -66,39 +76,39 @@ const tiles = [
   }),
   tile({
     label: 'In production',
-    current: inProduction,
+    current: now.inProduction,
     previous: metrics.inProduction,
     upIsGood: true,
-    verdict: `${inProduction} of ${products.length} active`,
-    detail: `${products.length - inProduction} in pilot, development, or retired`,
+    verdict: `${now.inProduction} of ${products.length} active`,
+    detail: `${products.length - now.inProduction} in pilot, development, or retired`,
   }),
   tile({
     label: 'Avg. carbon footprint',
-    current: averageCarbon,
+    current: now.avgCarbonFootprint,
     previous: metrics.avgCarbonFootprint,
     upIsGood: false,
     unit: 'kg CO₂e',
     verdict: byCycle(
-      averageCarbon - metrics.avgCarbonFootprint,
-      `${averageCarbon - metrics.avgCarbonFootprint} kg higher than last cycle`,
-      `${metrics.avgCarbonFootprint - averageCarbon} kg lower than last cycle`,
+      now.avgCarbonFootprint - metrics.avgCarbonFootprint,
+      `${now.avgCarbonFootprint - metrics.avgCarbonFootprint} kg higher than last cycle`,
+      `${metrics.avgCarbonFootprint - now.avgCarbonFootprint} kg lower than last cycle`,
       'Level with last cycle',
     ),
     detail: 'Mean across all listings',
   }),
   tile({
     label: 'Listings flagged',
-    current: flaggedItems,
+    current: now.flagged,
     previous: metrics.flagged,
     upIsGood: false,
-    alert: flaggedItems > 0,
+    alert: now.flagged > 0,
     verdict: byCycle(
-      flaggedItems - metrics.flagged,
-      `${flaggedItems - metrics.flagged} more than last cycle`,
-      `${metrics.flagged - flaggedItems} fewer than last cycle`,
+      now.flagged - metrics.flagged,
+      `${now.flagged - metrics.flagged} more than last cycle`,
+      `${metrics.flagged - now.flagged} fewer than last cycle`,
       'Unchanged from last cycle',
     ),
-    detail: `${flags.length} detection rule${flags.length === 1 ? '' : 's'} firing`,
+    detail: `${now.rules} detection rule${now.rules === 1 ? '' : 's'} firing`,
   }),
 ];
 
