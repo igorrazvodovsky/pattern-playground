@@ -1,0 +1,75 @@
+{
+  "root": "delivery-form",
+  "elements": {
+    "delivery-form": {
+      "type": "Form",
+      "props": {
+        "label": "Delivery details"
+      },
+      "children": ["saved", "address"],
+      "watch": {
+        "/saved": {
+          "action": "fillSaved"
+        },
+        "/delivery/street": {
+          "action": "matchSaved"
+        },
+        "/delivery/postcode": {
+          "action": "matchSaved"
+        },
+        "/delivery/city": {
+          "action": "matchSaved"
+        }
+      }
+    },
+    "saved": {
+      "type": "Select",
+      "props": {
+        "label": "Saved addresses",
+        "options": {
+          "$state": "/options"
+        },
+        "value": {
+          "$bindState": "/saved"
+        }
+      }
+    },
+    "address": {
+      "type": "Grid",
+      "props": {
+        "minColumnWidth": "s"
+      },
+      "children": ["street", "postcode", "city"]
+    },
+    "street": {
+      "type": "Input",
+      "props": {
+        "label": "Street address",
+        "autocomplete": "address-line1",
+        "value": {
+          "$bindState": "/delivery/street"
+        }
+      }
+    },
+    "postcode": {
+      "type": "Input",
+      "props": {
+        "label": "Postcode",
+        "autocomplete": "postal-code",
+        "value": {
+          "$bindState": "/delivery/postcode"
+        }
+      }
+    },
+    "city": {
+      "type": "Input",
+      "props": {
+        "label": "Town or city",
+        "autocomplete": "address-level2",
+        "value": {
+          "$bindState": "/delivery/city"
+        }
+      }
+    }
+  }
+}

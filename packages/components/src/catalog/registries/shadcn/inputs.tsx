@@ -104,6 +104,7 @@ export const inputs = {
         <input
           {...control}
           type={props.type ?? 'text'}
+          autoComplete={props.autocomplete ?? undefined}
           aria-label={props.hideLabel ? props.label : undefined}
           aria-invalid={error ? true : undefined}
           placeholder={props.placeholder ?? undefined}

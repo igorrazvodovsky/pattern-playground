@@ -20,6 +20,9 @@ import { attributeIcons, bindings } from '@shared/data/bindings';
 export const tones = ['neutral', 'accent', 'success', 'danger'] as const;
 const tone = z.enum(tones);
 
+// The HTML autofill tokens the specs use so far.
+export const autocompleteTokens = ['address-line1', 'address-level2', 'postal-code'] as const;
+
 // Separate from `tone`: a purpose also gives a message its icon.
 export const purposes = ['info', 'success', 'warning', 'danger'] as const;
 const purpose = z.enum(purposes);
@@ -622,12 +625,13 @@ export const catalog = defineCatalog(schema, {
         hideLabel: z.boolean().nullable(),
         type: z.enum(['text', 'email']).nullable(),
         placeholder: z.string().nullable(),
+        autocomplete: z.enum(autocompleteTokens).nullable(),
         value: z.string().nullable(),
         error: z.string().nullable(),
         checks,
         initialFocus: z.boolean().nullable(),
       }),
-      description: `A single-line text field. With \`hideLabel\` the label is read by assistive technology only. \`type\` "email" asks for an email address (and the keyboard for one); it does not check the value, a check does. \`error\` marks the value as wrong and shows the message beneath the field; it is announced when it appears. Set it when the actor submits, not while they type, and say how to fix the value. ${fieldValidation} \`initialFocus\` makes it take focus when its Dialog opens. Bind \`value\` with $bindState.`,
+      description: `A single-line text field. With \`hideLabel\` the label is read by assistive technology only. \`type\` "email" asks for an email address (and the keyboard for one); it does not check the value, a check does. \`autocomplete\` is the standard HTML token for what the field holds about the actor, so that the browser or a password manager can fill it; leave it out for a field that is not about them. \`error\` marks the value as wrong and shows the message beneath the field; it is announced when it appears. Set it when the actor submits, not while they type, and say how to fix the value. ${fieldValidation} \`initialFocus\` makes it take focus when its Dialog opens. Bind \`value\` with $bindState.`,
     },
     CodeInput: {
       props: z.object({
