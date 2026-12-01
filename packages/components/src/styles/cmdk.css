@@ -83,6 +83,11 @@ pp-popup.combobox__panel {
   padding: 0;
 }
 
+/* In the floating panel, set in as a group heading is. */
+.combobox__panel .combobox-status {
+  padding: var(--_cmdk-spacing) calc(var(--_cmdk-spacing) + var(--_check-size));
+}
+
 [cmdk-group-items] {
   margin-block: var(--_cmdk-spacing);
 }

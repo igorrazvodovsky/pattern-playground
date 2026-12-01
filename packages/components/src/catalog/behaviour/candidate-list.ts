@@ -24,6 +24,8 @@ export function useCandidateList(
   // In a popup, Escape closes the popup rather than only the list, and the
   // registry calls `close` when the popup closes.
   inPopup = false,
+  // A status line the panel shows even with no candidates.
+  hasStatus = false,
 ) {
   const [wanted, setOpen] = useState(false);
   // Nothing is highlighted until the actor moves to a candidate, so Enter
@@ -40,6 +42,7 @@ export function useCandidateList(
   };
   const groups = groupsProp.filter((group) => group.options.length > 0);
   const open = wanted && groups.length > 0;
+  const panelOpen = wanted && (groups.length > 0 || hasStatus);
 
   // cmdk's input always reports its list as open and is labelled by cmdk's
   // hidden label, and none of this can be set through props. cmdk never
@@ -65,7 +68,7 @@ export function useCandidateList(
   // For a button beside the field: it opens the list with focus in the field,
   // or closes it.
   const toggle = () => {
-    if (open) {
+    if (panelOpen) {
       close();
       return;
     }
@@ -75,6 +78,7 @@ export function useCandidateList(
 
   return {
     open,
+    panelOpen,
     groups,
     close,
     toggle,
@@ -93,7 +97,7 @@ export function useCandidateList(
           scope.set(null);
         }
         // Goes no further, so a dialog or pane around the demo stays open.
-        if (event.key === 'Escape' && open && !inPopup) {
+        if (event.key === 'Escape' && panelOpen && !inPopup) {
           event.preventDefault();
           event.stopPropagation();
           close();

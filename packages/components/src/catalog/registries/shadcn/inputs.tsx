@@ -260,8 +260,11 @@ export const inputs = {
       close();
       setValue('');
     };
+    const status = props.status;
+    const purpose = status?.pending ? null : status?.purpose;
     const {
       open,
+      panelOpen,
       groups,
       root,
       label: labelProps,
@@ -287,16 +290,17 @@ export const inputs = {
       },
       { value: scope, set: setScope },
       props.popup ?? false,
+      Boolean(status?.text),
     );
-    const status = props.status;
-    const purpose = status?.pending ? null : status?.purpose;
     const StatusIcon = status?.pending ? Loader75 : purpose ? purposeIcons[purpose] : null;
     const statusLine = status && (
       <p
-        role="status"
+        role={props.popup ? 'status' : undefined}
+        aria-hidden={props.popup ? undefined : true}
         className={cn(
           'flex items-center gap-2 text-xs [&>svg]:size-3.5 [&>svg]:shrink-0',
-          status.text && 'px-2 py-1.5',
+          // Inline, the list's own padding and a group heading's together.
+          status.text && (props.popup ? 'px-2 py-1.5' : 'shrink-0 px-3 py-2.5'),
           purpose ? purposeText[purpose] : 'text-muted-foreground',
         )}
       >
@@ -360,9 +364,10 @@ export const inputs = {
       </Command>
     ) : (
       // Inline, the field is shadcn's Combobox: an input with its trigger
-      // button, and the candidates in a popover anchored to it.
+      // button, and the candidates in a popover anchored to it. The popover is
+      // mounted only while open, so a live region outside it announces the status.
       <Command label={props.label} {...root} className="flex w-full flex-col">
-        <Popover.Root open={open}>
+        <Popover.Root open={panelOpen}>
           <Popover.Anchor asChild>
             <div className={comboboxInputGroup}>
               <Command.Input
@@ -398,24 +403,34 @@ export const inputs = {
               sideOffset={6}
               onOpenAutoFocus={(event) => event.preventDefault()}
               onCloseAutoFocus={(event) => event.preventDefault()}
+              onMouseDown={list.onMouseDown}
               className={comboboxContent}
             >
-              <Command.List {...list} className={comboboxList}>
-                {groups.map((group, index) => (
-                  <Fragment key={group.heading ?? index}>
-                    {index > 0 && <Command.Separator alwaysRender className={comboboxSeparator} />}
-                    <Command.Group heading={group.heading ?? undefined}>
-                      {group.options.map((option) =>
-                        item(option, comboboxItem, option.value === value),
+              {open && (
+                <Command.List {...list} className={comboboxList}>
+                  {groups.map((group, index) => (
+                    <Fragment key={group.heading ?? index}>
+                      {index > 0 && (
+                        <Command.Separator alwaysRender className={comboboxSeparator} />
                       )}
-                    </Command.Group>
-                  </Fragment>
-                ))}
-              </Command.List>
+                      <Command.Group heading={group.heading ?? undefined}>
+                        {group.options.map((option) =>
+                          item(option, comboboxItem, option.value === value),
+                        )}
+                      </Command.Group>
+                    </Fragment>
+                  ))}
+                </Command.List>
+              )}
+              {status?.text && statusLine}
             </Popover.Content>
           </Popover.Portal>
         </Popover.Root>
-        {statusLine}
+        {status && (
+          <p role="status" className="sr-only">
+            {status.text}
+          </p>
+        )}
       </Command>
     );
     if (!props.popup) {

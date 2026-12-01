@@ -56,9 +56,9 @@ export const comboboxAddonEnd =
 export const comboboxTrigger =
   "flex size-6 items-center justify-center rounded-[calc(var(--radius)-3px)] p-0 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg:not([class*='size-'])]:size-4";
 export const comboboxContent =
-  'z-50 max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) origin-(--radix-popover-content-transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden';
+  'z-50 flex max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) origin-(--radix-popover-content-transform-origin) flex-col overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden';
 export const comboboxList =
-  'no-scrollbar max-h-[min(--spacing(72),calc(var(--radix-popover-content-available-height)-1rem))] scroll-py-1 overflow-y-auto overscroll-contain p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:text-muted-foreground';
+  'no-scrollbar min-h-0 max-h-[min(--spacing(72),calc(var(--radix-popover-content-available-height)-1rem))] scroll-py-1 overflow-y-auto overscroll-contain p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:text-muted-foreground';
 export const comboboxItem =
   "relative flex w-full cursor-default items-center gap-2 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 export const comboboxIndicator =

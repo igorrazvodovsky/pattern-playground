@@ -164,7 +164,9 @@ export const inputs = {
     // handler's later steps can still read the picked value.
     const picking = useRef(false);
     const [anchor, setAnchor] = useState<HTMLElement | null>(null);
-    const { open, groups, root, label, input, list, pick, close } = useCandidateList(
+    const status = props.status;
+    const purpose = status?.pending ? null : status?.purpose;
+    const { open, panelOpen, groups, root, label, input, list, pick, close } = useCandidateList(
       props.groups,
       value ?? '',
       setValue,
@@ -184,6 +186,7 @@ export const inputs = {
       },
       { value: scope, set: setScope },
       props.popup ?? false,
+      Boolean(status?.text),
     );
     const onHidden = useEffectEvent(() => {
       close();
@@ -203,8 +206,16 @@ export const inputs = {
         el.removeEventListener('pp-hide', onHide);
       };
     }, [props.popup]);
-    const status = props.status;
-    const purpose = status?.pending ? null : status?.purpose;
+    const statusClass = clsx('combobox-status', purpose ?? 'muted');
+    const statusContent = status && (
+      <>
+        {status.text && status.pending && <pp-spinner aria-hidden="true" />}
+        {status.text && purpose && (
+          <iconify-icon className="icon" icon={purposeIcons[purpose]} aria-hidden="true" />
+        )}
+        {status.text}
+      </>
+    );
     const candidates = open && (
       <ComboboxList {...list}>
         {groups.map((group, index) => (
@@ -241,10 +252,16 @@ export const inputs = {
           <>
             <ComboboxInput placeholder={props.placeholder ?? ''} {...input} />
             {candidates}
+            {status && (
+              <p className={statusClass} role="status">
+                {statusContent}
+              </p>
+            )}
           </>
         ) : (
           // Inline, the field is an input of its own and the candidates
-          // float below it, over what follows.
+          // float below it, over what follows. The panel is hidden until it
+          // opens, so a live region outside it announces the status.
           <>
             <pp-input ref={setAnchor}>
               <iconify-icon
@@ -257,8 +274,9 @@ export const inputs = {
             </pp-input>
             <pp-popup
               className="dropdown__panel combobox__panel"
+              onMouseDown={list.onMouseDown}
               anchor={anchor ?? undefined}
-              active={open}
+              active={panelOpen}
               placement="bottom-start"
               distance={6}
               sync="width"
@@ -268,17 +286,18 @@ export const inputs = {
               top-layer
             >
               {candidates}
+              {panelOpen && status?.text && (
+                <p className={statusClass} aria-hidden="true">
+                  {statusContent}
+                </p>
+              )}
             </pp-popup>
-          </>
-        )}
-        {status && (
-          <p className={clsx('combobox-status', purpose ?? 'muted')} role="status">
-            {status.text && status.pending && <pp-spinner aria-hidden="true" />}
-            {status.text && purpose && (
-              <iconify-icon className="icon" icon={purposeIcons[purpose]} aria-hidden="true" />
+            {status && (
+              <p className="visually-hidden" role="status">
+                {status.text}
+              </p>
             )}
-            {status.text}
-          </p>
+          </>
         )}
       </Combobox>
     );
