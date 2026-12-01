@@ -18,8 +18,8 @@ situation:
   initiating: >-
     … inside a [workspace](/patterns/workspace), the actor is working on an
     artifact that already has its own surface and direct controls — a document,
-    a codebase, a canvas, or a plan — or has lifted one out of a stream through
-    [extraction](/patterns/extraction). Alongside working on it directly, the
+    a codebase, a canvas, or a plan — or has [lifted one out](/patterns/lifting-out)
+    of a stream. Alongside working on it directly, the
     actor needs to instruct an agent or discuss the work with collaborators in
     [conversation](/patterns/conversation) without turning the artifact itself
     into a chat log.
@@ -56,9 +56,9 @@ relationships:
       note: >-
         direct edits on the work win as the current state and do not rewrite
         past turns in the talk
-    - to: extraction
+    - to: lifting-out
       note: >-
-        when work begins inside a conversation, extraction gives it an
+        when work begins inside a conversation, lifting out gives it an
         independent surface that talk beside the work can then act on
     - to: inline-interface
       note: >-

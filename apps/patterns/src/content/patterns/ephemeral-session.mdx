@@ -21,8 +21,8 @@ situation:
     [activity log](/patterns/activity-log), [recents](/patterns/recents),
     [remembered state](/patterns/remembered-state), and [memory](/patterns/memory)—and
     what still leaves a record outside the artifact. Where an ephemeral exchange produces
-    a result worth keeping, let the actor lift it out with
-    [extraction](/patterns/extraction) without logging the surrounding thread. For normal
+    a result worth keeping, let the actor save it through
+    [lifting out](/patterns/lifting-out) without logging the surrounding thread. For normal
     sessions that turn out to be disposable only at the end, pair this with single-action
     [deletion](/patterns/deletion) so the actor does not have to decide up front…
 relationships:
@@ -35,7 +35,7 @@ relationships:
     - memory
     - status-feedback
     - explanation
-    - extraction
+    - lifting-out
     - deletion
   tangential:
     - to: immediate-use
@@ -71,7 +71,7 @@ Therefore,
 - *Entry toggle and distinct chrome.* Place the switch where a session starts ("Temporary chat" in ChatGPT, "Incognito" in browsers, "Private session" in Spotify). Shift the header, badge, or surface tint for the entire session so the actor can tell at a glance that nothing is being saved.
 - *Mid-session conversion and close-and-discard.* Because actors rarely plan ephemerality before their first prompt, let them turn an open session into an ephemeral one mid-stream (clearing the turns and memory updates already saved from that thread) or discard a regular session on close without a confirmation dialog. In systems with [memory](/patterns/memory), pair this with rules that automatically hold back memory updates when sensitive topics come up.
 - *Close versus timed expiry.* Most ephemeral sessions discard their state as soon as the window or thread closes. When the actor needs to refer back to the output over a short working window, offer an expiry timer (such as an hour or a day) with a visible countdown and a single action to end and clear the session immediately.
-- *Keeping the output without the session.* A task can be disposable while its output is not. Let the actor copy, download, or [extract](/patterns/extraction) a result from an ephemeral session without quietly logging the surrounding conversation.
+- *Keeping the output without the session.* A task can be disposable while its output is not. Let the actor copy, download, or [lift out](/patterns/lifting-out) a result from an ephemeral session without quietly logging the surrounding conversation.
 - *Boundary disclosure.* On the opening screen of the session, state in plain sentences what is not recorded (chat history, recent items, memory extraction, model training) and what still leaves a record (such as short-term abuse monitoring or enterprise compliance logs).
 
 ## Research on this pattern

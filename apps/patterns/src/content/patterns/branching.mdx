@@ -16,7 +16,7 @@ situation:
   initiating: >-
     … the actor is working in a [session](/patterns/session), a [conversation](/patterns/conversation), or a [version history](/patterns/version-history) where [undo](/patterns/undo) only moves along one sequence. Here they are at an earlier turn or checkpoint and want to take more than one direction from it.
   resulting: >-
-    Where the actor needs to weigh what diverged across sibling branches, align their outputs or paths with [comparing](/patterns/comparing). Where a tree overview sits beside the active transcript, link them as [coordinated views](/patterns/coordinated-views) so selecting a node scopes the view. Where the change only retries a single turn at the leaf, use [regeneration](/patterns/regeneration) or [instructed revision](/patterns/instructed-revision) rather than adding a long-lived branch. When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, lift it out with [extraction](/patterns/extraction)…
+    Where the actor needs to weigh what diverged across sibling branches, align their outputs or paths with [comparing](/patterns/comparing). Where a tree overview sits beside the active transcript, link them as [coordinated views](/patterns/coordinated-views) so selecting a node scopes the view. Where the change only retries a single turn at the leaf, use [regeneration](/patterns/regeneration) or [instructed revision](/patterns/instructed-revision) rather than adding a long-lived branch. When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, give it a life of its own through [lifting out](/patterns/lifting-out)…
 relationships:
   enables:
     - session
@@ -29,7 +29,7 @@ relationships:
     - regeneration
     - instructed-revision
     - comparing
-    - extraction
+    - lifting-out
   precedes:
     - change-review
     - reconciliation
@@ -92,5 +92,5 @@ In document, design, and code tools (such as Git or Figma branches), an entire w
 
 ## To-do
 
-- Work out whether selective context injection or summarising a branch back into the main thread belongs as a section here or alongside [extraction](/patterns/extraction) and [reconciliation](/patterns/reconciliation).
+- Work out whether selective context injection or summarising a branch back into the main thread belongs as a section here or alongside [lifting out](/patterns/lifting-out) and [reconciliation](/patterns/reconciliation).
 - Settle the boundary with [showing the reading](/patterns/showing-the-reading) and a <mark>potential active-context inspection pattern</mark> when the actor edits which turns on the current path stay in scope without forking a new branch.

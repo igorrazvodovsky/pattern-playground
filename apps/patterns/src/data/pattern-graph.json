@@ -536,7 +536,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… the actor is working in a [session](/patterns/session), a [conversation](/patterns/conversation), or a [version history](/patterns/version-history) where [undo](/patterns/undo) only moves along one sequence. Here they are at an earlier turn or checkpoint and want to take more than one direction from it.",
-        "resulting": "Where the actor needs to weigh what diverged across sibling branches, align their outputs or paths with [comparing](/patterns/comparing). Where a tree overview sits beside the active transcript, link them as [coordinated views](/patterns/coordinated-views) so selecting a node scopes the view. Where the change only retries a single turn at the leaf, use [regeneration](/patterns/regeneration) or [instructed revision](/patterns/instructed-revision) rather than adding a long-lived branch. When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, lift it out with [extraction](/patterns/extraction)…"
+        "resulting": "Where the actor needs to weigh what diverged across sibling branches, align their outputs or paths with [comparing](/patterns/comparing). Where a tree overview sits beside the active transcript, link them as [coordinated views](/patterns/coordinated-views) so selecting a node scopes the view. Where the change only retries a single turn at the leaf, use [regeneration](/patterns/regeneration) or [instructed revision](/patterns/instructed-revision) rather than adding a long-lived branch. When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, give it a life of its own through [lifting out](/patterns/lifting-out)…"
       },
       "evidence": [
         {
@@ -1211,7 +1211,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… the actor is working in an artifact that keeps [sessions](/patterns/session), history, recent items, and personal context by default. Here they are starting a sensitive question, a search on a shared device, an off-profile experiment, or a one-off task they do not want carried into their account record.",
-        "resulting": "Keep the non-saving state visible throughout with [status feedback](/patterns/status-feedback), and open the session with a brief [explanation](/patterns/explanation) of what is withheld from the [activity log](/patterns/activity-log), [recents](/patterns/recents), [remembered state](/patterns/remembered-state), and [memory](/patterns/memory)—and what still leaves a record outside the artifact. Where an ephemeral exchange produces a result worth keeping, let the actor lift it out with [extraction](/patterns/extraction) without logging the surrounding thread. For normal sessions that turn out to be disposable only at the end, pair this with single-action [deletion](/patterns/deletion) so the actor does not have to decide up front…"
+        "resulting": "Keep the non-saving state visible throughout with [status feedback](/patterns/status-feedback), and open the session with a brief [explanation](/patterns/explanation) of what is withheld from the [activity log](/patterns/activity-log), [recents](/patterns/recents), [remembered state](/patterns/remembered-state), and [memory](/patterns/memory)—and what still leaves a record outside the artifact. Where an ephemeral exchange produces a result worth keeping, let the actor save it through [lifting out](/patterns/lifting-out) without logging the surrounding thread. For normal sessions that turn out to be disposable only at the end, pair this with single-action [deletion](/patterns/deletion) so the actor does not have to decide up front…"
       },
       "evidence": [
         {
@@ -1289,40 +1289,6 @@
         ]
       },
       "group": "conversation/conversational-activities"
-    },
-    {
-      "id": "extraction",
-      "title": "Extraction",
-      "category": "Actions",
-      "path": "/patterns/extraction",
-      "role": "pattern",
-      "situation": {
-        "initiating": "the work has produced something that now matters more than the transaction that produced it — a document, a decision, a piece of code — and that transaction is the only place it exists: no name of its own, no address to link to, nothing to reopen, so finding it again means finding the exchange and scrolling",
-        "resulting": [
-          {
-            "clause": "the extracted thing has an identity of its own — nameable, linkable, reopenable — which is what a ladder of representations needs before it can render one thing at several depths",
-            "setsUp": [
-              "item-view"
-            ]
-          },
-          {
-            "clause": "what the host keeps at the point of extraction — the whole thing, a pointer, or nothing — decides whether the exchange still reads afterwards as a record of what happened"
-          },
-          {
-            "clause": "the exchange becomes disposable and the thing does not: value moves out of the transcript, and whatever was never extracted is what gets lost when the exchange is closed"
-          },
-          {
-            "clause": "the offer has to arrive when the thing turns out to matter, which is usually after it was made and rarely when the actor is thinking about where to file it"
-          }
-        ]
-      },
-      "group": "application",
-      "seed": true,
-      "evidence": [
-        {
-          "kind": "observed"
-        }
-      ]
     },
     {
       "id": "feature-discovery",
@@ -1516,7 +1482,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… the artifact has an [agent](/patterns/agent) in it, and part of what the actor reads and works on was produced by it from a [prompt](/patterns/prompt), [reference material](/patterns/reference-material), and the context it was given, including what [memory](/patterns/memory) carried in. The output may be a reply in a [conversation](/patterns/conversation), a draft, a set of edits, or a generated interface.",
-        "resulting": "Let the actor steer the output in words with [instructed revision](/patterns/instructed-revision), which works from the output they have, or request another version through [regeneration](/patterns/regeneration), which draws again from the request, for the whole output or for a selected passage. Where the request itself was at fault, let them change the [prompt](/patterns/prompt) and draw again from it, and where they already have the wording in mind, [editing in place](/patterns/editing-in-place) is more direct. Move corrections that have to be repeated on every run into [standing instructions](/patterns/standing-instructions). Ground individual claims in their sources with [citation](/patterns/citation), mark weakly supported parts with [expressed uncertainty](/patterns/expressed-uncertainty), and label machine output with [provenance marking](/patterns/provenance-marking) when it mixes with human writing or leaves the tool. Pair the result with a [work trail](/patterns/work-trail) or [explanation](/patterns/explanation) to show how it was produced, and add [cognitive forcing functions](/patterns/cognitive-forcing-functions) before acceptance where an unchecked error would be costly. When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step…"
+        "resulting": "Let the actor steer the output in words with [instructed revision](/patterns/instructed-revision), which works from the output they have, or request another version through [regeneration](/patterns/regeneration), which draws again from the request, for the whole output or for a selected passage. Where the request itself was at fault, let them change the [prompt](/patterns/prompt) and draw again from it, and where they already have the wording in mind, [editing in place](/patterns/editing-in-place) is more direct. Move corrections that have to be repeated on every run into [standing instructions](/patterns/standing-instructions). Ground individual claims in their sources with [citation](/patterns/citation), mark weakly supported parts with [expressed uncertainty](/patterns/expressed-uncertainty), and label machine output with [provenance marking](/patterns/provenance-marking) when it mixes with human writing or leaves the tool. Pair the result with a [work trail](/patterns/work-trail) or [explanation](/patterns/explanation) to show how it was produced, and add [cognitive forcing functions](/patterns/cognitive-forcing-functions) before acceptance where an unchecked error would be costly. When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [lifting out](/patterns/lifting-out) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step…"
       },
       "evidence": [
         {
@@ -1965,6 +1931,26 @@
       "category": "Qualities",
       "path": "/patterns/learnability",
       "role": "quality"
+    },
+    {
+      "id": "lifting-out",
+      "title": "Lifting out",
+      "category": "Actions",
+      "path": "/patterns/lifting-out",
+      "role": "pattern",
+      "situation": {
+        "initiating": "… a [conversation](/patterns/conversation), a [session](/patterns/session), a [commenting](/patterns/commenting) thread, or a running note is already under way. Inside it, the work has produced a concrete result — a document, a decision, a task, a piece of code, or [generated content](/patterns/generated-content) from an agent — that now needs to outlive the thread that produced it.",
+        "resulting": "Give the new item a stable link with [deep linking](/patterns/deep-linking) and show it at the right level of detail — as a small card inside the thread, a row in a list, or a full page — through [item view](/patterns/item-view). Put it in a [workspace](/patterns/workspace) so it picks up the right visibility and defaults, and let the actor edit it directly with [editing in place](/patterns/editing-in-place) rather than asking the thread again. Fill in its starting title and location with [good defaults](/patterns/good-defaults) so lifting out takes one step, and leave tagging or extra fields for later through [incremental formalisation](/patterns/incremental-formalisation). Where the conversation continues to steer the item, pair the two surfaces with [talk beside the work](/patterns/talk-beside-the-work). Mark where it came from with [provenance marking](/patterns/provenance-marking) when an agent produced it or when it moves into a shared space, and add [draft and publish](/patterns/draft-and-publish) when saving and publishing need to stay separate…"
+      },
+      "group": "application",
+      "evidence": [
+        {
+          "kind": "observed"
+        },
+        {
+          "kind": "literature"
+        }
+      ]
     },
     {
       "id": "link-preview",
@@ -3069,7 +3055,7 @@
             "clause": "earlier turns, rejected attempts, and stale assumptions stay in scope as the session grows and continue to steer later outputs, so starting a fresh session becomes a deliberate reset when the task changes"
           },
           {
-            "clause": "because the session has a title and a place in a history list, the actor can leave the exchange and return to it later, while anything that needs to outlive the thread has to be lifted out through [extraction](/patterns/extraction) or promoted to [memory](/patterns/memory) or [standing instructions](/patterns/standing-instructions)"
+            "clause": "because the session has a title and a place in a history list, the actor can leave the exchange and return to it later, while anything that needs to outlive the thread has to be given its own identity through [lifting out](/patterns/lifting-out) or promoted to [memory](/patterns/memory) or [standing instructions](/patterns/standing-instructions)"
           }
         ]
       },
@@ -3377,7 +3363,7 @@
       "path": "/patterns/talk-beside-the-work",
       "role": "pattern",
       "situation": {
-        "initiating": "… inside a [workspace](/patterns/workspace), the actor is working on an artifact that already has its own surface and direct controls — a document, a codebase, a canvas, or a plan — or has lifted one out of a stream through [extraction](/patterns/extraction). Alongside working on it directly, the actor needs to instruct an agent or discuss the work with collaborators in [conversation](/patterns/conversation) without turning the artifact itself into a chat log.",
+        "initiating": "… inside a [workspace](/patterns/workspace), the actor is working on an artifact that already has its own surface and direct controls — a document, a codebase, a canvas, or a plan — or has [lifted one out](/patterns/lifting-out) of a stream. Alongside working on it directly, the actor needs to instruct an agent or discuss the work with collaborators in [conversation](/patterns/conversation) without turning the artifact itself into a chat log.",
         "resulting": "Feed what the actor has open, in view, or selected into the side surface through [view as context](/patterns/view-as-context) so instructions like \"this section\" resolve without naming the target. Route multi-part or consequential changes proposed from the talk through [change review](/patterns/change-review) before they land on the work. Pair the arrangement with [coordinated views](/patterns/coordinated-views) wherever a turn and the version or passage it touched can be linked directly. Where talk needs to bind to a specific line or region rather than the whole artifact, add [commenting](/patterns/commenting), and where several humans and an agent share the side surface, pair it with [collaboration](/patterns/collaboration)…"
       },
       "group": "application",
@@ -5118,10 +5104,10 @@
     },
     {
       "source": "branching",
-      "target": "extraction",
+      "target": "lifting-out",
       "type": "complements",
       "extractedFrom": "frontmatter:complements",
-      "situation": "When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, lift it out with [extraction](/patterns/extraction)",
+      "situation": "When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, give it a life of its own through [lifting out](/patterns/lifting-out)",
       "glossFrom": "source:resulting"
     },
     {
@@ -5129,7 +5115,7 @@
       "target": "change-review",
       "type": "precedes",
       "extractedFrom": "frontmatter:precedes",
-      "situation": "When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, lift it out with [extraction](/patterns/extraction)",
+      "situation": "When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, give it a life of its own through [lifting out](/patterns/lifting-out)",
       "glossFrom": "source:resulting"
     },
     {
@@ -5137,7 +5123,7 @@
       "target": "reconciliation",
       "type": "precedes",
       "extractedFrom": "frontmatter:precedes",
-      "situation": "When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, lift it out with [extraction](/patterns/extraction)",
+      "situation": "When a branch settles on a result that should replace or join the main line, bring it back through [change review](/patterns/change-review) or [reconciliation](/patterns/reconciliation); when only a finished piece needs to carry forward, give it a life of its own through [lifting out](/patterns/lifting-out)",
       "glossFrom": "source:resulting"
     },
     {
@@ -5277,7 +5263,7 @@
       "target": "change-review",
       "type": "precedes",
       "extractedFrom": "frontmatter:follows",
-      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step",
+      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [lifting out](/patterns/lifting-out) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step",
       "glossFrom": "source:resulting",
       "farSituation": "someone else—a colleague returning a separate copy under [draft and publish](/patterns/draft-and-publish) in [working on the same thing](/sequences/working-on-the-same-thing), or an agent returning [generated content](/patterns/generated-content) in [delegating a task](/sequences/delegating-a-task) or a [trial run](/patterns/trial-run)—has proposed changes to existing work the actor is responsible for."
     },
@@ -6345,10 +6331,10 @@
     },
     {
       "source": "ephemeral-session",
-      "target": "extraction",
+      "target": "lifting-out",
       "type": "complements",
       "extractedFrom": "frontmatter:complements",
-      "situation": "Where an ephemeral exchange produces a result worth keeping, let the actor lift it out with [extraction](/patterns/extraction) without logging the surrounding thread.",
+      "situation": "Where an ephemeral exchange produces a result worth keeping, let the actor save it through [lifting out](/patterns/lifting-out) without logging the surrounding thread.",
       "glossFrom": "source:resulting"
     },
     {
@@ -6468,59 +6454,6 @@
       "type": "alternative",
       "label": "offered as an alternative to immediate engagement on user refusal",
       "extractedFrom": "frontmatter:alternative"
-    },
-    {
-      "source": "conversation",
-      "target": "extraction",
-      "type": "hosts",
-      "incomingNote": "the chat is one possessive host among several, and the one where the move is most visible; once extracted, the thing owns its own state and the conversation becomes disposable or continues beside it",
-      "extractedFrom": "frontmatter:hosted-by"
-    },
-    {
-      "source": "generated-content",
-      "target": "extraction",
-      "type": "precedes",
-      "incomingNote": "generated output in a reply stream is the AI route into this move",
-      "extractedFrom": "frontmatter:follows",
-      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step",
-      "glossFrom": "source:resulting"
-    },
-    {
-      "source": "extraction",
-      "target": "editing-in-place",
-      "type": "complements",
-      "label": "once extracted, the thing is edited directly rather than asked for again",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "extraction",
-      "target": "draft-and-publish",
-      "type": "complements",
-      "label": "the extracted thing is the surface that draft and published states attach to",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "extraction",
-      "target": "talk-beside-the-work",
-      "type": "complements",
-      "label": "extraction gives the extracted thing a surface of its own, which talk beside the work can then act on",
-      "extractedFrom": "frontmatter:complements",
-      "situation": "inside a [workspace](/patterns/workspace), the actor is working on an artifact that already has its own surface and direct controls — a document, a codebase, a canvas, or a plan — or has lifted one out of a stream through [extraction](/patterns/extraction).",
-      "glossFrom": "target:initiating"
-    },
-    {
-      "source": "extraction",
-      "target": "workspace",
-      "type": "related",
-      "label": "a minimal workspace grown out of an exchange — one context, two surfaces",
-      "extractedFrom": "frontmatter:related"
-    },
-    {
-      "source": "extraction",
-      "target": "malleability",
-      "type": "enacts",
-      "label": "gives the output a surface where direct manipulation applies at all",
-      "extractedFrom": "frontmatter:enacts"
     },
     {
       "source": "remembered-state",
@@ -6907,7 +6840,7 @@
       "target": "suggestion",
       "type": "precedes",
       "extractedFrom": "frontmatter:precedes",
-      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step",
+      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [lifting out](/patterns/lifting-out) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step",
       "glossFrom": "source:resulting"
     },
     {
@@ -7800,6 +7733,138 @@
       "type": "related",
       "label": "competence facilitates agency",
       "extractedFrom": "frontmatter:related"
+    },
+    {
+      "source": "conversation",
+      "target": "lifting-out",
+      "type": "hosts",
+      "extractedFrom": "frontmatter:hosted-by",
+      "situation": "a [conversation](/patterns/conversation), a [session](/patterns/session), a [commenting](/patterns/commenting) thread, or a running note is already under way.",
+      "glossFrom": "target:initiating"
+    },
+    {
+      "source": "session",
+      "target": "lifting-out",
+      "type": "hosts",
+      "extractedFrom": "frontmatter:hosted-by",
+      "situation": "a [conversation](/patterns/conversation), a [session](/patterns/session), a [commenting](/patterns/commenting) thread, or a running note is already under way.",
+      "glossFrom": "target:initiating"
+    },
+    {
+      "source": "commenting",
+      "target": "lifting-out",
+      "type": "hosts",
+      "extractedFrom": "frontmatter:hosted-by",
+      "situation": "a [conversation](/patterns/conversation), a [session](/patterns/session), a [commenting](/patterns/commenting) thread, or a running note is already under way.",
+      "glossFrom": "target:initiating"
+    },
+    {
+      "source": "generated-content",
+      "target": "lifting-out",
+      "type": "precedes",
+      "extractedFrom": "frontmatter:follows",
+      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [lifting out](/patterns/lifting-out) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step",
+      "glossFrom": "source:resulting",
+      "farSituation": "Inside it, the work has produced a concrete result — a document, a decision, a task, a piece of code, or [generated content](/patterns/generated-content) from an agent — that now needs to outlive the thread that produced it."
+    },
+    {
+      "source": "lifting-out",
+      "target": "deep-linking",
+      "type": "precedes",
+      "extractedFrom": "frontmatter:precedes",
+      "situation": "Give the new item a stable link with [deep linking](/patterns/deep-linking) and show it at the right level of detail — as a small card inside the thread, a row in a list, or a full page — through [item view](/patterns/item-view).",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "lifting-out",
+      "target": "item-view",
+      "type": "precedes",
+      "extractedFrom": "frontmatter:precedes",
+      "situation": "Give the new item a stable link with [deep linking](/patterns/deep-linking) and show it at the right level of detail — as a small card inside the thread, a row in a list, or a full page — through [item view](/patterns/item-view).",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "lifting-out",
+      "target": "workspace",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Put it in a [workspace](/patterns/workspace) so it picks up the right visibility and defaults, and let the actor edit it directly with [editing in place](/patterns/editing-in-place) rather than asking the thread again.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "lifting-out",
+      "target": "editing-in-place",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Put it in a [workspace](/patterns/workspace) so it picks up the right visibility and defaults, and let the actor edit it directly with [editing in place](/patterns/editing-in-place) rather than asking the thread again.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "lifting-out",
+      "target": "good-defaults",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Fill in its starting title and location with [good defaults](/patterns/good-defaults) so lifting out takes one step, and leave tagging or extra fields for later through [incremental formalisation](/patterns/incremental-formalisation).",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "lifting-out",
+      "target": "incremental-formalisation",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Fill in its starting title and location with [good defaults](/patterns/good-defaults) so lifting out takes one step, and leave tagging or extra fields for later through [incremental formalisation](/patterns/incremental-formalisation).",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "lifting-out",
+      "target": "provenance-marking",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Mark where it came from with [provenance marking](/patterns/provenance-marking) when an agent produced it or when it moves into a shared space, and add [draft and publish](/patterns/draft-and-publish) when saving and publishing need to stay separate",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "lifting-out",
+      "target": "draft-and-publish",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Mark where it came from with [provenance marking](/patterns/provenance-marking) when an agent produced it or when it moves into a shared space, and add [draft and publish](/patterns/draft-and-publish) when saving and publishing need to stay separate",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "lifting-out",
+      "target": "inline-interface",
+      "type": "complements",
+      "label": "an inline interface stays inside the conversation while the actor tinkers; lifting out turns its result into its own item once it outlives the exchange",
+      "extractedFrom": "frontmatter:complements"
+    },
+    {
+      "source": "lifting-out",
+      "target": "saved-view",
+      "type": "tangential",
+      "label": "a saved view saves a live query over a collection rather than lifting a produced result out of a thread",
+      "extractedFrom": "frontmatter:tangential"
+    },
+    {
+      "source": "lifting-out",
+      "target": "import-and-export",
+      "type": "tangential",
+      "label": "import and export copies work out into another tool, whereas lifting out turns a result into a standalone item inside the same system",
+      "extractedFrom": "frontmatter:tangential"
+    },
+    {
+      "source": "lifting-out",
+      "target": "malleability",
+      "type": "enacts",
+      "label": "gives the result a surface of its own that the actor can edit directly",
+      "extractedFrom": "frontmatter:enacts"
+    },
+    {
+      "source": "lifting-out",
+      "target": "shareability",
+      "type": "enacts",
+      "label": "turns something buried in a thread into a linkable item that can be shared on its own",
+      "extractedFrom": "frontmatter:enacts"
     },
     {
       "source": "link-preview",
@@ -10647,12 +10712,13 @@
     },
     {
       "source": "talk-beside-the-work",
-      "target": "extraction",
+      "target": "lifting-out",
       "type": "complements",
-      "label": "when work begins inside a conversation, extraction gives it an independent surface that talk beside the work can then act on",
+      "label": "when work begins inside a conversation, lifting out gives it an independent surface that talk beside the work can then act on",
       "extractedFrom": "frontmatter:complements",
-      "situation": "inside a [workspace](/patterns/workspace), the actor is working on an artifact that already has its own surface and direct controls — a document, a codebase, a canvas, or a plan — or has lifted one out of a stream through [extraction](/patterns/extraction).",
-      "glossFrom": "source:initiating"
+      "situation": "inside a [workspace](/patterns/workspace), the actor is working on an artifact that already has its own surface and direct controls — a document, a codebase, a canvas, or a plan — or has [lifted one out](/patterns/lifting-out) of a stream.",
+      "glossFrom": "source:initiating",
+      "farSituation": "Where the conversation continues to steer the item, pair the two surfaces with [talk beside the work](/patterns/talk-beside-the-work)."
     },
     {
       "source": "talk-beside-the-work",
@@ -11685,13 +11751,6 @@
       "target": "cognitive-forcing-functions",
       "type": "precedes",
       "situation": "a complete and plausible explanation can make deferring *easier* rather than harder: the actor now holds a justification they didn't have to think through, which is the state a forcing function exists to interrupt",
-      "extractedFrom": "situation:resulting"
-    },
-    {
-      "source": "extraction",
-      "target": "item-view",
-      "type": "precedes",
-      "situation": "the extracted thing has an identity of its own — nameable, linkable, reopenable — which is what a ladder of representations needs before it can render one thing at several depths",
       "extractedFrom": "situation:resulting"
     },
     {

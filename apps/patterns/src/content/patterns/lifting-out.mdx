@@ -1,0 +1,130 @@
+---
+title: Lifting out
+added: 2026-08-07
+updated: 2026-12-01
+role: pattern
+group: application
+activityLevel: action
+lifecycle: application
+mediation: individual
+description: >-
+  Turning a result buried in a chat, comment thread, or note into its own item —
+  with a name, a link, and a place to return to — so it can be worked on and
+  kept apart from the exchange that produced it.
+evidence:
+  - observed
+  - literature
+situation:
+  initiating: >-
+    … a [conversation](/patterns/conversation), a [session](/patterns/session),
+    a [commenting](/patterns/commenting) thread, or a running note is already
+    under way. Inside it, the work has produced a concrete result — a document,
+    a decision, a task, a piece of code, or
+    [generated content](/patterns/generated-content) from an agent — that now
+    needs to outlive the thread that produced it.
+  resulting: >-
+    Give the new item a stable link with [deep linking](/patterns/deep-linking)
+    and show it at the right level of detail — as a small card inside the
+    thread, a row in a list, or a full page — through
+    [item view](/patterns/item-view). Put it in a
+    [workspace](/patterns/workspace) so it picks up the right visibility and
+    defaults, and let the actor edit it directly with
+    [editing in place](/patterns/editing-in-place) rather than asking the thread
+    again. Fill in its starting title and location with
+    [good defaults](/patterns/good-defaults) so lifting out takes one step, and
+    leave tagging or extra fields for later through
+    [incremental formalisation](/patterns/incremental-formalisation). Where the
+    conversation continues to steer the item, pair the two surfaces with
+    [talk beside the work](/patterns/talk-beside-the-work). Mark where it came
+    from with [provenance marking](/patterns/provenance-marking) when an agent
+    produced it or when it moves into a shared space, and add
+    [draft and publish](/patterns/draft-and-publish) when saving and publishing
+    need to stay separate…
+relationships:
+  hosted-by:
+    - conversation
+    - session
+    - commenting
+  follows:
+    - generated-content
+  precedes:
+    - deep-linking
+    - item-view
+  complements:
+    - workspace
+    - editing-in-place
+    - good-defaults
+    - incremental-formalisation
+    - provenance-marking
+    - draft-and-publish
+    - to: inline-interface
+      note: >-
+        an inline interface stays inside the conversation while the actor
+        tinkers; lifting out turns its result into its own item once it outlives
+        the exchange
+  tangential:
+    - to: saved-view
+      note: >-
+        a saved view saves a live query over a collection rather than lifting a
+        produced result out of a thread
+    - to: import-and-export
+      note: >-
+        import and export copies work out into another tool, whereas lifting out
+        turns a result into a standalone item inside the same system
+  enacts:
+    - to: malleability
+      note: >-
+        gives the result a surface of its own that the actor can edit directly
+    - to: shareability
+      note: >-
+        turns something buried in a thread into a linkable item that can be
+        shared on its own
+---
+
+* * *
+
+**When a useful result appears inside a chat, a comment thread, a meeting note, or an ephemeral session, it has no name, link, or place of its own. Finding it again means hunting through the thread and scrolling, closing the thread loses it, and changing it forces every edit back through the exchange that happened to produce it.**
+
+### Forces
+
+- *Keeping the record vs. editing the work*: moving the live version onto its own item lets people edit it directly, but deleting it from the thread leaves a hole in the conversation, and leaving a plain copy behind causes the two to drift apart.
+- *Deciding early vs. deciding later*: people rarely know when a message or reply first appears whether it will matter later. Pulling things out automatically interrupts quick exchanges with items nobody wanted, while offering the action only when a reply is created traps anything that turns out to matter a few turns later.
+- *Keeping context vs. respecting privacy*: a link back to the thread shows why the item exists, yet the destination often has a wider audience or longer life than a private chat or [ephemeral session](/patterns/ephemeral-session), where a live link either exposes private context or breaks.
+- *Where the move applies*: lifting out only helps when the container holds results as passing content rather than standalone items. A document created in a docs tool or a record created in a tracker already has a name and a link, so adding a lift-out step there only gets in the way.
+
+Therefore,
+
+**Let the actor lift any result out of a chat, thread, or note into its own item — with a name, a link, and a place to return to — at any point after it appears, not only when it is created. Make the new item the live version and leave a reference in the original place.**
+
+Where the system lifts long drafts or code out automatically during generation, give the actor an easy way to dismiss or fold back a false positive so throwaway turns do not clutter the [workspace](/patterns/workspace).
+
+## In practice
+
+### Instances
+
+- A pull-request or document comment turned into a tracked issue (GitHub "Reference in new issue", Google Docs comment assigned as a task)
+- A chat message turned into a task (Slack message sent to Linear, Jira, or Asana)
+- A section of a meeting note turned into its own page (Notion "Turn into page", Obsidian note extraction)
+- An email attachment saved as a file in a shared drive (Gmail "Save to Drive")
+- A generated draft or the result of an [inline interface](/patterns/inline-interface) turned into a standalone document or runnable view (Claude Artifacts, ChatGPT Canvas)
+
+### What stays behind in the thread
+
+- *Original message with a backlink*: works best for shared records such as team chat, code reviews, and email. The original message stays readable as written, a link or reply points to the new item, and further edits happen on the new item.
+- *Compact card*: works best for long generated drafts or interactive outputs inside an AI chat. The thread keeps a named card pointing to the item and its versions so the conversation stays easy to scan.
+- *No live link*: needed when lifting out of an [ephemeral session](/patterns/ephemeral-session) or from a private chat into a wider space. The new item carries its own content and, if useful, a plain note of where it came from, without linking back to a discarded or private thread.
+
+## Research on this pattern
+
+- *Turning passing results into standalone objects*: [Beaudouin-Lafon (2000)](https://doi.org/10.1145/332040.332473) describes *reification* — turning a passing exchange or concept into an object people can name, keep, and manipulate directly.
+- *Keeping outcomes from linear chat*: [Fono & Baecker (2006)](https://doi.org/10.1145/1180875.1180944) showed how linear chat streams bury decisions and sub-topics as conversation moves on, making lightweight ways to separate and keep useful parts necessary.
+- *Waiting until content proves its value*: [Shipman & Marshall (1999)](https://link.springer.com/article/10.1023/A:1008716330212) showed why asking people to file and structure work up front fails, supporting lifting results out later once they turn out to matter.
+
+## Resources & references
+
+- Beaudouin-Lafon (2000) [Instrumental interaction: an interaction model for designing post-WIMP user interfaces](https://doi.org/10.1145/332040.332473)
+- Fono & Baecker (2006) [Structuring and supporting persistent chat conversations](https://doi.org/10.1145/1180875.1180944)
+- Shipman & Marshall (1999) [Formality considered harmful: experiences, emerging themes, and directions on the use of formal representations in interactive systems](https://link.springer.com/article/10.1023/A:1008716330212)
+- [AI UX Playground — Chat Artifacts](https://www.aiuxplayground.com/pattern/chat-artifact)
+- [AI Interface Layout Library — Prompt + Canvas](https://ai.designdhaval.com/pattern/prompt-canvas), [AI Workspace](https://ai.designdhaval.com/pattern/workspace)
+- [aiuxpatterns.com — Result Rendered Preview](https://www.aiuxpatterns.com)
