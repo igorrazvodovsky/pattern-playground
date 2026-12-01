@@ -1,8 +1,8 @@
 ---
 title: "Assistance escalation"
 added: 2026-08-29
-updated: 2026-11-16
-description: "How much of the work the system takes on, from a default guess to a procedure the actor hands over, raised or lowered one level at a time on the evidence of use."
+updated: 2026-11-30
+description: "How much of the work each surface offers to take on, from a default guess to a procedure the actor hands over, differentiated across the artifact and raised or lowered on the evidence of use."
 order: 4
 presupposes: >-
   An actor is doing work the system can see, and there is evidence of
@@ -61,16 +61,6 @@ sub-sequences:
           actor never has to restate it to get help. The next step turns the
           inference into offers. Skip this where the actor states the intent,
           as in a conversation.
-      - step: "Present everything the system produces as an offer"
-        rule: suggestion
-        gloss: >-
-          Settle once the terms every higher level inherits: the system
-          proposes and the actor decides. Accepting takes one gesture,
-          declining is cheaper than weighing the offer, and each offer shows
-          its confidence. An offer shown before the actor has formed their
-          own idea narrows what they consider next, and checking how far they
-          rely on it is handled in
-          [calibrating reliance](/sequences/calibrating-reliance#acceptance).
       - step: "Continue what the actor is writing"
         rule: ai-completion
         optional: true
@@ -80,6 +70,13 @@ sub-sequences:
           it. Stay silent when confidence is low. A block generated to be
           reviewed as a whole belongs with delegated results, not here. Skip
           this where nothing is being composed.
+      - step: "Offer options and connections on the surface"
+        rule: suggestion
+        gloss: >-
+          Put concrete proposals on the surface for the actor to weigh. Withhold concrete proposals during
+          open exploration where they would anchor what the actor considers
+          next, and check how far actors rely on them in
+          [calibrating reliance](/sequences/calibrating-reliance#acceptance).
   - id: forward
     title: "Proposing the next move"
     initiating: >-
@@ -87,13 +84,13 @@ sub-sequences:
       can also see the points where one piece of work ends and another
       usually follows, and offer the next move.
     steps:
-      - step: "Propose the next step"
-        rule: next-best-action
+      - step: "Propose the next step at a transition"
+        rule: suggestion
         gloss: >-
-          At a transition point, such as a closed record or a finished
-          output, offer a whole action with the reason for it. These offers
-          arrive uninvited, so spend the channel as carefully as the offers
-          in it; when they may interrupt is decided in
+          At a transition point, such as a closed record, a completed turn, or
+          a finished output, offer a whole action with the reason for it. These
+          offers arrive uninvited, so spend the channel as carefully as the
+          offers in it; when they may interrupt is decided in
           [attention and tempo](/sequences/attention-and-tempo). If the system performs the action instead of proposing it,
           that is delegation, and this sequence ends there.
       - step: "Size the confirmation to what the action does"
@@ -107,10 +104,10 @@ sub-sequences:
   - id: climb
     title: "Adjusting the level of help"
     initiating: >-
-      Every level above the first section is a bet on typical use, and the
-      bets age. Acceptances, dismissals, and corrections build up on each
-      surface, and without a record, whether a level still fits is judged on
-      impressions.
+      Different surfaces call for different degrees of help, and every level
+      above the first section is a bet on typical use that ages over time.
+      Acceptances, dismissals, and corrections build up on each surface, and
+      without a record, whether a level still fits is judged on impressions.
     steps:
       - step: "Keep a record of how offers are used"
         gloss: >-
@@ -119,7 +116,6 @@ sub-sequences:
           per level. This record measures how much help fits; the record of
           reliance measures how closely offers are checked.
       - step: "Move each surface up or down"
-        rule: assisted-task-completion
         gloss: >-
           Raise a surface's level where its offers are routinely accepted and
           the grade allows it, and lower it where they are routinely
@@ -147,5 +143,5 @@ sub-sequences:
 ---
 
 An actor is doing work the system can see, and the system could do part of
-it. Each level of help takes on more of the work, and a surface moves up or
-down over its life rather than settling on a level once.
+it. Different surfaces take different degrees of help, and each surface moves
+up or down over its life rather than settling on a level once.

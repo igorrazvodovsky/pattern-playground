@@ -1,161 +1,75 @@
 ---
 title: Suggestion
 added: 2025-04-02
-updated:
+updated: 2026-11-30
 role: pattern
 evidence:
+  - observed
   - literature
+  - used
 group: application
 activityLevel: action
 mediation: individual
 fun: 🙂 5/5. A part of a bigger attempt to map LLM-related patterns.
+description: "Placing a context-narrowed proposal on a surface for the actor to weigh—an option, a connection, a follow-up, or the next step at a transition—so they can accept it in one gesture, adjust it, or dismiss it cheaply."
 situation:
   initiating: >-
-    the actor faces a blank or a wide choice the system has grounds to narrow — context,
-    their history, or a model under which some continuations are far likelier than
-    others — and starting from nothing is the real cost of the step
-  resulting:
-    - clause: >-
-        the actor's option space now contains a concrete proposal, which is the help and
-        also the anchor: shown before they have formed their own idea, it narrows what
-        they go on to consider, and the alternatives they never reached aren't visible
-        to them as a loss
-      sets-up: [cognitive-forcing-functions]
-    - >-
-      accepting is one gesture and declining is a judgement, so the offer only stays an
-      offer while dismissing it is cheaper than weighing it
-    - >-
-      a suggestion arriving without its confidence reads as an assertion; the actor needs
-      to know how firm the ground under it is to weigh it against what they already think
+    … in [assistance escalation](/sequences/assistance-escalation), the system has grounds from context or history to narrow a wide choice or anticipate what follows a completed step. It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid.
+  resulting: >-
+    Where the problem is still open and a concrete proposal would anchor the actor's thinking, ask an open question through [agent inquiry](/patterns/inquiry-agent) instead. Place suggested follow-ups beside a [prompt](/patterns/prompt) after a reply, or offer starting directions before the first message in its [empty state](/patterns/state-empty#starting-points) that fill the field without sending it. Pair each proposal with [expressed uncertainty](/patterns/expressed-uncertainty) so a guess does not read as an assertion, attach an [explanation](/patterns/explanation) of why it was recommended when the ground is not obvious from context, and route transition-point recommendations that arrive outside the active surface through [notification](/patterns/notification) so they respect the attention budget. Where a proposed action in a conversation carries parameters the actor may want to inspect or adjust before committing, render it as an [inline interface](/patterns/inline-interface) card rather than a bare text chip. Grade any proposal that executes an action by its [action consequences](/patterns/action-consequences) so consequential steps require confirmation or a preview of what they will touch, and where the stakes are high and a one-gesture accept invites rubber-stamping, interpose [cognitive forcing functions](/patterns/cognitive-forcing-functions)…
 relationships:
   hosted-by:
-    - to: prompt
-      note: starter suggestions live in the prompt surface, seeding the request
-  related:
-    - ai-completion
-  instances:
-    - to: assisted-task-completion
-      note: 'the completion spectrum, including [AI completion](/patterns/ai-completion) (inline generation) and [next-best action](/patterns/next-best-action) (workflow-level recommendations)'
-    - to: next-best-action
-      note: suggestion is the broader pattern; next-best action specialises it to recommending workflow steps
+    - prompt
+  precedes:
+    - action-consequences
+    - cognitive-forcing-functions
   complements:
-    - to: collaboration
-      note: Suggestions support collaborative decision-making through AI-assisted discovery
+    - to: agent
+      note: 'powers suggestions via the [inline and ambient modes](/patterns/agent#modes-of-interaction) of interaction'
+    - explanation
+    - notification
+  alternative:
+    - inquiry-agent
+    - to: conversation
+      note: open-ended dialogue and question-driven scaffolding preserve divergent exploration where concrete suggestions would anchor the actor
   enacts:
     - to: adaptation
       note: suggestion refines its output over time from observed acceptance and rejection
     - to: formality
       note: suggestions ease the step from informal intent to formal expression, formalising by recognition rather than recall
     - to: agency
-      note: the system proposes and the actor disposes; accept, modify, or reject keeps the final say with the user
+      note: the system proposes and the actor disposes; accept, modify, or reject keeps the final say with the actor
     - to: temporality
       note: visualising the future — a suggestion puts a possible next state in front of the actor before they act
-  alternative:
-    - to: conversation
-      note: dialogue forms that provide alternatives to suggestion-based interaction
 ---
-The offer of a system-generated recommendation that the actor can accept, modify, or reject, balancing automation with agency.
 
-## Input assistance
+* * *
 
-{/* Detect: As a user, I need to see which values were suggested by the system. */}
-{/* Explain: As a user, I want to understand the reasoning behind the system recommendation. */}
-{/* Compare: As a user, I need to be able to compare existing human input with the system recommendation. */}
-{/* Act: As user, I want to accept or reject system recommendations. */}
+**When an actor faces a wide set of options or finishes one step of a task with several plausible ways forward, finding the likely option or next move unaided slows the work to recall and search. Yet a concrete proposal placed on the surface is also an anchor: shown too early, while the actor is still framing the problem, it narrows what they consider next, and when uninvited proposals arrive mid-thought or pile up unresolved, the actor stops reading them altogether.**
 
-### Conversation
+A suggestion places a context-narrowed proposal on the surface for the actor to weigh: a candidate value or tag ([tagging](/patterns/tagging), [prompt scaffolding](/patterns/prompt-scaffolding)), an inferred connection between items ([dynamic hyperlinks](/patterns/dynamic-hyperlinks)), a follow-up question after a reply, or the next workflow action after [generated content](/patterns/generated-content) lands, a turn reaches [sequence completion](/patterns/sequence-completion), or a record closes. A fixed set of rewrite buttons under every reply (*shorter*, *warmer*, *more formal*) is a menu of [instructed revisions](/patterns/instructed-revision) rather than a suggestion unless the system picks them from the reply; a proposed edit to existing content belongs to [change review](/patterns/change-review).
 
-Clues for what's possible and what to do next.
+Whether to surface a suggestion—and whether accepting it should stage a draft or commit immediately—depends on the state of the work, who owns the wording, and what acting will change. During early, open-ended framing in a complex domain, concrete proposals anchor the actor on the system's framing and homogenise results even when the suggestions are good ([Maier et al., 2025](https://arxiv.org/abs/2510.23324)); there, asking open questions or proposing angles to check preserves exploration, whereas once a draft, item, or transition breakpoint is reached, concrete proposals speed convergence. Once an offer is shown, completeness, authoring ownership, and consequences decide how clicking behaves: a complete, easily reversed offer (a follow-up query, a tag, or a safe action such as archiving or running checks) can commit in one gesture, whereas an incomplete offer, a message in the actor's own voice, or an action with parameters and side effects belongs staged for editing or inspection first.
 
-<Demo spec="prompt-suggestions" label="Suggested prompts: what the assistant can do before the first message, what could follow after each reply" />
+Therefore,
 
-#### Starting points
+**Place a small set of context-narrowed proposals—spanning distinct directions rather than near-duplicates—on the surface where the choice is made or where one step ends, and state the ground or confidence behind each offer when it is not obvious from context. Withhold concrete answer proposals during open exploration when they would anchor the actor's thinking. Commit complete, easily reversed proposals in one gesture, and stage incomplete, actor-authored, or consequential proposals for editing or inspection before they run, pairing the set with a custom input when the actor may need to steer beyond the offered choices and signalling clearly whether clicking stages or commits. Keep dismissing or ignoring every proposal cheaper than evaluating it, clearing unaccepted offers as the context moves on and remembering explicit dismissals so rejected offers do not resurface.**
 
-An empty field before the first message can offer starting points in two steps. A row names kinds of request, best as the verb that would start one (draft, summarise, explain); opening a kind shows a few requests of that kind, each with a line on what it produces. Nothing is open at first, so the actor sees the directions before any concrete request, which keeps the [fixation risk](#fixation-risk) lower than a set of examples shown straight away. Pressing a request puts it in the field rather than sending it, so the actor can change it first.
+Never let uninvited recommendations interrupt mid-step or accumulate into an unresolved backlog; when offers pile up or fire without enough contextual signal, actors stop attending to the channel altogether. When suggestions arrive asynchronously after a reply or state change, reserve space or anchor them so they do not shift active controls or scroll position.
 
-<Demo spec="prompt-starters" label="Starting points: kinds of request beneath the field, each opening a few requests that fill it" />
-
-The second step can also happen in the field. Pressing a verb writes it there, and the field offers ways to continue it, with what is already written set apart from what each completion adds. The actor can pick one, or keep typing past them.
-
-<Demo spec="prompt-completions" label="Starting points in the field: a verb starts the request, and completions offer ways to continue it" />
-
-{/* **Example:** In a chat interface, when a user types "I need help with", the system might suggest completing phrases like "booking a meeting", "resetting my password", or "accessing my account". */}
-
-### Form
-
-Auto-completion and smart defaults reduce cognitive load and prevent errors.
-
-{/* **Example:** An address form that suggests postal codes based on the entered city, or a date picker that highlights recommended appointment slots based on availability. */}
-
-#### Form element
-
-Individual form fields can provide contextual suggestions as users interact with them.
-
-{/* **Example:** A search field that shows recent searches, popular queries, or filtered suggestions based on the current input. */}
-
-## Suggesting relationships
-
-The system can identify and propose connections between data points that users might not have considered.
-
-{/* **Example:** When viewing a customer record, the system suggests "People you may also want to contact" based on shared projects, departments, or interaction history. */}
-
-## Proposing solutions
-
-Intelligent recommendations for actions or workflows based on current context and user patterns.
-
-{/* **Example:** After a user reports a bug, the system suggests relevant documentation, similar resolved issues, or the most appropriate team member to assign the ticket to. */}
-
-## Certainty
-
-Suggestions should communicate their confidence level to help users make informed decisions.
-
-{/* **Example:** A recommendation engine shows "95% match" for highly confident suggestions, "Possible match" for moderate confidence, and "You might also like" for exploratory suggestions. */}
-
-## Adjustment
-
-Users should be able to refine or modify suggestions to better match their needs.
-
-{/* **Example:** A calendar scheduling assistant suggests meeting times, but allows users to specify preferences like "only mornings" or "avoid Fridays" to improve future recommendations. */}
-
-## Limitations
-
-### Fixation risk
-
-Providing explicit suggestions can constrain creative exploration through fixation effects:
-
-- Users anchor to AI-generated examples rather than exploring alternatives
-- Ideas homogenise as multiple users converge on similar AI-suggested approaches
-- Diversity decreases even when users generate initial ideas before seeing suggestions
-- Lower elaboration depth compared to question-driven approaches (65% minor elaboration, 25% no elaboration in suggestion-based dialogue vs 55% substantive elaboration in question-driven)
-
-Research shows suggestion-based dialogue reduces both individual creativity and collective diversity (Maier et al. 2025). The effect occurs because concrete examples limit the solution space users consider, even when suggestions are high quality.
-
-**Mitigation strategies:**
-- Use question-driven scaffolding or ambiguous analogies that leave interpretive space for human creativity rather than concrete examples
-- Delay suggestions until after initial ideation to reduce anchoring
-- Present suggestions as inspiration rather than recommendations
-- Provide diverse suggestion sets from different conceptual domains
-- Consider whether the task benefits more from exploration (use questions) or optimisation (use suggestions)
-
-See [Conversation](/patterns/conversation) dialogue forms for alternative interaction patterns that preserve diversity and elaboration depth.
-
-## Dismission and override
-
-Users must have clear paths to reject suggestions and provide alternative input.
-
-{/* **Example:** Autocomplete suggestions include an "×" button to dismiss individual suggestions, and users can type past suggestions to enter custom values. */}
+<Demo spec="prompt-suggestions" label="Suggested follow-ups: what could follow after each reply" />
 
 ## Related components
 
 - <ComponentRef id="components-messaging--docs">Messaging</ComponentRef>
 
+## Research on this pattern
+
+- *Fixation and reduced diversity from concrete suggestions*: comparing human-led and model-led co-creation, [Maier, Schneider & Feuerriegel (2025)](https://arxiv.org/abs/2510.23324) found that concrete AI suggestions reduced individual divergence and collective diversity compared to question-driven dialogue, with anchoring persisting even when participants generated initial ideas before seeing suggestions.
+
 ## Resources & references
 
 - Maier, Schneider, Feuerriegel (2025) [Partnering with Generative AI: Experimental evaluation of human-led and model-led interaction in human-AI co-creation](https://arxiv.org/abs/2510.23324)
-
-{/* https://experience.sap.com/fiori-design-web/recommendations/ */}
-{/* https://www.nngroup.com/articles/prompt-suggestions/ */}
-
-## To-do
-
-- Revision chips under a generated reply (more concise, add details, more formal) are suggestions only when the system picks them from the reply; a fixed set is a menu of [instructed revisions](/patterns/instructed-revision). Use the distinction when this page is shaped: a suggestion is narrowed by context, not just laid out as a proposal.
+- Horvitz (1999) [Principles of mixed-initiative user interfaces](https://dl.acm.org/doi/10.1145/302979.303030). CHI '99
+- [NN/g — Prompt suggestions](https://www.nngroup.com/articles/prompt-suggestions/)
+- [SAP Fiori — Recommendations](https://experience.sap.com/fiori-design-web/recommendations/)

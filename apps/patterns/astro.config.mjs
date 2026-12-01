@@ -16,9 +16,11 @@ export default defineConfig({
   integrations: [mdx(), react(), validateCrossReferences()],
   publicDir: path.resolve(__dirname, '../../public'),
   redirects: {
+    '/patterns/assisted-task-completion': '/sequences/assistance-escalation',
     '/patterns/dashboard': '/patterns/purpose-keyed-view',
     '/patterns/dry-run': '/patterns/trial-run',
     '/patterns/embedded-intelligence': '/patterns/agent-fallback',
+    '/patterns/next-best-action': '/patterns/suggestion',
     '/patterns/text-lense': '/patterns/text-lens',
     '/patterns/transparent-reasoning': '/patterns/work-trail',
   },

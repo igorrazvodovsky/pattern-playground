@@ -141,7 +141,7 @@ The relationships defined below should be read in this register throughout.
 | Relation | Edge | A whole/general… | Example |
 |---|---|---|---|
 | component–integral (part/whole) | `enables` | …is *made up of* its parts | Bounded choice `enables` Form |
-| genus–species (kind) | `instantiates` | …is *specialised into* variants | Autocomplete `instantiates` Assisted task completion |
+| genus–species (kind) | `instantiates` | …is *specialised into* variants | Validation `instantiates` Status feedback |
 | member–collection (grouping) | `surveys` | …merely *gathers* members for browsing | Operations `surveys` its operation patterns |
 
 These are different relations and are **not transitive across types**: do not traverse `surveys` → `enables` → `instantiates` as a single path. A composite *pattern* (Form) is a `pattern` that uses `enables`/`instantiates` to reach its constituents; only a `collection` page uses `surveys`. Misfiling a composite pattern as a collection (the retired `umbrella` conflation) collapsed component-integral parts into membership and broke this distinction.
@@ -464,7 +464,7 @@ before the first query function is written.
 
 8. ~~*Pattern–foundation edge treatment*~~ — superseded 2026-11-26: foundations left the pattern graph as reader-facing essays reached by plain prose citations, and `serves` (minted 2026-07-12) and the four-arm foundation tiebreaker retired with them.
 
-9. *Is the record-driven re-decision an edge?* Four patterns revise a standing decision on the evidence of the activity log: standing instructions (behaviour), bounded autonomy (authority), cognitive forcing functions (scrutiny) and assisted task completion (the level of help). Only bounded autonomy types the connection, as `complements`. The rest is told in activity log's resulting situation and in the sequences. Open: whether prose is enough, or whether the four are a `precedes` from the record that the vocabulary should name.
+9. *Is the record-driven re-decision an edge?* Three patterns revise a standing decision on the evidence of the activity log: standing instructions (behaviour), bounded autonomy (authority) and cognitive forcing functions (scrutiny). The assistance escalation sequence revises the level of help the same way. Only bounded autonomy types the connection, as `complements`. The rest is told in activity log's resulting situation and in the sequences. Open: whether prose is enough, or whether the three are a `precedes` from the record that the vocabulary should name.
 
 ## Structural invariants
 

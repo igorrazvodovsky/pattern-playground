@@ -86,11 +86,6 @@
       "lifecycle-stage": null,
       "mediation": null
     },
-    "assisted-task-completion": {
-      "activity-level": "action",
-      "lifecycle-stage": null,
-      "mediation": "individual"
-    },
     "attribute-visibility": {
       "activity-level": "action",
       "lifecycle-stage": "seeking",
@@ -510,11 +505,6 @@
       "activity-level": "action",
       "lifecycle-stage": null,
       "mediation": null
-    },
-    "next-best-action": {
-      "activity-level": "action",
-      "lifecycle-stage": null,
-      "mediation": "individual"
     },
     "notification": {
       "activity-level": "action",

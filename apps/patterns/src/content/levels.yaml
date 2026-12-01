@@ -251,11 +251,10 @@
     - title: Help inside the work
       section: Work with an agent
       lead: >-
-        Let the system offer help inside the work, from a suggestion to the
-        whole next step, raised or lowered on the evidence of use.
+        Let the system offer help inside the work: a proposal the actor
+        weighs, from a candidate option or connection to the next step at a
+        transition in the workflow.
       patterns:
-        - assisted-task-completion
-        - next-best-action
         - suggestion
     - title: Conversation
       section: Work with an agent

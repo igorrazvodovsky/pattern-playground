@@ -1,7 +1,7 @@
 ---
 title: AI completion
 added: 2026-03-25
-updated:
+updated: 2026-11-30
 role: pattern
 evidence:
   - observed
@@ -11,64 +11,51 @@ group: application
 activityLevel: action
 mediation: individual
 fun: 🙂 4/5. The interesting lens is seeing this as a continuation of *autocomplete* rather than an AI-specific thing.
+description: "Continuing what the actor is typing with inline ghost text at the cursor so they can accept a generated phrase in stride or keep typing past it."
 situation:
-  resulting:
-    - clause: >-
-        inline generation makes accepting cheaper than evaluating, so
-        over-reliance accrues by default — deliberate friction is the countermove
-      sets-up: [cognitive-forcing-functions]
+  initiating: >-
+    … in [assistance escalation](/sequences/assistance-escalation), inside a [block-based editor](/patterns/block-based-editor) or a [form](/patterns/form) field, the actor is composing text or code and deterministic lookup from [autocomplete](/patterns/autocomplete) has run out because the next words have to be generated rather than matched from an index. It continues the actor's sentence at the cursor where pausing to weigh a separate [suggestion](/patterns/suggestion) on the surface would break their train of thought.
+  resulting: >-
+    Where the system generates a whole passage or derived block rather than a phrase in flight, hand over to [generated content](/patterns/generated-content), and pair derived values with an [explanation](/patterns/explanation) so the actor can see where the completion came from. Where accepting an unverified continuation carries real stakes or narrows creative work, interpose [cognitive forcing functions](/patterns/cognitive-forcing-functions) so single-keystroke acceptance does not turn into uncritical deferral…
 relationships:
+  hosted-by:
+    - block-based-editor
+  precedes:
+    - cognitive-forcing-functions
+  complements:
+    - to: agent
+      note: 'powers AI completion via the [inline mode](/patterns/agent#modes-of-interaction) of interaction'
+    - generated-content
+    - explanation
+  alternative:
+    - to: suggestion
+      note: AI completion continues what the actor is typing so they can keep going; a suggestion puts a proposal on the surface to be weighed. Fixation risk and dismissal apply to both
+  related:
+    - to: autofill
+      note: autofill populates whole fields from stored personal records before typing begins, whereas AI completion generates a continuation in flight as the actor writes
   enacts:
     - to: agency
       note: the actor remains in creative lead; the system only proposes
     - to: adaptation
       note: ai completion adjusts its output over time from observed actor corrections
-  complements:
-    - to: assisted-task-completion
-      note: the spectrum this pattern belongs to
-    - to: suggestion
-      note: AI completion is a suggestion mechanism; fixation risk and dismissal apply directly
-    - to: agent
-      note: 'powers AI completion via the [inline mode](/patterns/agent#modes-of-interaction) of interaction'
-    - to: generated-content
-      note: block generation is closer to this pattern than to inline completion
-    - to: explanation
-      note: explaining *why* a completion was suggested, especially for derived values
-  hosted-by:
-    - to: block-based-editor
-      note: the block editor is a natural container for AI completion
-  related:
-    - autofill
 ---
-Proposing [generated content](/patterns/generated-content) — phrases, sentences, paragraphs, or derived values — as the actor composes, to anticipate what comes next.
 
-Part of the [assisted task completion](/patterns/assisted-task-completion) spectrum — the co-creative middle, where the system generates alongside the actor.
-The system proposes what it *thinks* the actor wants to say, which raises [trust](/patterns/agency) and agency questions that don't come up with deterministic patterns like [autocomplete](/patterns/autocomplete) or [autofill](/patterns/autofill).
+* * *
 
-{/* ## When it works */}
+**Writing routine phrases, boilerplate, and predictable continuations by hand slows composition, yet pausing to invoke a prompt or pick from a dropdown interrupts the actor's train of thought for a few words they were already in the middle of writing. At the same time, inline prose that looks too finished or arrives on every keystroke pulls the actor from composing their own thought into proof-reading the model's.**
 
-{/* - Reducing repetitive or formulaic writing (email replies, boilerplate code, standard phrases) */}
-{/* - The suggestion can be accepted with a single keystroke (Tab) and dismissed by simply continuing to type */}
-{/* - Gmail Smart Compose reduces writing time by 30–40%; GitHub Copilot users completed tasks 55.8% faster — but acceptance rates sit at only 21–33%, meaning most suggestions get rejected */}
+Even when inline completion cuts writing and coding time substantially, actors reject two-thirds to four-fifths of what is offered, so the pattern stands or falls on zero-cost dismissal and silence when confidence is low. Because the actor is composing rather than picking from a list, a short pause before ghost text appears is less disruptive than a delayed dropdown, whereas an unstable guess flashed mid-word breaks concentration immediately. Single-keystroke acceptance also carries two costs: plausible errors slip past review when accepting is easier than checking, and model continuations pull prose toward dominant phrasing, flattening personal and cultural voice even when the actor edits what was offered.
 
-{/* ## When it fails */}
+Therefore,
 
-{/* - Suggestions are wrong but plausible enough to slip past uncritical review ([automation bias](/patterns/agent#algorithmic-loafing)) */}
-{/* - Output homogenises — AI suggestions can flatten cultural nuances and push writing toward dominant styles (Dhillon et al. 2024) */}
-{/* - Calibration takes time: ~11 weeks for developers to fully realise productivity gains from AI code completion (Microsoft research) */}
+**Render a single predicted continuation directly ahead of the cursor in a visibly lighter treatment than the actor's own text, let a single keystroke accept it, and clear it the instant the actor types anything else. Suppress the continuation whenever confidence is low or the actor is editing mid-word, and wait for a brief pause in typing rather than flashing unstable guesses on every keystroke.**
 
-## Inline completion vs. block generation
+Keep inline completion to a phrase or line the actor can take in at a glance; once the system generates a paragraph, reply draft, or multi-line function that has to be read and judged as an object, present it as [generated content](/patterns/generated-content) or a diff for [change review](/patterns/change-review), and suppress completions during open ideation where premature phrasing would anchor the actor's thought.
 
-*Inline completion* continues the actor's current thought — ghost text extending the cursor position. The actor evaluates character by character whether the suggestion matches their intent. Good predictions get accepted almost automatically; divergence is instant (keep typing). Gmail Smart Compose and GitHub Copilot single-line suggestions work this way.
+## Research on this pattern
 
-*Block generation* produces a discrete chunk the actor reviews as a whole — a paragraph, a code function, a reply draft. Evaluation here is more conscious: read, judge, accept or edit. This sits closer to [generated content](/patterns/generated-content) than to completion, and the design shifts toward review and editing affordances.
-
-## Design considerations
-
-- Suggestions should feel *lighter* than the actor's own input — ghost text, reduced opacity, vanishing the moment the actor types something different. The suggestion should not compete with the actor's flow.
-- Watch for [fixation risk](/patterns/suggestion#fixation-risk): a concrete AI suggestion can narrow creative exploration. For generative tasks, question-driven scaffolding may preserve more diversity.
-- Latency tolerance is higher than for [autocomplete](/patterns/autocomplete) because the actor is composing, not selecting — a delay before ghost text appears is less disruptive than a delayed dropdown.
-- Suppress suggestions when the model's uncertainty is high. Low-quality completions erode trust faster than silence does.
+- *Acceptance rates, speedup, and calibration*: on a programming benchmark, [Peng et al. (2023)](https://arxiv.org/abs/2302.06590) found that GitHub Copilot users finished tasks 55.8% faster, while field telemetry reports roughly 11 weeks of use before developers calibrate when to attend to or ignore completions.
+- *Stylistic homogenisation*: [Dhillon et al. (2024)](https://arxiv.org/abs/2409.11360) show that inline writing completions shift prose toward dominant Western styles and reduce individual and cultural variation.
 
 ## Resources & references
 

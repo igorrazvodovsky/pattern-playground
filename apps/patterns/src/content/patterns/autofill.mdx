@@ -15,8 +15,7 @@ situation:
     [form](/patterns/form), a static guess from
     [good defaults](/patterns/good-defaults) cannot supply the actor's own
     specific value, yet the browser, a password manager, or the application
-    already holds it. This forms the stored-value step near the floor of
-    [assisted task completion](/patterns/assisted-task-completion).
+    already holds it.
   resulting: >-
     Pair autofill with [review before submitting](/patterns/review-before-submitting)
     whenever a stale or misapplied record submitted unread would carry a real
@@ -30,7 +29,6 @@ relationships:
     - form
   complements:
     - autocomplete
-    - assisted-task-completion
     - suggestion
     - review-before-submitting
   enacts:

@@ -261,14 +261,8 @@
       "path": "/patterns/ai-completion",
       "role": "pattern",
       "situation": {
-        "resulting": [
-          {
-            "clause": "inline generation makes accepting cheaper than evaluating, so over-reliance accrues by default — deliberate friction is the countermove",
-            "setsUp": [
-              "cognitive-forcing-functions"
-            ]
-          }
-        ]
+        "initiating": "… in [assistance escalation](/sequences/assistance-escalation), inside a [block-based editor](/patterns/block-based-editor) or a [form](/patterns/form) field, the actor is composing text or code and deterministic lookup from [autocomplete](/patterns/autocomplete) has run out because the next words have to be generated rather than matched from an index. It continues the actor's sentence at the cursor where pausing to weigh a separate [suggestion](/patterns/suggestion) on the surface would break their train of thought.",
+        "resulting": "Where the system generates a whole passage or derived block rather than a phrase in flight, hand over to [generated content](/patterns/generated-content), and pair derived values with an [explanation](/patterns/explanation) so the actor can see where the completion came from. Where accepting an unverified continuation carries real stakes or narrows creative work, interpose [cognitive forcing functions](/patterns/cognitive-forcing-functions) so single-keystroke acceptance does not turn into uncritical deferral…"
       },
       "group": "application",
       "evidence": [
@@ -334,39 +328,6 @@
       ]
     },
     {
-      "id": "assisted-task-completion",
-      "title": "Assisted task completion",
-      "category": "Actions",
-      "path": "/patterns/assisted-task-completion",
-      "role": "pattern",
-      "situation": {
-        "initiating": "pre-population has run out: the values that could be guessed from context or pulled from what the system already stores are in place, and what's left is work the actor would otherwise do themselves — which the system could take part of, if it were allowed to offer",
-        "resulting": [
-          {
-            "clause": "the loop is the system offering and the actor deciding, so dismissal has to stay cheap: an offer that cannot be waved away quickly is no longer an offer"
-          },
-          {
-            "clause": "each surface offers help at some level, usually chosen for typical use; some systems move the level up or down as accepted and dismissed offers accumulate"
-          },
-          {
-            "clause": "the more of the work the system takes on, the more trust the actor has to extend before accepting anything — so how an offer accounts for itself stops being decoration",
-            "setsUp": [
-              "work-trail"
-            ]
-          },
-          {
-            "clause": "the four sit at opposite ends of one spectrum and can't be tuned together: the offers a skilled actor barely notices and the offers that demand a deliberate judgement are the same move at incomparable stakes"
-          }
-        ]
-      },
-      "group": "application",
-      "evidence": [
-        {
-          "kind": "literature"
-        }
-      ]
-    },
-    {
       "id": "attribute-visibility",
       "title": "Attribute visibility",
       "category": "Actions",
@@ -412,7 +373,7 @@
       "path": "/patterns/autocomplete",
       "role": "pattern",
       "situation": {
-        "initiating": "… in [assistance escalation](/sequences/assistance-escalation) or inside a [form](/patterns/form) field, a static guess from [good defaults](/patterns/good-defaults) has given way to the actor typing their own value, or a field draws from a set too large to show in full. This forms the reactive tier of [assisted task completion](/patterns/assisted-task-completion).",
+        "initiating": "… in [assistance escalation](/sequences/assistance-escalation) or inside a [form](/patterns/form) field, a static guess from [good defaults](/patterns/good-defaults) has given way to the actor typing their own value, or a field draws from a set too large to show in full.",
         "resulting": "When the field requires a value from a fixed set too large to display up front, pair autocomplete with [bounded choice](/patterns/bounded-choice) to turn the list into a searchable picker. Where the system already holds the actor's value in a profile, earlier session, or browser record, let [autofill](/patterns/autofill) supply it before typing begins. Pair the same narrowing list with [searching](/patterns/searching) in a query box, with [filtering](/patterns/filtering) inside a filter clause, and with a [command menu](/patterns/command-menu) to locate actions and navigation targets. Where candidates shift from matching a known index to proposing related or inferred options, treat them as a [suggestion](/patterns/suggestion); and where the continuation must be generated rather than looked up, hand over to [AI completion](/patterns/ai-completion)…"
       },
       "realisedBy": [
@@ -437,7 +398,7 @@
       "path": "/patterns/autofill",
       "role": "pattern",
       "situation": {
-        "initiating": "… in [assistance escalation](/sequences/assistance-escalation) or inside a [form](/patterns/form), a static guess from [good defaults](/patterns/good-defaults) cannot supply the actor's own specific value, yet the browser, a password manager, or the application already holds it. This forms the stored-value step near the floor of [assisted task completion](/patterns/assisted-task-completion).",
+        "initiating": "… in [assistance escalation](/sequences/assistance-escalation) or inside a [form](/patterns/form), a static guess from [good defaults](/patterns/good-defaults) cannot supply the actor's own specific value, yet the browser, a password manager, or the application already holds it.",
         "resulting": "Pair autofill with [review before submitting](/patterns/review-before-submitting) whenever a stale or misapplied record submitted unread would carry a real cost. Where the actor is typing a value that is not stored in full—such as a lookup from a large index—use [autocomplete](/patterns/autocomplete) to complete it in flight. Where the system is proposing an inferred option for the actor to weigh rather than filling a stored record, offer a [suggestion](/patterns/suggestion) instead…"
       },
       "evidence": [
@@ -659,7 +620,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… [onboarding](/patterns/onboarding) spans more than one sitting, and several of the setup and learning tasks that bring the actor to competent use can be taken in any order. Charted progress gives that onboarding a bounded path the actor can return to across sessions.",
-        "resulting": "Report each completed milestone through [status feedback](/patterns/status-feedback) at the moment it finishes, and update the list so the actor always sees where they stand. Where a single milestone involves an ordered sequence of inputs of its own, let [step by step](/patterns/step-by-step) carry the actor through that item before returning them to the list. Where the right next move depends on the actor's specific data or behaviour rather than a shared set of milestones, hand off to [next-best action](/patterns/next-best-action) instead of a fixed checklist…"
+        "resulting": "Report each completed milestone through [status feedback](/patterns/status-feedback) at the moment it finishes, and update the list so the actor always sees where they stand. Where a single milestone involves an ordered sequence of inputs of its own, let [step by step](/patterns/step-by-step) carry the actor through that item before returning them to the list. Where the right next move depends on the actor's specific data or behaviour rather than a shared set of milestones, hand off to a [suggestion](/patterns/suggestion) for the next step instead of a fixed checklist…"
       },
       "seed": true,
       "evidence": [
@@ -1555,7 +1516,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… the artifact has an [agent](/patterns/agent) in it, and part of what the actor reads and works on was produced by it from a [prompt](/patterns/prompt), [reference material](/patterns/reference-material), and the context it was given, including what [memory](/patterns/memory) carried in. The output may be a reply in a [conversation](/patterns/conversation), a draft, a set of edits, or a generated interface.",
-        "resulting": "Let the actor steer the output in words with [instructed revision](/patterns/instructed-revision), which works from the output they have, or request another version through [regeneration](/patterns/regeneration), which draws again from the request, for the whole output or for a selected passage. Where the request itself was at fault, let them change the [prompt](/patterns/prompt) and draw again from it, and where they already have the wording in mind, [editing in place](/patterns/editing-in-place) is more direct. Move corrections that have to be repeated on every run into [standing instructions](/patterns/standing-instructions). Ground individual claims in their sources with [citation](/patterns/citation), mark weakly supported parts with [expressed uncertainty](/patterns/expressed-uncertainty), and label machine output with [provenance marking](/patterns/provenance-marking) when it mixes with human writing or leaves the tool. Pair the result with a [work trail](/patterns/work-trail) or [explanation](/patterns/explanation) to show how it was produced, and add [cognitive forcing functions](/patterns/cognitive-forcing-functions) before acceptance where an unchecked error would be costly. When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or [next-best action](/patterns/next-best-action) to propose the next step…"
+        "resulting": "Let the actor steer the output in words with [instructed revision](/patterns/instructed-revision), which works from the output they have, or request another version through [regeneration](/patterns/regeneration), which draws again from the request, for the whole output or for a selected passage. Where the request itself was at fault, let them change the [prompt](/patterns/prompt) and draw again from it, and where they already have the wording in mind, [editing in place](/patterns/editing-in-place) is more direct. Move corrections that have to be repeated on every run into [standing instructions](/patterns/standing-instructions). Ground individual claims in their sources with [citation](/patterns/citation), mark weakly supported parts with [expressed uncertainty](/patterns/expressed-uncertainty), and label machine output with [provenance marking](/patterns/provenance-marking) when it mixes with human writing or leaves the tool. Pair the result with a [work trail](/patterns/work-trail) or [explanation](/patterns/explanation) to show how it was produced, and add [cognitive forcing functions](/patterns/cognitive-forcing-functions) before acceptance where an unchecked error would be costly. When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step…"
       },
       "evidence": [
         {
@@ -1577,7 +1538,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… in [making changes](/sequences/making-changes) or at the start of [assistance escalation](/sequences/assistance-escalation), a [form](/patterns/form) or a [wizard](/patterns/wizard) step now holds fields and [bounded choices](/patterns/bounded-choice), and [onboarding](/patterns/onboarding) has routine setup decisions to settle before the actor reaches their first result. Where typical use, general context, or [remembered state](/patterns/remembered-state) already points to a safe value, those fields do not need to start blank for [forgiving](/patterns/forgiving-format) or [structured format](/patterns/structured-format) entry.",
-        "resulting": "Pair defaults with [localization](/patterns/localization) so locale-dependent guesses such as language, timezone, and formats match the actor's region. Where the actor starts typing a value of their own, hand over to [autocomplete](/patterns/autocomplete) for completion in flight; where the system already holds the actor's actual value in a profile, earlier session, or browser record, let [autofill](/patterns/autofill) take over from guessing. Where a static guess stops sufficing and the system needs to participate in the work itself, continue into [assisted task completion](/patterns/assisted-task-completion). Where a standing default does not fit an actor on an axis they care about, let them override it once in [settings](/patterns/settings) so the preference holds across sessions; and where confidence is too low to pre-fill a value directly, offer a [suggestion](/patterns/suggestion) instead of committing a guess on the actor's behalf…"
+        "resulting": "Pair defaults with [localization](/patterns/localization) so locale-dependent guesses such as language, timezone, and formats match the actor's region. Where the actor starts typing a value of their own, hand over to [autocomplete](/patterns/autocomplete) for completion in flight; where the system already holds the actor's actual value in a profile, earlier session, or browser record, let [autofill](/patterns/autofill) take over from guessing. Where a standing default does not fit an actor on an axis they care about, let them override it once in [settings](/patterns/settings) so the preference holds across sessions. Where confidence is too low to pre-fill a value directly, offer a [suggestion](/patterns/suggestion) instead of committing a guess on the actor's behalf…"
       },
       "evidence": [
         {
@@ -1875,7 +1836,7 @@
       "path": "/patterns/inquiry-agent",
       "role": "pattern",
       "situation": {
-        "initiating": "an activity is under way and the agent is missing something it can't infer — a required value, a constraint, a choice between candidates it can't rank — so the work stops until the actor supplies it",
+        "initiating": "an activity is under way and the agent is either missing something it can't infer — a required value, a constraint, a choice between candidates it can't rank — or the problem is still open-ended and offering a concrete proposal would anchor the actor's thinking before they have framed their own direction",
         "resulting": [
           {
             "clause": "the missing value is captured and confirmed, and the activity resumes at the step that needed it"
@@ -2214,34 +2175,6 @@
           "kind": "literature"
         }
       ]
-    },
-    {
-      "id": "next-best-action",
-      "title": "Next-best action",
-      "category": "Actions",
-      "path": "/patterns/next-best-action",
-      "role": "pattern",
-      "situation": {
-        "initiating": "the actor is at a transition point in a workflow the system can read — it knows what they just finished and holds enough signal to name a plausible next step — and what's worth proposing is a whole action rather than a value, so nothing further down the completion spectrum reaches it",
-        "resulting": [
-          {
-            "clause": "the system proposes actions rather than values, so accepting one commits the actor to something whose consequences they didn't work out themselves; what guards the accept has to be proportional to what the action does",
-            "setsUp": [
-              "action-consequences"
-            ]
-          },
-          {
-            "clause": "where the stakes are high, the recommendation being easy to accept is the problem rather than the feature — the accept needs a beat of deliberate thought built into it",
-            "setsUp": [
-              "cognitive-forcing-functions"
-            ]
-          },
-          {
-            "clause": "recommendations now arrive uninvited, at moments the system picked; a pile of them nobody resolved teaches the actor to stop reading the channel at all"
-          }
-        ]
-      },
-      "group": "application"
     },
     {
       "id": "notification",
@@ -2663,7 +2596,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… the actor is working in a [conversation](/patterns/conversation), inside a bounded [session](/patterns/session), with an [agent](/patterns/agent) in [delegating a task](/sequences/delegating-a-task), or anywhere in an artifact [addressable in words](/patterns/addressable-in-words). A prompt helps complete these larger patterns when the actor's intent has no dedicated control or command name to reach it by; where it does, a [command menu](/patterns/command-menu) reaches it faster and more predictably.",
-        "resulting": "Where a blank input leaves the actor unsure what the system can do, host starter [suggestions](/patterns/suggestion) on the prompt surface to seed an example request. Let the actor attach or @-mention [reference material](/patterns/reference-material) inside the prompt, and read what they already have open or selected through [view as context](/patterns/view-as-context) so they do not have to name what is in front of them. Where the task is repetitive and high-constraint and open prose keeps leaving required parameters out, structure the input with [prompt scaffolding](/patterns/prompt-scaffolding); where the request is complex and missing constraints would be costly to guess wrong, treat it as an [open request](/patterns/open-request) and let [agent inquiry](/patterns/inquiry-agent) ask back for what is missing. Feed the submitted prompt and its bound context into [generated content](/patterns/generated-content), then follow the initial output with [instructed revision](/patterns/instructed-revision) to steer what came back or [regeneration](/patterns/regeneration) to draw another attempt. When a working prompt recurs across items, let the actor save it as a [template](/patterns/template); when the same instruction has to be repeated in every session, promote it to [standing instructions](/patterns/standing-instructions) so it holds on every run…"
+        "resulting": "Where a blank input leaves the actor unsure what the system can do, offer starting points in its [empty state](/patterns/state-empty#starting-points) to seed an example request, and after a reply place suggested follow-ups beside the field as [suggestions](/patterns/suggestion). Let the actor attach or @-mention [reference material](/patterns/reference-material) inside the prompt, and read what they already have open or selected through [view as context](/patterns/view-as-context) so they do not have to name what is in front of them. Where the task is repetitive and high-constraint and open prose keeps leaving required parameters out, structure the input with [prompt scaffolding](/patterns/prompt-scaffolding); where the request is complex and missing constraints would be costly to guess wrong, treat it as an [open request](/patterns/open-request) and let [agent inquiry](/patterns/inquiry-agent) ask back for what is missing. Feed the submitted prompt and its bound context into [generated content](/patterns/generated-content), then follow the initial output with [instructed revision](/patterns/instructed-revision) to steer what came back or [regeneration](/patterns/regeneration) to draw another attempt. When a working prompt recurs across items, let the actor save it as a [template](/patterns/template); when the same instruction has to be repeated in every session, promote it to [standing instructions](/patterns/standing-instructions) so it holds on every run…"
       },
       "evidence": [
         {
@@ -2914,12 +2847,16 @@
       "path": "/patterns/review-before-submitting",
       "role": "pattern",
       "situation": {
-        "initiating": "the actor has entered answers over several steps or down a long form, and the next action commits them: an order is placed, an application sent, an account or resource created. Most of what they entered is out of view, and some of it cannot be changed once committed"
+        "initiating": "… the actor has assembled a set of answers across the steps of a [wizard](/patterns/wizard) or down a long [form](/patterns/form), held as [pending changes](/patterns/pending-changes) until a final action commits them—placing an order, sending an application, or provisioning a resource. This pattern completes the flow by giving those wholes a deliberate check over the assembled set before the commitment takes effect.",
+        "resulting": "Where the flow spans more than one sitting, share this summary screen with [resuming](/patterns/resuming) so returning actors see what they already entered and can jump straight to any section. After the actor commits, report what happened through [status feedback](/patterns/status-feedback), and where the committed action can still be reversed or cancelled, follow it with [undo](/patterns/undo) so a mistake spotted immediately afterwards is not final. Where the commitment is a single action with no assembled set of answers to inspect, use [inline confirmation](/patterns/inline-confirmation) instead. Where the submission revises an existing configuration or record rather than originating a new commitment, pair the summary with [change review](/patterns/change-review) so the actor can also see what is changing from what is already live…"
       },
       "seed": true,
       "evidence": [
         {
           "kind": "observed"
+        },
+        {
+          "kind": "literature"
         },
         {
           "kind": "used"
@@ -3108,7 +3045,10 @@
             ]
           },
           {
-            "clause": "an acknowledged completion is the natural place to offer a next move and the easiest place to over-prompt — the actor may simply be finished"
+            "clause": "an acknowledged completion is the natural place to offer a next move and the easiest place to over-prompt — the actor may simply be finished",
+            "setsUp": [
+              "suggestion"
+            ]
           }
         ]
       },
@@ -3290,7 +3230,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… a surface that normally holds a collection, document, or view has nothing to show—on first use before anything has been created, after a search or filter excludes every item, once a queue is cleared, or behind a permission boundary.",
-        "resulting": "On first use, host [onboarding](/patterns/onboarding) inside the empty state so the first-run flow lands on the surface the actor will actually work in. Where starting from nothing is slow, offer a [template](/patterns/template) that gives the actor a structure to fill, or host a [starter example](/patterns/starter-example) on the surface so they can inspect a finished item and clear it when ready. For filtered, searched, cleared, or restricted views, design a dedicated empty state for each condition rather than reusing the first-run blank slate…"
+        "resulting": "On first use, host [onboarding](/patterns/onboarding) inside the empty state so the first-run flow lands on the surface the actor will actually work in. Where starting from nothing is slow, offer a [template](/patterns/template) that gives the actor a structure to fill, or host a [starter example](/patterns/starter-example) on the surface so they can inspect a finished item and clear it when ready. In a prompt field before the first message, host starting points as [suggestions](/patterns/suggestion) that fill the field without sending it. For filtered, searched, cleared, or restricted views, design a dedicated empty state for each condition rather than reusing the first-run blank slate…"
       },
       "evidence": [
         {
@@ -3402,26 +3342,19 @@
       "path": "/patterns/suggestion",
       "role": "pattern",
       "situation": {
-        "initiating": "the actor faces a blank or a wide choice the system has grounds to narrow — context, their history, or a model under which some continuations are far likelier than others — and starting from nothing is the real cost of the step",
-        "resulting": [
-          {
-            "clause": "the actor's option space now contains a concrete proposal, which is the help and also the anchor: shown before they have formed their own idea, it narrows what they go on to consider, and the alternatives they never reached aren't visible to them as a loss",
-            "setsUp": [
-              "cognitive-forcing-functions"
-            ]
-          },
-          {
-            "clause": "accepting is one gesture and declining is a judgement, so the offer only stays an offer while dismissing it is cheaper than weighing it"
-          },
-          {
-            "clause": "a suggestion arriving without its confidence reads as an assertion; the actor needs to know how firm the ground under it is to weigh it against what they already think"
-          }
-        ]
+        "initiating": "… in [assistance escalation](/sequences/assistance-escalation), the system has grounds from context or history to narrow a wide choice or anticipate what follows a completed step. It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid.",
+        "resulting": "Where the problem is still open and a concrete proposal would anchor the actor's thinking, ask an open question through [agent inquiry](/patterns/inquiry-agent) instead. Place suggested follow-ups beside a [prompt](/patterns/prompt) after a reply, or offer starting directions before the first message in its [empty state](/patterns/state-empty#starting-points) that fill the field without sending it. Pair each proposal with [expressed uncertainty](/patterns/expressed-uncertainty) so a guess does not read as an assertion, attach an [explanation](/patterns/explanation) of why it was recommended when the ground is not obvious from context, and route transition-point recommendations that arrive outside the active surface through [notification](/patterns/notification) so they respect the attention budget. Where a proposed action in a conversation carries parameters the actor may want to inspect or adjust before committing, render it as an [inline interface](/patterns/inline-interface) card rather than a bare text chip. Grade any proposal that executes an action by its [action consequences](/patterns/action-consequences) so consequential steps require confirmation or a preview of what they will touch, and where the stakes are high and a one-gesture accept invites rubber-stamping, interpose [cognitive forcing functions](/patterns/cognitive-forcing-functions)…"
       },
       "group": "application",
       "evidence": [
         {
+          "kind": "observed"
+        },
+        {
           "kind": "literature"
+        },
+        {
+          "kind": "used"
         }
       ]
     },
@@ -4465,32 +4398,20 @@
       "extractedFrom": "frontmatter:enacts"
     },
     {
-      "source": "ai-completion",
-      "target": "agency",
-      "type": "enacts",
-      "label": "the actor remains in creative lead; the system only proposes",
-      "extractedFrom": "frontmatter:enacts"
+      "source": "block-based-editor",
+      "target": "ai-completion",
+      "type": "hosts",
+      "extractedFrom": "frontmatter:hosted-by",
+      "situation": "in [assistance escalation](/sequences/assistance-escalation), inside a [block-based editor](/patterns/block-based-editor) or a [form](/patterns/form) field, the actor is composing text or code and deterministic lookup from [autocomplete](/patterns/autocomplete) has run out because the next words have to be generated rather than matched from an index.",
+      "glossFrom": "target:initiating"
     },
     {
       "source": "ai-completion",
-      "target": "adaptation",
-      "type": "enacts",
-      "label": "ai completion adjusts its output over time from observed actor corrections",
-      "extractedFrom": "frontmatter:enacts"
-    },
-    {
-      "source": "ai-completion",
-      "target": "assisted-task-completion",
-      "type": "complements",
-      "label": "the spectrum this pattern belongs to",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "ai-completion",
-      "target": "suggestion",
-      "type": "complements",
-      "label": "AI completion is a suggestion mechanism; fixation risk and dismissal apply directly",
-      "extractedFrom": "frontmatter:complements"
+      "target": "cognitive-forcing-functions",
+      "type": "precedes",
+      "extractedFrom": "frontmatter:precedes",
+      "situation": "Where accepting an unverified continuation carries real stakes or narrows creative work, interpose [cognitive forcing functions](/patterns/cognitive-forcing-functions) so single-keystroke acceptance does not turn into uncritical deferral",
+      "glossFrom": "source:resulting"
     },
     {
       "source": "ai-completion",
@@ -4503,28 +4424,48 @@
       "source": "ai-completion",
       "target": "generated-content",
       "type": "complements",
-      "label": "block generation is closer to this pattern than to inline completion",
-      "extractedFrom": "frontmatter:complements"
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where the system generates a whole passage or derived block rather than a phrase in flight, hand over to [generated content](/patterns/generated-content), and pair derived values with an [explanation](/patterns/explanation) so the actor can see where the completion came from.",
+      "glossFrom": "source:resulting"
     },
     {
       "source": "ai-completion",
       "target": "explanation",
       "type": "complements",
-      "label": "explaining *why* a completion was suggested, especially for derived values",
-      "extractedFrom": "frontmatter:complements"
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where the system generates a whole passage or derived block rather than a phrase in flight, hand over to [generated content](/patterns/generated-content), and pair derived values with an [explanation](/patterns/explanation) so the actor can see where the completion came from.",
+      "glossFrom": "source:resulting"
     },
     {
-      "source": "block-based-editor",
-      "target": "ai-completion",
-      "type": "hosts",
-      "incomingNote": "the block editor is a natural container for AI completion",
-      "extractedFrom": "frontmatter:hosted-by"
+      "source": "ai-completion",
+      "target": "suggestion",
+      "type": "alternative",
+      "label": "AI completion continues what the actor is typing so they can keep going; a suggestion puts a proposal on the surface to be weighed. Fixation risk and dismissal apply to both",
+      "extractedFrom": "frontmatter:alternative",
+      "situation": "It continues the actor's sentence at the cursor where pausing to weigh a separate [suggestion](/patterns/suggestion) on the surface would break their train of thought.",
+      "glossFrom": "source:initiating",
+      "farSituation": "It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid."
     },
     {
       "source": "ai-completion",
       "target": "autofill",
       "type": "related",
+      "label": "autofill populates whole fields from stored personal records before typing begins, whereas AI completion generates a continuation in flight as the actor writes",
       "extractedFrom": "frontmatter:related"
+    },
+    {
+      "source": "ai-completion",
+      "target": "agency",
+      "type": "enacts",
+      "label": "the actor remains in creative lead; the system only proposes",
+      "extractedFrom": "frontmatter:enacts"
+    },
+    {
+      "source": "ai-completion",
+      "target": "adaptation",
+      "type": "enacts",
+      "label": "ai completion adjusts its output over time from observed actor corrections",
+      "extractedFrom": "frontmatter:enacts"
     },
     {
       "source": "annotation",
@@ -4624,28 +4565,6 @@
       "type": "enacts",
       "label": "keeps initiation and consent in different hands",
       "extractedFrom": "frontmatter:enacts"
-    },
-    {
-      "source": "assisted-task-completion",
-      "target": "agent",
-      "type": "related",
-      "label": "powers AI completion and next-best action; the [inline and ambient modes](/patterns/agent#modes-of-interaction) map directly to this group",
-      "extractedFrom": "frontmatter:related"
-    },
-    {
-      "source": "assisted-task-completion",
-      "target": "agency",
-      "type": "enacts",
-      "label": "however much the system proposes, the actor keeps the final say",
-      "extractedFrom": "frontmatter:enacts"
-    },
-    {
-      "source": "assisted-task-completion",
-      "target": "suggestion",
-      "type": "instantiates",
-      "label": "the broader pattern of system-generated recommendations; this spectrum focuses on the specific mechanisms",
-      "extractedFrom": "frontmatter:instantiates",
-      "incomingNote": "the completion spectrum, including [AI completion](/patterns/ai-completion) (inline generation) and [next-best action](/patterns/next-best-action) (workflow-level recommendations)"
     },
     {
       "source": "attribute-visibility",
@@ -4776,7 +4695,8 @@
       "type": "precedes",
       "extractedFrom": "frontmatter:precedes",
       "situation": "Where candidates shift from matching a known index to proposing related or inferred options, treat them as a [suggestion](/patterns/suggestion); and where the continuation must be generated rather than looked up, hand over to [AI completion](/patterns/ai-completion)",
-      "glossFrom": "source:resulting"
+      "glossFrom": "source:resulting",
+      "farSituation": "in [assistance escalation](/sequences/assistance-escalation), inside a [block-based editor](/patterns/block-based-editor) or a [form](/patterns/form) field, the actor is composing text or code and deterministic lookup from [autocomplete](/patterns/autocomplete) has run out because the next words have to be generated rather than matched from an index."
     },
     {
       "source": "autocomplete",
@@ -4794,14 +4714,6 @@
       "extractedFrom": "frontmatter:complements",
       "situation": "When the field requires a value from a fixed set too large to display up front, pair autocomplete with [bounded choice](/patterns/bounded-choice) to turn the list into a searchable picker.",
       "glossFrom": "source:resulting"
-    },
-    {
-      "source": "autocomplete",
-      "target": "assisted-task-completion",
-      "type": "complements",
-      "extractedFrom": "frontmatter:complements",
-      "situation": "This forms the reactive tier of [assisted task completion](/patterns/assisted-task-completion).",
-      "glossFrom": "source:initiating"
     },
     {
       "source": "autocomplete",
@@ -4861,14 +4773,6 @@
       "situation": "Where the actor is typing a value that is not stored in full—such as a lookup from a large index—use [autocomplete](/patterns/autocomplete) to complete it in flight.",
       "glossFrom": "source:resulting",
       "farSituation": "Where the system already holds the actor's value in a profile, earlier session, or browser record, let [autofill](/patterns/autofill) supply it before typing begins."
-    },
-    {
-      "source": "autofill",
-      "target": "assisted-task-completion",
-      "type": "complements",
-      "extractedFrom": "frontmatter:complements",
-      "situation": "This forms the stored-value step near the floor of [assisted task completion](/patterns/assisted-task-completion).",
-      "glossFrom": "source:initiating"
     },
     {
       "source": "autofill",
@@ -5381,7 +5285,7 @@
       "target": "change-review",
       "type": "precedes",
       "extractedFrom": "frontmatter:follows",
-      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or [next-best action](/patterns/next-best-action) to propose the next step",
+      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step",
       "glossFrom": "source:resulting",
       "farSituation": "someone else—a colleague returning a separate copy under [draft and publish](/patterns/draft-and-publish) in [working on the same thing](/sequences/working-on-the-same-thing), or an agent returning [generated content](/patterns/generated-content) in [delegating a task](/sequences/delegating-a-task) or a [trial run](/patterns/trial-run)—has proposed changes to existing work the actor is responsible for."
     },
@@ -5475,11 +5379,12 @@
     },
     {
       "source": "charted-progress",
-      "target": "next-best-action",
+      "target": "suggestion",
       "type": "alternative",
       "extractedFrom": "frontmatter:alternative",
-      "situation": "Where the right next move depends on the actor's specific data or behaviour rather than a shared set of milestones, hand off to [next-best action](/patterns/next-best-action) instead of a fixed checklist",
-      "glossFrom": "source:resulting"
+      "situation": "Where the right next move depends on the actor's specific data or behaviour rather than a shared set of milestones, hand off to a [suggestion](/patterns/suggestion) for the next step instead of a fixed checklist",
+      "glossFrom": "source:resulting",
+      "farSituation": "It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid."
     },
     {
       "source": "charted-progress",
@@ -6548,7 +6453,8 @@
       "type": "complements",
       "extractedFrom": "frontmatter:complements",
       "situation": "the system has produced [generated content](/patterns/generated-content) or offered a [suggestion](/patterns/suggestion) whose parts are not equally well supported, including claims that [citation](/patterns/citation) could not link to a source passage or whose sources disagree.",
-      "glossFrom": "source:initiating"
+      "glossFrom": "source:initiating",
+      "farSituation": "Pair each proposal with [expressed uncertainty](/patterns/expressed-uncertainty) so a guess does not read as an assertion, attach an [explanation](/patterns/explanation) of why it was recommended when the ground is not obvious from context, and route transition-point recommendations that arrive outside the active surface through [notification](/patterns/notification) so they respect the attention budget."
     },
     {
       "source": "expressed-uncertainty",
@@ -6584,7 +6490,7 @@
       "type": "precedes",
       "incomingNote": "generated output in a reply stream is the AI route into this move",
       "extractedFrom": "frontmatter:follows",
-      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or [next-best action](/patterns/next-best-action) to propose the next step",
+      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step",
       "glossFrom": "source:resulting"
     },
     {
@@ -6899,8 +6805,9 @@
       "target": "form",
       "type": "enables",
       "extractedFrom": "frontmatter:composed-of",
-      "situation": "Where the set is large or the commitment costly, end with a [review before submitting](/patterns/review-before-submitting), and let [status feedback](/patterns/status-feedback) report what the submission did.",
-      "glossFrom": "target:resulting"
+      "situation": "the actor has assembled a set of answers across the steps of a [wizard](/patterns/wizard) or down a long [form](/patterns/form), held as [pending changes](/patterns/pending-changes) until a final action commits them—placing an order, sending an application, or provisioning a resource.",
+      "glossFrom": "source:initiating",
+      "farSituation": "Where the set is large or the commitment costly, end with a [review before submitting](/patterns/review-before-submitting), and let [status feedback](/patterns/status-feedback) report what the submission did."
     },
     {
       "source": "form",
@@ -7003,10 +6910,10 @@
     },
     {
       "source": "generated-content",
-      "target": "next-best-action",
+      "target": "suggestion",
       "type": "precedes",
       "extractedFrom": "frontmatter:precedes",
-      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or [next-best action](/patterns/next-best-action) to propose the next step",
+      "situation": "When the actor is ready to commit the output, use [change review](/patterns/change-review) to accept edits to existing content piece by piece, [extraction](/patterns/extraction) to save a result as a standalone item, or a [suggestion](/patterns/suggestion) to propose the next step",
       "glossFrom": "source:resulting"
     },
     {
@@ -7070,28 +6977,22 @@
     },
     {
       "source": "good-defaults",
-      "target": "assisted-task-completion",
-      "type": "precedes",
-      "extractedFrom": "frontmatter:precedes",
-      "situation": "Where a static guess stops sufficing and the system needs to participate in the work itself, continue into [assisted task completion](/patterns/assisted-task-completion).",
-      "glossFrom": "source:resulting"
-    },
-    {
-      "source": "good-defaults",
       "target": "settings",
       "type": "related",
       "extractedFrom": "frontmatter:related",
-      "situation": "Where a standing default does not fit an actor on an axis they care about, let them override it once in [settings](/patterns/settings) so the preference holds across sessions; and where confidence is too low to pre-fill a value directly, offer a [suggestion](/patterns/suggestion) instead of committing a guess on the actor's behalf",
+      "situation": "Where a standing default does not fit an actor on an axis they care about, let them override it once in [settings](/patterns/settings) so the preference holds across sessions.",
       "glossFrom": "source:resulting",
       "farSituation": "[good defaults](/patterns/good-defaults) settle the routine choices for most actors, while standing decisions about notifications in [attention and tempo](/sequences/attention-and-tempo), agent limits in [governing autonomy](/sequences/governing-autonomy), or retained facts in [memory and continuity](/sequences/memory-and-continuity) now govern how the artifact behaves across sessions."
     },
     {
       "source": "good-defaults",
       "target": "suggestion",
-      "type": "related",
-      "extractedFrom": "frontmatter:related",
-      "situation": "Where a standing default does not fit an actor on an axis they care about, let them override it once in [settings](/patterns/settings) so the preference holds across sessions; and where confidence is too low to pre-fill a value directly, offer a [suggestion](/patterns/suggestion) instead of committing a guess on the actor's behalf",
-      "glossFrom": "source:resulting"
+      "type": "alternative",
+      "label": "a good default commits the system's guess, and a suggestion holds it pending until the actor decides; confidence in the guess decides between them",
+      "extractedFrom": "frontmatter:alternative",
+      "situation": "Where confidence is too low to pre-fill a value directly, offer a [suggestion](/patterns/suggestion) instead of committing a guess on the actor's behalf",
+      "glossFrom": "source:resulting",
+      "farSituation": "It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid."
     },
     {
       "source": "good-defaults",
@@ -7678,7 +7579,9 @@
       "target": "suggestion",
       "type": "related",
       "label": "recommendations the actor can accept, modify, or reject in the flow.",
-      "extractedFrom": "frontmatter:related"
+      "extractedFrom": "frontmatter:related",
+      "situation": "Where a proposed action in a conversation carries parameters the actor may want to inspect or adjust before committing, render it as an [inline interface](/patterns/inline-interface) card rather than a bare text chip.",
+      "glossFrom": "target:resulting"
     },
     {
       "source": "inline-interface",
@@ -8352,48 +8255,6 @@
       "type": "surveys",
       "label": "hybrids combining multiple navigation models",
       "extractedFrom": "frontmatter:surveys"
-    },
-    {
-      "source": "next-best-action",
-      "target": "agency",
-      "type": "enacts",
-      "label": "the system proposes the step; the actor takes it or leaves it",
-      "extractedFrom": "frontmatter:enacts"
-    },
-    {
-      "source": "next-best-action",
-      "target": "adaptation",
-      "type": "enacts",
-      "label": "next-best action shifts its recommended output over time from observed acceptance and rejection",
-      "extractedFrom": "frontmatter:enacts"
-    },
-    {
-      "source": "next-best-action",
-      "target": "assisted-task-completion",
-      "type": "complements",
-      "label": "the spectrum this pattern belongs to",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "next-best-action",
-      "target": "agent",
-      "type": "complements",
-      "label": "powers next-best action via the [ambient mode](/patterns/agent#modes-of-interaction) of interaction",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "next-best-action",
-      "target": "explanation",
-      "type": "complements",
-      "label": "explaining the rationale behind recommendations",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "next-best-action",
-      "target": "notification",
-      "type": "complements",
-      "label": "a common delivery mechanism for next-best action prompts",
-      "extractedFrom": "frontmatter:complements"
     },
     {
       "source": "notification",
@@ -9682,11 +9543,59 @@
       "glossFrom": "source:resulting"
     },
     {
+      "source": "pending-changes",
+      "target": "review-before-submitting",
+      "type": "precedes",
+      "extractedFrom": "frontmatter:follows",
+      "situation": "Where the pending set is large or the commitment costly, pass it through [review before submitting](/patterns/review-before-submitting) before applying it.",
+      "glossFrom": "source:resulting",
+      "farSituation": "the actor has assembled a set of answers across the steps of a [wizard](/patterns/wizard) or down a long [form](/patterns/form), held as [pending changes](/patterns/pending-changes) until a final action commits them—placing an order, sending an application, or provisioning a resource."
+    },
+    {
+      "source": "review-before-submitting",
+      "target": "undo",
+      "type": "precedes",
+      "extractedFrom": "frontmatter:precedes",
+      "situation": "After the actor commits, report what happened through [status feedback](/patterns/status-feedback), and where the committed action can still be reversed or cancelled, follow it with [undo](/patterns/undo) so a mistake spotted immediately afterwards is not final.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "review-before-submitting",
+      "target": "resuming",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where the flow spans more than one sitting, share this summary screen with [resuming](/patterns/resuming) so returning actors see what they already entered and can jump straight to any section.",
+      "glossFrom": "source:resulting",
+      "farSituation": "Where the return shows a full summary of entries after a long gap, share the view with [review before submitting](/patterns/review-before-submitting) so each entry links directly to where it can be edited."
+    },
+    {
+      "source": "review-before-submitting",
+      "target": "validation",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements"
+    },
+    {
       "source": "review-before-submitting",
       "target": "change-review",
-      "type": "related",
-      "label": "change review shows a change the system proposes to existing content; review before submitting shows the actor their own answers",
-      "extractedFrom": "frontmatter:related"
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where the submission revises an existing configuration or record rather than originating a new commitment, pair the summary with [change review](/patterns/change-review) so the actor can also see what is changing from what is already live",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "review-before-submitting",
+      "target": "inline-confirmation",
+      "type": "alternative",
+      "extractedFrom": "frontmatter:alternative",
+      "situation": "Where the commitment is a single action with no assembled set of answers to inspect, use [inline confirmation](/patterns/inline-confirmation) instead.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "review-before-submitting",
+      "target": "agency",
+      "type": "enacts",
+      "label": "gives the actor a deliberate pause to inspect and correct their assembled answers before committing",
+      "extractedFrom": "frontmatter:enacts"
     },
     {
       "source": "roles",
@@ -10432,6 +10341,15 @@
     },
     {
       "source": "state-empty",
+      "target": "suggestion",
+      "type": "hosts",
+      "extractedFrom": "frontmatter:hosts",
+      "situation": "In a prompt field before the first message, host starting points as [suggestions](/patterns/suggestion) that fill the field without sending it.",
+      "glossFrom": "source:resulting",
+      "farSituation": "Place suggested follow-ups beside a [prompt](/patterns/prompt) after a reply, or offer starting directions before the first message in its [empty state](/patterns/state-empty#starting-points) that fill the field without sending it."
+    },
+    {
+      "source": "state-empty",
       "target": "learnability",
       "type": "enacts",
       "label": "teaches the surface from inside the gap, by saying what belongs there and how to put it there",
@@ -10597,24 +10515,64 @@
       "source": "prompt",
       "target": "suggestion",
       "type": "hosts",
-      "incomingNote": "starter suggestions live in the prompt surface, seeding the request",
       "extractedFrom": "frontmatter:hosted-by",
-      "situation": "Where a blank input leaves the actor unsure what the system can do, host starter [suggestions](/patterns/suggestion) on the prompt surface to seed an example request.",
-      "glossFrom": "source:resulting"
-    },
-    {
-      "source": "next-best-action",
-      "target": "suggestion",
-      "type": "instantiates",
-      "incomingNote": "suggestion is the broader pattern; next-best action specialises it to recommending workflow steps",
-      "extractedFrom": "frontmatter:instances"
+      "situation": "Where a blank input leaves the actor unsure what the system can do, offer starting points in its [empty state](/patterns/state-empty#starting-points) to seed an example request, and after a reply place suggested follow-ups beside the field as [suggestions](/patterns/suggestion).",
+      "glossFrom": "source:resulting",
+      "farSituation": "Place suggested follow-ups beside a [prompt](/patterns/prompt) after a reply, or offer starting directions before the first message in its [empty state](/patterns/state-empty#starting-points) that fill the field without sending it."
     },
     {
       "source": "suggestion",
-      "target": "collaboration",
+      "target": "action-consequences",
+      "type": "precedes",
+      "extractedFrom": "frontmatter:precedes",
+      "situation": "Grade any proposal that executes an action by its [action consequences](/patterns/action-consequences) so consequential steps require confirmation or a preview of what they will touch, and where the stakes are high and a one-gesture accept invites rubber-stamping, interpose [cognitive forcing functions](/patterns/cognitive-forcing-functions)",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "suggestion",
+      "target": "cognitive-forcing-functions",
+      "type": "precedes",
+      "extractedFrom": "frontmatter:precedes",
+      "situation": "Grade any proposal that executes an action by its [action consequences](/patterns/action-consequences) so consequential steps require confirmation or a preview of what they will touch, and where the stakes are high and a one-gesture accept invites rubber-stamping, interpose [cognitive forcing functions](/patterns/cognitive-forcing-functions)",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "suggestion",
+      "target": "agent",
       "type": "complements",
-      "label": "Suggestions support collaborative decision-making through AI-assisted discovery",
+      "label": "powers suggestions via the [inline and ambient modes](/patterns/agent#modes-of-interaction) of interaction",
       "extractedFrom": "frontmatter:complements"
+    },
+    {
+      "source": "suggestion",
+      "target": "explanation",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Pair each proposal with [expressed uncertainty](/patterns/expressed-uncertainty) so a guess does not read as an assertion, attach an [explanation](/patterns/explanation) of why it was recommended when the ground is not obvious from context, and route transition-point recommendations that arrive outside the active surface through [notification](/patterns/notification) so they respect the attention budget.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "suggestion",
+      "target": "notification",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Pair each proposal with [expressed uncertainty](/patterns/expressed-uncertainty) so a guess does not read as an assertion, attach an [explanation](/patterns/explanation) of why it was recommended when the ground is not obvious from context, and route transition-point recommendations that arrive outside the active surface through [notification](/patterns/notification) so they respect the attention budget.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "suggestion",
+      "target": "inquiry-agent",
+      "type": "alternative",
+      "extractedFrom": "frontmatter:alternative",
+      "situation": "Where the problem is still open and a concrete proposal would anchor the actor's thinking, ask an open question through [agent inquiry](/patterns/inquiry-agent) instead.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "suggestion",
+      "target": "conversation",
+      "type": "alternative",
+      "label": "open-ended dialogue and question-driven scaffolding preserve divergent exploration where concrete suggestions would anchor the actor",
+      "extractedFrom": "frontmatter:alternative"
     },
     {
       "source": "suggestion",
@@ -10634,7 +10592,7 @@
       "source": "suggestion",
       "target": "agency",
       "type": "enacts",
-      "label": "the system proposes and the actor disposes; accept, modify, or reject keeps the final say with the user",
+      "label": "the system proposes and the actor disposes; accept, modify, or reject keeps the final say with the actor",
       "extractedFrom": "frontmatter:enacts"
     },
     {
@@ -10643,13 +10601,6 @@
       "type": "enacts",
       "label": "visualising the future — a suggestion puts a possible next state in front of the actor before they act",
       "extractedFrom": "frontmatter:enacts"
-    },
-    {
-      "source": "suggestion",
-      "target": "conversation",
-      "type": "alternative",
-      "label": "dialogue forms that provide alternatives to suggestion-based interaction",
-      "extractedFrom": "frontmatter:alternative"
     },
     {
       "source": "tagging",
@@ -11265,8 +11216,9 @@
       "target": "wizard",
       "type": "enables",
       "extractedFrom": "frontmatter:composed-of",
-      "situation": "End with a [review before submitting](/patterns/review-before-submitting), every answer in one place and each linked back to its step, so the actor checks the whole before committing it",
-      "glossFrom": "target:resulting"
+      "situation": "the actor has assembled a set of answers across the steps of a [wizard](/patterns/wizard) or down a long [form](/patterns/form), held as [pending changes](/patterns/pending-changes) until a final action commits them—placing an order, sending an application, or provisioning a resource.",
+      "glossFrom": "source:initiating",
+      "farSituation": "End with a [review before submitting](/patterns/review-before-submitting), every answer in one place and each linked back to its step, so the actor checks the whole before committing it"
     },
     {
       "source": "help",
@@ -11287,9 +11239,12 @@
     },
     {
       "source": "wizard",
-      "target": "next-best-action",
+      "target": "suggestion",
       "type": "alternative",
-      "extractedFrom": "frontmatter:alternative"
+      "label": "proposing one next step from current context at a transition instead of scripting a fixed multi-step flow",
+      "extractedFrom": "frontmatter:alternative",
+      "situation": "It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid.",
+      "glossFrom": "target:initiating"
     },
     {
       "source": "wizard",
@@ -11649,20 +11604,6 @@
       "extractedFrom": "situation:resulting"
     },
     {
-      "source": "ai-completion",
-      "target": "cognitive-forcing-functions",
-      "type": "precedes",
-      "situation": "inline generation makes accepting cheaper than evaluating, so over-reliance accrues by default — deliberate friction is the countermove",
-      "extractedFrom": "situation:resulting"
-    },
-    {
-      "source": "assisted-task-completion",
-      "target": "work-trail",
-      "type": "precedes",
-      "situation": "the more of the work the system takes on, the more trust the actor has to extend before accepting anything — so how an offer accounts for itself stops being decoration",
-      "extractedFrom": "situation:resulting"
-    },
-    {
       "source": "cognitive-forcing-functions",
       "target": "activity-log",
       "type": "precedes",
@@ -11747,20 +11688,6 @@
       "extractedFrom": "situation:resulting"
     },
     {
-      "source": "next-best-action",
-      "target": "action-consequences",
-      "type": "precedes",
-      "situation": "the system proposes actions rather than values, so accepting one commits the actor to something whose consequences they didn't work out themselves; what guards the accept has to be proportional to what the action does",
-      "extractedFrom": "situation:resulting"
-    },
-    {
-      "source": "next-best-action",
-      "target": "cognitive-forcing-functions",
-      "type": "precedes",
-      "situation": "where the stakes are high, the recommendation being easy to accept is the problem rather than the feature — the accept needs a beat of deliberate thought built into it",
-      "extractedFrom": "situation:resulting"
-    },
-    {
       "source": "open-request",
       "target": "inline-confirmation",
       "type": "precedes",
@@ -11803,10 +11730,10 @@
       "extractedFrom": "situation:resulting"
     },
     {
-      "source": "suggestion",
-      "target": "cognitive-forcing-functions",
+      "source": "sequence-completion",
+      "target": "suggestion",
       "type": "precedes",
-      "situation": "the actor's option space now contains a concrete proposal, which is the help and also the anchor: shown before they have formed their own idea, it narrows what they go on to consider, and the alternatives they never reached aren't visible to them as a loss",
+      "situation": "an acknowledged completion is the natural place to offer a next move and the easiest place to over-prompt — the actor may simply be finished",
       "extractedFrom": "situation:resulting"
     },
     {

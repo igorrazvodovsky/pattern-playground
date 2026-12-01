@@ -136,7 +136,7 @@ The test is *graph topology*, not document length.
 Split when:
 
 - The patterns have distinct neighbourhoods — different related-patterns sets, different use contexts, different design concerns
-- Each pattern could be meaningfully linked to *from* other patterns (other patterns would want to reference autocomplete specifically, not "assisted task completion" generically)
+- Each pattern could be meaningfully linked to *from* other patterns (other patterns would want to reference validation specifically, not "status feedback" generically)
 - The patterns sit at different AT levels or lifecycle stages
 
 Keep unified when:
@@ -180,7 +180,7 @@ Many actions serve multiple stages. The `lifecycle` facet holds the *primary* st
 A page that gathers smaller pages is one of three things. The sorting instrument is Winston et al.'s (1987) part-whole test — *how do the children relate to the parent?* — which also picks the edge type:
 
 - *Do the children **make up** the thing?* (component–integral) → it is a **composite pattern**: `role: pattern`. The whole declares its parts with `composed-of` in `relationships:` (stored as `enables`, part → whole). A composite pattern is the authoritative source for *its own* pattern — it is **not** a collection. Example: Form is a single act assembled from data entry, bounded choice, sectioning; filling it is one pattern.
-- *Are the children **kinds of** the thing?* (genus–species) → it is a **general pattern with variants**: `role: pattern`. Each variant declares `instantiates` (species → genus) in its `relationships:`. Example: Assisted task completion is the general pattern; Autocomplete, Autofill, AI completion *instantiate* it.
+- *Are the children **kinds of** the thing?* (genus–species) → it is a **general pattern with variants**: `role: pattern`. Each variant declares `instantiates` (species → genus) in its `relationships:`. Example: Status feedback is the general pattern; Validation, Waiting, Transient feedback *instantiate* it.
 - *Are the children merely **filed under** it for browsing?* (member–collection) → it is a **collection**: `role: collection`. It is a survey, not a source; its links emit `surveys` (≈ `skos:member`). Per SKOS, a collection sits *outside* the `enables`/`instantiates` hierarchy. Example: Navigation overview gathers the navigation models; Operations gathers its operation patterns.
 - *Does it need a node at all?* If membership is already computable from a facet (e.g. the AT-altitude strata are derivable from `activityLevel`) or the link lives fine in cross-references, prefer *implicit* — generated nav or edges, no authored node. Test: would anyone navigate *to* this page, or always straight to a child?
 

@@ -1,7 +1,7 @@
 ---
 title: "Empty state"
 added: 2025-05-20
-updated: 2026-11-19
+updated: 2026-11-28
 role: pattern
 evidence:
   - observed
@@ -13,11 +13,12 @@ situation:
   initiating: >-
     … a surface that normally holds a collection, document, or view has nothing to show—on first use before anything has been created, after a search or filter excludes every item, once a queue is cleared, or behind a permission boundary.
   resulting: >-
-    On first use, host [onboarding](/patterns/onboarding) inside the empty state so the first-run flow lands on the surface the actor will actually work in. Where starting from nothing is slow, offer a [template](/patterns/template) that gives the actor a structure to fill, or host a [starter example](/patterns/starter-example) on the surface so they can inspect a finished item and clear it when ready. For filtered, searched, cleared, or restricted views, design a dedicated empty state for each condition rather than reusing the first-run blank slate…
+    On first use, host [onboarding](/patterns/onboarding) inside the empty state so the first-run flow lands on the surface the actor will actually work in. Where starting from nothing is slow, offer a [template](/patterns/template) that gives the actor a structure to fill, or host a [starter example](/patterns/starter-example) on the surface so they can inspect a finished item and clear it when ready. In a prompt field before the first message, host starting points as [suggestions](/patterns/suggestion) that fill the field without sending it. For filtered, searched, cleared, or restricted views, design a dedicated empty state for each condition rather than reusing the first-run blank slate…
 relationships:
   hosts:
     - onboarding
     - starter-example
+    - suggestion
   enacts:
     - to: learnability
       note: teaches the surface from inside the gap, by saying what belongs there and how to put it there
@@ -64,6 +65,18 @@ Explains what the surface does in place as part of the first run before the acto
 Gives the actor a way to learn the surface by trying a starter action or setting up their own data.
 
 <Demo spec="empty-state-guiding" />
+
+### Starting points
+
+An empty prompt field before the first message can offer starting points in two steps. A row names kinds of request, best as the verb that would start one (draft, summarise, explain); opening a kind shows a few requests of that kind, each with a line on what it produces. Nothing is open at first, so the actor sees the directions before any concrete request, which keeps the [fixation risk](/patterns/suggestion) lower than a set of examples shown straight away. Pressing a request puts it in the field rather than sending it, so the actor can change it first.
+
+<Demo spec="prompt-starters" label="Starting points: kinds of request beneath the field, each opening a few requests that fill it" />
+
+The second step can also happen in the field. Pressing a verb writes it there, and the field offers ways to continue it through [autocomplete](/patterns/autocomplete) or [AI completion](/patterns/ai-completion), with what is already written set apart from what each completion adds. The actor can pick one, or keep typing past them.
+
+<Demo spec="prompt-completions" label="Starting points in the field: a verb starts the request, and completions offer ways to continue it" />
+
+{/* **Example:** In a chat interface, when a user types "I need help with", the system might suggest completing phrases like "booking a meeting", "resetting my password", or "accessing my account". */}
 
 ## Research on this pattern
 

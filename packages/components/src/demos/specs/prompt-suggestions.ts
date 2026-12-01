@@ -3,21 +3,18 @@ import type { ActionDefinition, SpecSetup } from '../../catalog/SpecDemo';
 import { send, sendHandler } from './shared/conversation';
 import spec from './prompt-suggestions.json' with { type: 'json' };
 
-// Suggested prompts above the message field. Before the first message they
-// say what the assistant can do; after each reply they offer what could come
-// next from it. Sending one is the same as typing it, and the field stays
-// open for anything else.
+// Suggested prompts above the message field. After each reply they offer what
+// could come next from it. Sending one is the same as typing it, and the field
+// stays open for anything else.
 
 interface Answer {
   reply: string;
   next: string[];
 }
 
-const opening = [
-  'Summarise this week’s changes',
-  'Which tasks are overdue?',
-  'Draft a status update for the launch',
-];
+const firstPrompt = 'Summarise this week’s changes';
+
+const opening = [firstPrompt, 'Which tasks are overdue?', 'Draft a status update for the launch'];
 
 const answers: Record<string, Answer> = {
   'Summarise this week’s changes': {
@@ -67,7 +64,11 @@ const fallback: Answer = {
 const asSuggestions = (labels: string[]) =>
   labels.map((label, index) => ({ id: `${label}-${index}`, label }));
 
-const initialState = { turns: [], suggestions: asSuggestions(opening), draft: '' };
+const initialState = {
+  turns: [{ id: '0', prompt: firstPrompt, reply: answers[firstPrompt].reply }],
+  suggestions: asSuggestions(answers[firstPrompt].next),
+  draft: '',
+};
 
 const actions: Record<string, ActionDefinition> = {
   send: send(', and replace `/suggestions` with the prompts that follow from the reply'),

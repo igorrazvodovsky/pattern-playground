@@ -15,14 +15,14 @@ situation:
   initiating: >-
     … [onboarding](/patterns/onboarding) spans more than one sitting, and several of the setup and learning tasks that bring the actor to competent use can be taken in any order. Charted progress gives that onboarding a bounded path the actor can return to across sessions.
   resulting: >-
-    Report each completed milestone through [status feedback](/patterns/status-feedback) at the moment it finishes, and update the list so the actor always sees where they stand. Where a single milestone involves an ordered sequence of inputs of its own, let [step by step](/patterns/step-by-step) carry the actor through that item before returning them to the list. Where the right next move depends on the actor's specific data or behaviour rather than a shared set of milestones, hand off to [next-best action](/patterns/next-best-action) instead of a fixed checklist…
+    Report each completed milestone through [status feedback](/patterns/status-feedback) at the moment it finishes, and update the list so the actor always sees where they stand. Where a single milestone involves an ordered sequence of inputs of its own, let [step by step](/patterns/step-by-step) carry the actor through that item before returning them to the list. Where the right next move depends on the actor's specific data or behaviour rather than a shared set of milestones, hand off to a [suggestion](/patterns/suggestion) for the next step instead of a fixed checklist…
 relationships:
   composed-of:
     - status-feedback
   complements:
     - step-by-step
   alternative:
-    - next-best-action
+    - suggestion
   enacts:
     - to: learnability
       note: lays out what competent use involves as a set of outcomes the actor can reach one at a time

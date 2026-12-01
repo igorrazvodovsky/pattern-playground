@@ -11,7 +11,7 @@ and graph metadata. The two-language framing behind it is
 - A `pattern` is a rule for making a kind of centre, with that centre's relation to
   other centres: a recurring human situation,
   forces, invariant behaviour, consequences, and relations to other patterns. A composite pattern (e.g. Form) and a
-  general pattern with variants (e.g. Assisted task completion) are also patterns, not surveys. Scale is carried by `activityLevel` or similar and by edges, never by the role.
+  general pattern with variants (e.g. Status feedback) are also patterns, not surveys. Scale is carried by `activityLevel` or similar and by edges, never by the role.
 - A `collection` is a labelled grouping of related entries for orientation and
   navigation — a survey, not the authoritative source for any pattern. Following
   SKOS `Collection` semantics, a collection groups members (the `surveys` edge,

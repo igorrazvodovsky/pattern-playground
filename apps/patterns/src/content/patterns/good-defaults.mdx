@@ -29,12 +29,9 @@ situation:
     [autocomplete](/patterns/autocomplete) for completion in flight; where the
     system already holds the actor's actual value in a profile, earlier session,
     or browser record, let [autofill](/patterns/autofill) take over from
-    guessing. Where a static guess stops sufficing and the system needs to
-    participate in the work itself, continue into
-    [assisted task completion](/patterns/assisted-task-completion). Where a
-    standing default does not fit an actor on an axis they care about, let them
+    guessing. Where a standing default does not fit an actor on an axis they care about, let them
     override it once in [settings](/patterns/settings) so the preference holds
-    across sessions; and where confidence is too low to pre-fill a value
+    across sessions. Where confidence is too low to pre-fill a value
     directly, offer a [suggestion](/patterns/suggestion) instead of committing a
     guess on the actor's behalf…
 relationships:
@@ -43,10 +40,11 @@ relationships:
   precedes:
     - autocomplete
     - autofill
-    - assisted-task-completion
   related:
     - settings
-    - suggestion
+  alternative:
+    - to: suggestion
+      note: a good default commits the system's guess, and a suggestion holds it pending until the actor decides; confidence in the guess decides between them
   enacts:
     - to: agency
       note: a default is the system making the small decision so the actor does not have to; the actor keeps the final say without spending it on routine fields
