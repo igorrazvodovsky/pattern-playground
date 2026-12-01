@@ -82,7 +82,7 @@
       "type": "Stack",
       "props": {
         "direction": "horizontal",
-        "gap": "xs",
+        "gap": "s",
         "label": "Kinds of request"
       },
       "visible": {

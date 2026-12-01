@@ -45,7 +45,7 @@
     },
     "verbs": {
       "type": "Stack",
-      "props": { "direction": "horizontal", "gap": "xs", "label": "Start a request" },
+      "props": { "direction": "horizontal", "gap": "s", "label": "Start a request" },
       "visible": {
         "$and": [
           { "$state": "/started", "not": true },

@@ -106,7 +106,7 @@ function clean(svg: string): string {
   out = out.replace(/<path\b[^>]*\sopacity="0\.82"[^>]*\/>/g, '');
   out = out.replace(
     /stroke="#([0-9a-fA-F]{6})"([^>]*?)\sopacity="[^"]*"/g,
-    (tag, hex: string, rest: string) => {
+    (_, hex: string, rest: string) => {
       const tint = HIGHLIGHT[hex.toLowerCase()];
       if (!tint) throw new Error(`no theme mapping for highlight #${hex}`);
       return `style="stroke: ${tint}"${rest}`;
@@ -133,7 +133,7 @@ function clean(svg: string): string {
   // like a solid one.
   out = out.replace(
     /<g stroke-width="([\d.]+)"([^>]*)>((?:<path(?: stroke-linecap="butt")? d="M [-\d. ]+ L [-\d. ]+" stroke-dasharray="[\d. ]+" stroke-dashoffset="[\d.]+"\/>)+)<\/g>/g,
-    (group, width: string, rest: string, sides: string) => {
+    (_, width: string, rest: string, sides: string) => {
       const half = parseFloat(width) / 2;
       const stubs = [
         ...sides.matchAll(
