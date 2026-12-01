@@ -81,6 +81,11 @@ Use `<Figure>` for a prescription figure, a drawing of the relations the pattern
     <Figure name="undo" />
     <Figure name="handoff" caption="…" />
 
+Use `<Vignette>` for the opening vignette, a recognisable instance of the pattern in motion. `name` resolves to `apps/patterns/src/vignettes/<name>/`: `<name>.png` is required and is the poster and the reduced-motion still; `<name>.mp4`, `<name>-dark.png` and `<name>-dark.mp4` are optional. `alt` is required and describes the scene. A dark video needs its dark poster:
+
+    <Vignette name="suggestion" alt="…" />
+    <Vignette name="undo" alt="…" caption="…" />
+
 Use `<ComponentRef>` for inline prose references to Storybook component pages
 (no import needed):
 
@@ -222,7 +227,7 @@ Every file: YAML frontmatter → body → `## Resources & references` last. The 
 
 ### Shape of a `role: pattern` page
 
-0. *Opening demo* — optional, at most one, before the opening paragraph: an instance of the pattern above the fold, for recognition before reading.
+0. *Opening vignette or demo* — optional, at most one, before the opening paragraph: an instance of the pattern above the fold, for recognition before reading. A vignette shows it; a demo lets the actor try it.
 1. *Opening paragraph* — the initiating situation, `situation.initiating` in frontmatter, rendered before the first mark. It opens with an ellipsis so it reads as a continuation. It says where the maker now stands: the larger patterns already in place, what this pattern helps complete or form for them, and what the actor is doing in that structure. Start from what has been built rather than from a standalone user need, and do not state the problem tension or preview the solution here — those belong after the first mark and after `Therefore,`. It may name the artifact the pattern works on ("the artifact holds more content than one view can show"). Which neighbours it names is a matter of direction: the wholes it is part of, a predecessor whose product this acts on, a same-level partner used together with it, an alternative where ruling it out is part of the situation, and a sequence only where naming it helps explain the context; other neighbours wait for the passage or the index. An alternative is named with what rules it out, and it is the one the maker would otherwise reach for, not every option; a last-resort pattern names each alternative that failed. If the opening reads as a comparison of options, it is doing the index's job. Wholes joined by "or" (the pattern completes any of several) are not alternatives. A widely used pattern keeps a short opening and lets the index carry the rest. One to three sentences is the norm. Prose only: blank lines separate paragraphs; plain Markdown links and emphasis. It is addressed to whoever is making, in one voice.
 2. *Problem* — directly after the first `* * *`: the recurring situation the pattern resolves.
 2.1. *Forces* — optional; only when real tensions make the problem hard.

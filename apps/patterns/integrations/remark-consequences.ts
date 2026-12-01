@@ -100,13 +100,15 @@ function boolAttr(name: string, value: boolean): MdxJsxAttribute {
   };
 }
 
-/** The opening demo (rule step 0) and any `import` lines sit above the
- * opening paragraph; the paragraph goes after that leading run. */
+/** The opening vignette or demo (rule step 0) and any `import` lines sit above
+ * the opening paragraph; the paragraph goes after that leading run. */
 function openingIndex(tree: Root): number {
   let i = 0;
   while (i < tree.children.length) {
     const n = tree.children[i];
-    const leading = n.type === 'mdxjsEsm' || (n.type === 'mdxJsxFlowElement' && n.name === 'Demo');
+    const leading =
+      n.type === 'mdxjsEsm' ||
+      (n.type === 'mdxJsxFlowElement' && (n.name === 'Demo' || n.name === 'Vignette'));
     if (!leading) break;
     i++;
   }

@@ -35,6 +35,8 @@ export default [
       '**/node_modules/**',
       '**/public/storybook/**',
       '**/.obsidian/**',
+      '**/.agents/skills/roughshow/**',
+      '**/.claude/skills/roughshow/**',
     ],
   },
   {

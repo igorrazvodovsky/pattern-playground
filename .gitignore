@@ -51,3 +51,5 @@ apps/patterns/src/data/pattern-graph.baseline.json
 .claude/settings.local.json
 
 .mcp.json
+.agents/skills/roughshow/
+.claude/skills/roughshow

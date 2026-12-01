@@ -9,3 +9,5 @@
 # scripts/build-shadcn-css.mjs.
 packages/components/src/catalog/shadcn.css
 packages/components/src/catalog/shadcn.generated.css
+.agents/skills/roughshow/**
+.claude/skills/roughshow/**

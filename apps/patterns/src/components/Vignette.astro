@@ -1,0 +1,80 @@
+---
+// Opening recognition vignette for a pattern page: an authored instance in
+// motion (MP4) with a deterministic reduced-motion poster (PNG), paired in
+// light and dark colour schemes. Resolved from src/vignettes/<name>/ via
+// Vite asset imports; a missing light poster fails the build.
+// The controls let the actor stop the loop; lib/vignettes.ts follows changes of
+// colour scheme and reduced motion.
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  caption?: string;
+}
+
+const { name, alt, caption } = Astro.props;
+
+const assets = import.meta.glob<string | ImageMetadata>('../vignettes/*/*.{mp4,png}', {
+  eager: true,
+  import: 'default',
+});
+
+function assetSrc(value: string | ImageMetadata | undefined): string | undefined {
+  if (!value) return undefined;
+  return typeof value === 'string' ? value : value.src;
+}
+
+const lightPngMeta = assets[`../vignettes/${name}/${name}.png`];
+const lightPng = assetSrc(lightPngMeta);
+if (!lightPng) {
+  throw new Error(`<Vignette name="${name}">: missing src/vignettes/${name}/${name}.png`);
+}
+const darkPng = assetSrc(assets[`../vignettes/${name}/${name}-dark.png`]);
+const lightMp4 = assetSrc(assets[`../vignettes/${name}/${name}.mp4`]);
+const darkMp4 = assetSrc(assets[`../vignettes/${name}/${name}-dark.mp4`]);
+const width = typeof lightPngMeta === 'object' ? lightPngMeta.width : undefined;
+const height = typeof lightPngMeta === 'object' ? lightPngMeta.height : undefined;
+---
+
+<figure class="vignette">
+  {lightMp4 ? (
+    <>
+      <video
+        class="vignette__video"
+        autoplay
+        controls
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        poster={lightPng}
+        data-poster-light={lightPng}
+        data-poster-dark={darkMp4 && darkPng}
+        width={width}
+        height={height}
+        aria-label={alt}
+      >
+        {darkMp4 && <source src={darkMp4} type="video/mp4" media="(prefers-color-scheme: dark)" />}
+        <source src={lightMp4} type="video/mp4" />
+      </video>
+      <picture class="vignette__still">
+        {darkPng && <source srcset={darkPng} media="(prefers-color-scheme: dark)" />}
+        <img
+          class="vignette__media"
+          src={lightPng}
+          alt={alt}
+          width={width}
+          height={height}
+          loading="lazy"
+        />
+      </picture>
+    </>
+  ) : (
+    <picture>
+      {darkPng && <source srcset={darkPng} media="(prefers-color-scheme: dark)" />}
+      <img class="vignette__media" src={lightPng} alt={alt} width={width} height={height} />
+    </picture>
+  )}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -498,6 +498,32 @@
     color: var(--c-bodyDimmed);
     font-style: italic;
   }
+
+  .vignette {
+    margin-inline: 0;
+    margin-block: var(--space-m);
+  }
+
+  .vignette__video,
+  .vignette__media {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .vignette__still {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vignette__video {
+      display: none;
+    }
+
+    .vignette__still {
+      display: block;
+    }
+  }
 }
 
 /* Prose voice, authored inside a donut scope. The scope limit (.demo-block,
