@@ -1875,7 +1875,7 @@
       "role": "pattern",
       "situation": {
         "initiating": "… in [delegating a task](/sequences/delegating-a-task), the actor has asked for something with a [prompt](/patterns/prompt) and received [generated content](/patterns/generated-content)—a draft, a reply, or a passage in a document—that is close, with a flaw they can name. Rather than drawing again with [regeneration](/patterns/regeneration), they want to steer the draft already in front of them.",
-        "resulting": "Scope revisions to a [selection](/patterns/selection) so an instruction does not disturb passages the actor has already settled, and offer quick revision presets as [suggestions](/patterns/suggestion) beside an open instruction field. Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once or could shift meaning inside commitments the actor already settled, present it through [change review](/patterns/change-review) against the last accepted version so the actor can inspect what changed and accept or reject it in parts. Where revision runs through a conversation, pair it with a [steering surface](/patterns/steering-surface) that holds the work still beside the instructions so the actor does not carry each revised version back by hand. Where a change is a single word, figure, or name the actor already has in mind, hand off to [editing in place](/patterns/editing-in-place); where the actor repeats the same correction across outputs, promote it to [standing instructions](/patterns/standing-instructions). Where others need to know that machine revision shaped a passage, mark it with [provenance marking](/patterns/provenance-marking)…"
+        "resulting": "Scope revisions to a [selection](/patterns/selection) so an instruction does not disturb passages the actor has already settled, and offer quick revision presets as [suggestions](/patterns/suggestion) beside an open instruction field. Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once or could shift meaning inside commitments the actor already settled, present it through [change review](/patterns/change-review) against the last accepted version so the actor can inspect what changed and accept or reject it in parts. Where revision runs through a conversation, pair it with [talk beside the work](/patterns/talk-beside-the-work) so the work holds still beside the instructions and the actor does not carry each revised version back by hand. Where a change is a single word, figure, or name the actor already has in mind, hand off to [editing in place](/patterns/editing-in-place); where the actor repeats the same correction across outputs, promote it to [standing instructions](/patterns/standing-instructions). Where others need to know that machine revision shaped a passage, mark it with [provenance marking](/patterns/provenance-marking)…"
       },
       "evidence": [
         {
@@ -3258,37 +3258,6 @@
       ]
     },
     {
-      "id": "steering-surface",
-      "title": "Steering surface",
-      "category": "Actions",
-      "path": "/patterns/steering-surface",
-      "role": "pattern",
-      "situation": {
-        "initiating": "the actor acts on their work by instructing rather than by touching it — in language, in commands — and the instructions and the work compete for the same space: held in one stream, the work fragments across the acts that changed it and scrolls away between them",
-        "resulting": [
-          {
-            "clause": "the work holds still on a surface of its own while the acts on it accumulate on another, so the current state is read in one place and the history of how it got there in the other"
-          },
-          {
-            "clause": "two surfaces now claim the truth: the instruction surface records what was asked and agreed, the work itself records what actually happened, and a change made directly on the work does not narrate itself back into the instructions"
-          },
-          {
-            "clause": "the two surfaces overlap on the work rather than rendering it twice, so only what both of them name can be coupled; the rest — talk with no counterpart in the work, changes made with no turn behind them — is a residue the design has to decide what to do with"
-          },
-          {
-            "clause": "the arrangement spends a permanent split of the screen, and the split has a direction: whichever surface is given the room is the one the design says the work happens on"
-          }
-        ]
-      },
-      "group": "application",
-      "seed": true,
-      "evidence": [
-        {
-          "kind": "observed"
-        }
-      ]
-    },
-    {
       "id": "step-by-step",
       "title": "Step by step",
       "category": "Actions",
@@ -3398,6 +3367,29 @@
         },
         {
           "kind": "built"
+        }
+      ]
+    },
+    {
+      "id": "talk-beside-the-work",
+      "title": "Talk beside the work",
+      "category": "Actions",
+      "path": "/patterns/talk-beside-the-work",
+      "role": "pattern",
+      "situation": {
+        "initiating": "… inside a [workspace](/patterns/workspace), the actor is working on an artifact that already has its own surface and direct controls — a document, a codebase, a canvas, or a plan — or has lifted one out of a stream through [extraction](/patterns/extraction). Alongside working on it directly, the actor needs to instruct an agent or discuss the work with collaborators in [conversation](/patterns/conversation) without turning the artifact itself into a chat log.",
+        "resulting": "Feed what the actor has open, in view, or selected into the side surface through [view as context](/patterns/view-as-context) so instructions like \"this section\" resolve without naming the target. Route multi-part or consequential changes proposed from the talk through [change review](/patterns/change-review) before they land on the work. Pair the arrangement with [coordinated views](/patterns/coordinated-views) wherever a turn and the version or passage it touched can be linked directly. Where talk needs to bind to a specific line or region rather than the whole artifact, add [commenting](/patterns/commenting), and where several humans and an agent share the side surface, pair it with [collaboration](/patterns/collaboration)…"
+      },
+      "group": "application",
+      "evidence": [
+        {
+          "kind": "observed"
+        },
+        {
+          "kind": "literature"
+        },
+        {
+          "kind": "used"
         }
       ]
     },
@@ -6481,7 +6473,7 @@
       "source": "conversation",
       "target": "extraction",
       "type": "hosts",
-      "incomingNote": "the chat is one possessive host among several, and the one where the move is most visible; the conversation remains the extracted thing's control surface afterwards",
+      "incomingNote": "the chat is one possessive host among several, and the one where the move is most visible; once extracted, the thing owns its own state and the conversation becomes disposable or continues beside it",
       "extractedFrom": "frontmatter:hosted-by"
     },
     {
@@ -6509,10 +6501,12 @@
     },
     {
       "source": "extraction",
-      "target": "steering-surface",
+      "target": "talk-beside-the-work",
       "type": "complements",
-      "label": "extraction gives the extracted thing a surface of its own, which is what a separate instruction surface can then act on",
-      "extractedFrom": "frontmatter:complements"
+      "label": "extraction gives the extracted thing a surface of its own, which talk beside the work can then act on",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "inside a [workspace](/patterns/workspace), the actor is working on an artifact that already has its own surface and direct controls — a document, a codebase, a canvas, or a plan — or has lifted one out of a stream through [extraction](/patterns/extraction).",
+      "glossFrom": "target:initiating"
     },
     {
       "source": "extraction",
@@ -7694,10 +7688,10 @@
     },
     {
       "source": "instructed-revision",
-      "target": "steering-surface",
+      "target": "talk-beside-the-work",
       "type": "complements",
       "extractedFrom": "frontmatter:complements",
-      "situation": "Where revision runs through a conversation, pair it with a [steering surface](/patterns/steering-surface) that holds the work still beside the instructions so the actor does not carry each revised version back by hand.",
+      "situation": "Where revision runs through a conversation, pair it with [talk beside the work](/patterns/talk-beside-the-work) so the work holds still beside the instructions and the actor does not carry each revised version back by hand.",
       "glossFrom": "source:resulting"
     },
     {
@@ -10383,47 +10377,6 @@
       "extractedFrom": "frontmatter:enacts"
     },
     {
-      "source": "steering-surface",
-      "target": "extraction",
-      "type": "complements",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "steering-surface",
-      "target": "coordinated-views",
-      "type": "complements",
-      "label": "coupling reaches whatever the two surfaces both name — a turn and the version it produced — but the surfaces overlap on the work rather than rendering it twice, so what falls outside the overlap cannot be propagated and is not stale, it is a record",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "steering-surface",
-      "target": "conversation",
-      "type": "related",
-      "label": "dialogue is the usual instruction surface, though not the only one",
-      "extractedFrom": "frontmatter:related"
-    },
-    {
-      "source": "steering-surface",
-      "target": "editing-in-place",
-      "type": "related",
-      "label": "the direct route onto the work, which is where the two surfaces come apart — a hand edit leaves no trace on the instruction side",
-      "extractedFrom": "frontmatter:related"
-    },
-    {
-      "source": "steering-surface",
-      "target": "change-review",
-      "type": "related",
-      "label": "what the instruction surface can show of a change it caused, when the change landed on content it does not display",
-      "extractedFrom": "frontmatter:related"
-    },
-    {
-      "source": "steering-surface",
-      "target": "agency",
-      "type": "enacts",
-      "label": "the actor steers from a surface of their own rather than working inside the work's own arrangement",
-      "extractedFrom": "frontmatter:enacts"
-    },
-    {
       "source": "step-by-step",
       "target": "form",
       "type": "enables",
@@ -10640,6 +10593,88 @@
       "target": "formality",
       "type": "enacts",
       "label": "lightweight formalisation through inline categorisation, structure added without demanding it",
+      "extractedFrom": "frontmatter:enacts"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "coordinated-views",
+      "type": "complements",
+      "label": "coupling reaches whatever the two surfaces both name — a turn and the version it produced — while talk with no counterpart in the work stays as a record rather than a stale view",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Pair the arrangement with [coordinated views](/patterns/coordinated-views) wherever a turn and the version or passage it touched can be linked directly.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "collaboration",
+      "type": "complements",
+      "label": "when several people and an agent share the side surface, talk beside the work becomes a coordination stream around a shared artifact",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where talk needs to bind to a specific line or region rather than the whole artifact, add [commenting](/patterns/commenting), and where several humans and an agent share the side surface, pair it with [collaboration](/patterns/collaboration)",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "commenting",
+      "type": "complements",
+      "label": "commenting anchors talk to a passage inside the work, whereas talk beside the work holds whole-artifact discussion and instructions",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where talk needs to bind to a specific line or region rather than the whole artifact, add [commenting](/patterns/commenting), and where several humans and an agent share the side surface, pair it with [collaboration](/patterns/collaboration)",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "view-as-context",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Feed what the actor has open, in view, or selected into the side surface through [view as context](/patterns/view-as-context) so instructions like \"this section\" resolve without naming the target.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "change-review",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Route multi-part or consequential changes proposed from the talk through [change review](/patterns/change-review) before they land on the work.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "editing-in-place",
+      "type": "complements",
+      "label": "direct edits on the work win as the current state and do not rewrite past turns in the talk",
+      "extractedFrom": "frontmatter:complements"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "extraction",
+      "type": "complements",
+      "label": "when work begins inside a conversation, extraction gives it an independent surface that talk beside the work can then act on",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "inside a [workspace](/patterns/workspace), the actor is working on an artifact that already has its own surface and direct controls — a document, a codebase, a canvas, or a plan — or has lifted one out of a stream through [extraction](/patterns/extraction).",
+      "glossFrom": "source:initiating"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "inline-interface",
+      "type": "complements",
+      "label": "disposable interactive representations owned by the conversation can stack inside the talk without competing to own the canonical work",
+      "extractedFrom": "frontmatter:complements"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "conversation",
+      "type": "related",
+      "label": "dialogue is the usual side surface, though command streams such as a REPL or terminal follow the same split",
+      "extractedFrom": "frontmatter:related",
+      "situation": "Alongside working on it directly, the actor needs to instruct an agent or discuss the work with collaborators in [conversation](/patterns/conversation) without turning the artifact itself into a chat log.",
+      "glossFrom": "source:initiating"
+    },
+    {
+      "source": "talk-beside-the-work",
+      "target": "agency",
+      "type": "enacts",
+      "label": "actors can shift between touching the work directly and talking about or instructing changes to it without losing either",
       "extractedFrom": "frontmatter:enacts"
     },
     {

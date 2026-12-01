@@ -751,11 +751,6 @@
       "lifecycle-stage": null,
       "mediation": "individual"
     },
-    "steering-surface": {
-      "activity-level": "action",
-      "lifecycle-stage": null,
-      "mediation": "individual"
-    },
     "step-by-step": {
       "activity-level": "action",
       "lifecycle-stage": "application",
@@ -777,6 +772,11 @@
       "mediation": "individual"
     },
     "tagging": {
+      "activity-level": "action",
+      "lifecycle-stage": null,
+      "mediation": "individual"
+    },
+    "talk-beside-the-work": {
       "activity-level": "action",
       "lifecycle-stage": null,
       "mediation": "individual"

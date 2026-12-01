@@ -1,7 +1,7 @@
 ---
 title: Inline interface
 added: 2026-06-22
-updated:
+updated: 2026-12-01
 role: pattern
 evidence:
   - observed
@@ -58,6 +58,10 @@ The most familiar instance is a [form](/patterns/form) conducted as a conversati
 <Demo spec="conversational-form" label="Inline interface: a form distributed across a conversation" />
 
 {/* TODO: add non-form instances here (a confirm card, a rendered result) to show the move is not limited to forms. */}
+
+## Expanding out of the stream
+
+An inline interface begins as a message in the exchange, but it does not have to stay confined to message width. When the actor needs room to tinker — tuning a visual parameter, stepping through a state-machine tester, or exploring a diagram — the same interface can expand into a side panel or full screen while remaining owned by the conversation rather than becoming an independent deliverable. Only when what was made outlives the exchange does [extraction](/patterns/extraction) lift it into its own artifact, where [talk beside the work](/patterns/talk-beside-the-work) takes over.
 
 ## Boundary with *generated content*
 

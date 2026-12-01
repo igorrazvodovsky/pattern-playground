@@ -1,0 +1,123 @@
+---
+title: Talk beside the work
+added: 2026-09-01
+updated: 2026-12-01
+role: pattern
+group: application
+activityLevel: action
+mediation: individual
+description: >-
+  Keeping the work still on one surface while the talk, instructions, or
+  coordination acting on it accumulate on another beside it, so the work holds
+  the current state and the talk holds how it got there.
+evidence:
+  - observed
+  - literature
+  - used
+situation:
+  initiating: >-
+    … inside a [workspace](/patterns/workspace), the actor is working on an
+    artifact that already has its own surface and direct controls — a document,
+    a codebase, a canvas, or a plan — or has lifted one out of a stream through
+    [extraction](/patterns/extraction). Alongside working on it directly, the
+    actor needs to instruct an agent or discuss the work with collaborators in
+    [conversation](/patterns/conversation) without turning the artifact itself
+    into a chat log.
+  resulting: >-
+    Feed what the actor has open, in view, or selected into the side surface
+    through [view as context](/patterns/view-as-context) so instructions like
+    "this section" resolve without naming the target. Route multi-part or
+    consequential changes proposed from the talk through
+    [change review](/patterns/change-review) before they land on the work. Pair
+    the arrangement with [coordinated views](/patterns/coordinated-views)
+    wherever a turn and the version or passage it touched can be linked
+    directly. Where talk needs to bind to a specific line or region rather than
+    the whole artifact, add [commenting](/patterns/commenting), and where
+    several humans and an agent share the side surface, pair it with
+    [collaboration](/patterns/collaboration)…
+relationships:
+  complements:
+    - to: coordinated-views
+      note: >-
+        coupling reaches whatever the two surfaces both name — a turn and the
+        version it produced — while talk with no counterpart in the work stays
+        as a record rather than a stale view
+    - to: collaboration
+      note: >-
+        when several people and an agent share the side surface, talk beside the
+        work becomes a coordination stream around a shared artifact
+    - to: commenting
+      note: >-
+        commenting anchors talk to a passage inside the work, whereas talk
+        beside the work holds whole-artifact discussion and instructions
+    - view-as-context
+    - change-review
+    - to: editing-in-place
+      note: >-
+        direct edits on the work win as the current state and do not rewrite
+        past turns in the talk
+    - to: extraction
+      note: >-
+        when work begins inside a conversation, extraction gives it an
+        independent surface that talk beside the work can then act on
+    - to: inline-interface
+      note: >-
+        disposable interactive representations owned by the conversation can
+        stack inside the talk without competing to own the canonical work
+  related:
+    - to: conversation
+      note: >-
+        dialogue is the usual side surface, though command streams such as a
+        REPL or terminal follow the same split
+  enacts:
+    - to: agency
+      note: >-
+        actors can shift between touching the work directly and talking about or
+        instructing changes to it without losing either
+---
+
+* * *
+
+**When an actor acts on an artifact by talking or issuing instructions rather than touching it directly, keeping the talk and the work in one stream buries the work between turns, while writing the talk into the artifact clutters what is being built. Separating them onto two surfaces creates a second tension: once actors also edit the work by hand, the talk and the work diverge.**
+
+### Forces
+
+- *Current state vs. record of intent*: the work needs to hold still and show what is true now; the talk needs to accumulate as a history of what was asked, considered, and agreed.
+- *Overlap vs. residue*: some turns correspond to a specific change in the work, but questions, rejected options, and discussion between collaborators have no counterpart in the work and cannot be synced away.
+- *Direct action vs. narration*: when an actor edits the work directly through [editing in place](/patterns/editing-in-place), the edit is immediately visible on the work and does not narrate itself back into the talk.
+- *Screen split vs. focus*: keeping both surfaces visible spends permanent space, and whichever surface receives the room signals where the work is meant to happen.
+
+Applying [coordinated views](/patterns/coordinated-views) to the pair connects what both surfaces name — a turn linked to the version or passage it touched — while leaving the rest of the talk intact. Past turns record what was asked or discussed at the time rather than a stale mirror of current state, so they should stay untouched when the work moves on. When the talk reaches something words handle poorly, an [inline interface](/patterns/inline-interface) — such as a visual tuner or state-machine tester, even expanded beside the stream for room — lets the actor tinker inside the conversation and carry the settled outcome back into the talk or the work itself.
+
+Therefore,
+
+**Hold the work still on its own surface and give the talk, instructions, or command stream a separate surface beside it. Treat the work surface as the owner of the current state: direct edits stand immediately without rewriting past turns, and the side surface reads the current state of the work on each new request. Couple only what both surfaces name — a turn and the change or passage it touched — and leave the rest of the talk intact as a record of intent and negotiation.**
+
+Keep the side surface disposable relative to the work: clearing a thread or opening a new one should not lose or revert the artifact. Where a design starts inside a chat and later lets the actor edit the side surface directly, make the shift of authority explicit rather than letting the next prompt silently overwrite hand edits.
+
+## In practice
+
+### Instances
+
+- A copilot chat pane beside a document, codebase, or canvas
+- A shared chat stream where several humans and an agent discuss and edit a shared plan or specification
+- A REPL beside the editor whose buffer it evaluates
+- A terminal beside the file tree it operates on
+
+Properties panels, inspectors, and formula bars look similar in layout, but they belong to [coordinated views](/patterns/coordinated-views) rather than here: when an actor edits the work directly, those panels update live to match and hold no chronological record of intent.
+
+## Research on this pattern
+
+Both CSCW and classical HCI treat this split as normal rather than a synchronisation defect: the shared artifact holds the settled external representation while the side channel holds the talk and instruments acting on it. Recent LLM-era studies test how that split holds up when an AI agent acts alongside solo actors and teams.
+
+- [Suthers (2006)](https://doi.org/10.1007/s11412-006-9660-y) studied *dual-interaction spaces* pairing a sequential chat channel with a persistent shared workspace, showing how the workspace's visual structure guides collaborative discourse while chat handles fast social negotiation.
+- [Gergle, Kraut & Fussell (2004)](https://doi.org/10.1145/1031607.1031687) demonstrated *action as language* in shared visual spaces: when collaborators can see changes to the shared artifact directly, physical actions substitute for verbal narration and confirmation.
+- [Beaudouin-Lafon (2000)](https://doi.org/10.1145/332040.332473) framed *instrumental interaction* around separating persistent domain objects from the interaction instruments that operate on them.
+- [Lehmann, Shauchenka & Buschek (2025)](https://arxiv.org/abs/2509.11826) studied 30 participants across 14 teams co-editing shared documents with LLM agents over a week, finding that teams folded agent outputs into shared document coordination norms while treating individual agent profiles as personal territory.
+
+## Resources & references
+
+- Beaudouin-Lafon (2000) [Instrumental interaction: an interaction model for designing post-WIMP user interfaces](https://doi.org/10.1145/332040.332473)
+- Gergle, Kraut & Fussell (2004) [Action as language in a shared visual space](https://doi.org/10.1145/1031607.1031687)
+- Lehmann, Shauchenka & Buschek (2025) [Collaborative document editing with multiple users and AI agents](https://arxiv.org/abs/2509.11826)
+- Suthers (2006) [Technology affordances for intersubjective meaning making: a research agenda for CSCL](https://doi.org/10.1007/s11412-006-9660-y)

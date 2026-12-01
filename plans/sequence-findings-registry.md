@@ -63,7 +63,7 @@ Classification-sitting candidates. A step without a rule is not evidence of a ga
 - *Contextual links*: the authored cross-link that cuts across a hierarchy. focus-and-context's contextual navigation covers inferred nearness. Structuring the space 14.
 - *A place with no navigation*: the full-screen player, the lightbox, reader mode. Entered, used for one thing, left by closing. A pattern, or a fifth kind on the recognition step. Structuring the space 11.
 - *Judgements nobody owns*: choosing a lens (how focus and context are separated or blended, and what each costs) is carried by the lens choice gloss in making sense at scale. Making sense at scale 7, partly overtaken: its route through a decision tree lapsed with the `tree` field.
-- *Gaps already named on pattern pages*: results presentation and pagination (data-view's To-do; composing views 8) and the inspector (editing-in-place's To-do; making changes 6). steering-surface now lists an inspector as an instance, which may house it.
+- *Gaps already named on pattern pages*: results presentation and pagination (data-view's To-do; composing views 8) and the inspector (editing-in-place's To-do; making changes 6). talk-beside-the-work (formerly steering-surface) moved properties panels and inspectors out to coordinated-views, so the inspector remains unhoused.
 
 ## Closed
 

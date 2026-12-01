@@ -13,7 +13,7 @@ situation:
   initiating: >-
     … in [delegating a task](/sequences/delegating-a-task), the actor has asked for something with a [prompt](/patterns/prompt) and received [generated content](/patterns/generated-content)—a draft, a reply, or a passage in a document—that is close, with a flaw they can name. Rather than drawing again with [regeneration](/patterns/regeneration), they want to steer the draft already in front of them.
   resulting: >-
-    Scope revisions to a [selection](/patterns/selection) so an instruction does not disturb passages the actor has already settled, and offer quick revision presets as [suggestions](/patterns/suggestion) beside an open instruction field. Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once or could shift meaning inside commitments the actor already settled, present it through [change review](/patterns/change-review) against the last accepted version so the actor can inspect what changed and accept or reject it in parts. Where revision runs through a conversation, pair it with a [steering surface](/patterns/steering-surface) that holds the work still beside the instructions so the actor does not carry each revised version back by hand. Where a change is a single word, figure, or name the actor already has in mind, hand off to [editing in place](/patterns/editing-in-place); where the actor repeats the same correction across outputs, promote it to [standing instructions](/patterns/standing-instructions). Where others need to know that machine revision shaped a passage, mark it with [provenance marking](/patterns/provenance-marking)…
+    Scope revisions to a [selection](/patterns/selection) so an instruction does not disturb passages the actor has already settled, and offer quick revision presets as [suggestions](/patterns/suggestion) beside an open instruction field. Keep the replaced version one step back through [undo](/patterns/undo), and where a revision rewrites several places at once or could shift meaning inside commitments the actor already settled, present it through [change review](/patterns/change-review) against the last accepted version so the actor can inspect what changed and accept or reject it in parts. Where revision runs through a conversation, pair it with [talk beside the work](/patterns/talk-beside-the-work) so the work holds still beside the instructions and the actor does not carry each revised version back by hand. Where a change is a single word, figure, or name the actor already has in mind, hand off to [editing in place](/patterns/editing-in-place); where the actor repeats the same correction across outputs, promote it to [standing instructions](/patterns/standing-instructions). Where others need to know that machine revision shaped a passage, mark it with [provenance marking](/patterns/provenance-marking)…
 relationships:
   follows:
     - generated-content
@@ -25,7 +25,7 @@ relationships:
     - change-review
     - provenance-marking
     - suggestion
-    - steering-surface
+    - talk-beside-the-work
   precedes:
     - undo
   related:
