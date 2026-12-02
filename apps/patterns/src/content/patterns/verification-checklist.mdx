@@ -1,0 +1,113 @@
+---
+title: Verification checklist
+added: 2026-04-11
+updated: 2026-12-02
+role: pattern
+evidence:
+  - observed
+  - literature
+group: application
+activityLevel: action
+mediation: individual
+lifecycle: evaluation
+fun: 🙂 3/5. A familiar form that is easy to make badly.
+description: "A short list of commonly skipped checks, reviewed at a pause after recurring work is done and before it commits."
+situation:
+  initiating: >-
+    … a competent actor has finished a piece of recurring work and is about to commit or hand it off — shipping a release, publishing a document, submitting entered data, or, in [calibrating reliance](/sequences/calibrating-reliance#acceptance), accepting machine output. Where the output comes from a system, pair this pattern with [cognitive forcing functions](/patterns/cognitive-forcing-functions), which create the pause before acceptance while the checklist names what to inspect during it.
+  resulting: >-
+    Where an agent produced the work, have it pre-fill each item with evidence from its [work trail](/patterns/work-trail) so the reviewer inspects the source rather than ticking a box. Where the work is a set of entered answers, place the checklist beside the summary from [review before submitting](/patterns/review-before-submitting) so the summary shows what was entered and the checklist names what to verify. Where others need a record of what was checked, store each answer, who gave it, and when in the [activity log](/patterns/activity-log). Where the actor does not yet know how to do the work, use [step by step](/patterns/step-by-step) for a procedure or [charted progress](/patterns/charted-progress) for onboarding instead…
+relationships:
+  complements:
+    - cognitive-forcing-functions
+    - work-trail
+    - review-before-submitting
+    - activity-log
+  alternative:
+    - step-by-step
+    - charted-progress
+  related:
+    - to: human-goes-first
+      note: "the other optional check at acceptance in calibrating reliance: the checklist structures one review, human goes first keeps the actor's skill up across many"
+    - to: form
+      note: "a checklist whose items take answers is laid out like a form, but it collects checks on finished work, not the work itself"
+  enacts:
+    - to: agency
+      note: points the actor's own checking at what is easy to skip, so the decision to commit rests on their review
+---
+
+<Vignette
+  name="verification-checklist"
+  alt="An agent-drafted Q3 project brief sits behind an overlapping Before sharing checklist marked optional, with three checks citing sources: Budget figures (Q3_sheet.csv:14), Launch date (draft §2), and Audience scope (Internal team). Clicking draft §2 highlights Launch date: 14 Oct in the brief with a drawn ink leader connecting the two, and clicking Verify settles the item in sage before Share brief is clicked."
+/>
+
+* * *
+
+**Experienced actors still skip steps in routine work, especially after an interruption or on checks that rarely fail. Freeform review from memory catches only what the reviewer happens to think of. Yet a list that is long, generic, or mandatory gets cleared on autopilot, which is worse than no list because it records checks that did not happen.**
+
+A verification checklist is a post-work check for actors who already know the job, not a procedure guide or an onboarding list. Showing it during the work disrupts an experienced actor's flow, and mixing teaching items into a review list turns it into noise. Its value comes entirely from naming concrete, commonly missed failure modes: generic prompts ("double-check everything", "consider alternatives") do not catch errors, and making sign-off mandatory does not guarantee anyone looked.
+
+Therefore,
+
+**Present a short list of specific checks that experienced actors most often skip in this work, shown at a pause after the work is done and before it commits. Write each item to point at something concrete to inspect, ask for what was found rather than a tick where possible, and keep the list optional unless the cost of a miss justifies blocking.**
+
+Keep the list short and maintained. Once it grows into a procedure manual or keeps checking for outdated problems, actors stop reading it and clear it by habit.
+
+## In practice
+
+### Matching the response to the stakes
+
+Different response formats verify different levels of attention:
+
+- *Tick*: records only that the actor claims to have looked.
+- *Status* ("checked", "not applicable", "needs work"): records an explicit judgement.
+- *Observed value or evidence* (the version shipped, the source a figure was checked against, the reviewer who signed off): hardest to supply without actually looking.
+
+Use the strongest format an item naturally supports and the lightest the stakes allow.
+
+### Challenge and response with an agent
+
+When an AI agent produces the work, do not ask it to tick its own checklist. Split the roles: have the agent answer each item with the evidence behind it (a file path, diff, tool output, or source), and have the human reviewer or a separate verifier check what it points to. An agent's summary can be plausible and wrong, so the check must land on the underlying artifact rather than the agent's claim.
+
+### Fixed core plus generated items
+
+A system can append context-specific items for areas where its confidence is low or where inputs look unusual. Generated items only cover what the model knows it is unsure of and share its blind spots, so keep a fixed core written by people who know the work and let generated items add to it without replacing it.
+
+### Splitting across pause points
+
+Place the checklist at a pause that already exists in the workflow, such as a pull-request review, a release step, or an acceptance gate. If a workflow has several natural pauses, put a short list at each pause instead of collecting everything into one long list at the end.
+
+### Automating and retiring items
+
+If a check can be verified reliably by code, a schema, or a linter, automate it and remove it from the checklist so human attention stays on judgement calls. Review completion logs periodically: retire or rework items that everyone clears in one motion, and add new items from recent misses or post-mortems.
+
+## Research on this pattern
+
+- *READ-DO vs DO-CONFIRM and list length*: [Gawande (2009)](https://atulgawande.com/book/the-checklist-manifesto/) distinguishes lists followed during unfamiliar work (READ-DO) from lists checked at a pause after familiar work (DO-CONFIRM), recommending five to nine items per pause point. [Degani & Wiener (1993)](https://ntrs.nasa.gov/citations/19930068509) document cockpit checklist human factors, including challenge-and-response, length limits, and how schedule pressure drives misuse.
+- *Timing and expertise reversal*: In clinical diagnosis, checklists used to verify a decision already made improved accuracy for both [experts](https://doi.org/10.1111/medu.12080) and [residents](https://cris.maastrichtuniversity.nl/en/publications/do-you-have-to-re-examine-to-reconsider-your-diagnosis-checklists/), whereas giving experts a checklist during their initial reading added cognitive load and reduced performance.
+- *Specific checks over generic debiasing*: [Sibbald et al. (2019)](https://experts.mcmaster.ca/scholarly-works/1624571) found that generic debiasing checklists ("consider alternatives") did not reduce diagnostic errors, even on cases constructed to provoke those biases.
+- *Ticking is not checking, and mandates have limits*: In the [Delta 1141 crash](https://oldain.ainonline.com/aviation-news/business-aviation/2023-03-01/best-practices-checklist-design-account-human-limitations), the first officer gave the expected verbal response for flaps that were not set. Mandatory adoption of surgical checklists across 101 Ontario hospitals [did not improve outcomes](https://doi.org/10.1056/NEJMsa1308261), in contrast to the [WHO study](https://doi.org/10.1056/NEJMsa0810119) where teams talked through items together; [Bosk et al. (2009)](https://doi.org/10.1016/S0140-6736(09)61440-9) argue that handing down a checklist as a technical rule does not fix how people work together.
+- *AI output review*: There is no direct empirical study yet on verification checklists for machine output. [Buçinca, Malaya & Gajos (2021)](https://dl.acm.org/doi/10.1145/3449287) tested other cognitive forcing functions against over-reliance, and [Kahneman, Lovallo & Sibony (2011)](https://hbr.org/2011/06/the-big-idea-before-you-make-that-big-decision) proposed checklists for reviewing recommendations made by others, which is the closest analogue.
+
+## Resources & references
+
+- Gawande, A. (2009). [*The Checklist Manifesto: How to Get Things Right*](https://atulgawande.com/book/the-checklist-manifesto/): READ-DO and DO-CONFIRM, pause points, and lists of five to nine items
+- Degani, A. & Wiener, E. L. (1993). [Cockpit checklists: concepts, design, and use](https://ntrs.nasa.gov/citations/19930068509). *Human Factors, 35(2)*: the human factors of checklist design, including challenge and response, length and the production pressures that lead to misuse
+- AIN Online (2023). [Best practices in checklist design account for human limitations](https://oldain.ainonline.com/aviation-news/business-aviation/2023-03-01/best-practices-checklist-design-account-human-limitations): the Delta 1141 exchange, where a normal response was given to an item that had not been done
+- Sibbald, M., de Bruin, A. B. H. & van Merriënboer, J. J. G. (2013). [Checklists improve experts' diagnostic decisions](https://doi.org/10.1111/medu.12080). *Medical Education, 47(3)*: a checklist used at the verification stage helps experts without the expertise reversal seen when it is used during first reading
+- Sibbald, M., de Bruin, A. B. H. & Cavalcanti, R. B. (2013). [Do you have to re-examine to reconsider your diagnosis? Checklists and cardiac exam](https://cris.maastrichtuniversity.nl/en/publications/do-you-have-to-re-examine-to-reconsider-your-diagnosis-checklists/). *BMJ Quality & Safety, 22(4)*: verifying with a checklist raised residents' diagnostic accuracy
+- Sibbald, M. et al. (2019). [Debiasing versus knowledge retrieval checklists to reduce diagnostic error in ECG interpretation](https://experts.mcmaster.ca/scholarly-works/1624571). *Advances in Health Sciences Education*: neither generic debiasing items nor knowledge items reduced errors overall
+- Haynes, A. B. et al. (2009). [A surgical safety checklist to reduce morbidity and mortality in a global population](https://doi.org/10.1056/NEJMsa0810119). *NEJM, 360*: the WHO checklist study, with gains attributed partly to how the team talked through the items
+- Urbach, D. R. et al. (2014). [Introduction of surgical safety checklists in Ontario, Canada](https://doi.org/10.1056/NEJMsa1308261). *NEJM, 370*: no improvement in outcomes after mandatory adoption across 101 hospitals
+- Bosk, C. L., Dixon-Woods, M., Goeschel, C. A. & Pronovost, P. J. (2009). [Reality check for checklists](https://doi.org/10.1016/S0140-6736(09)61440-9). *The Lancet, 374*: a checklist handed out as a technical fix does not change how people work
+- Kahneman, D., Lovallo, D. & Sibony, O. (2011). [Before you make that big decision…](https://hbr.org/2011/06/the-big-idea-before-you-make-that-big-decision). *Harvard Business Review*: a checklist for reviewing a recommendation someone else has made, the nearest case to accepting machine output
+- Buçinca, Z., Malaya, M. B. & Gajos, K. Z. (2021). [To trust or to think](https://dl.acm.org/doi/10.1145/3449287). *CSCW*: cognitive forcing functions against overreliance; the forms tested do not include a checklist
+- Noessel, C. (2026). [*Designing Assistant Technology*](https://rosenfeldmedia.com/books/designing-assistant-technology/), ch. 12.
+
+## To-do
+
+- Decide whether the upkeep of the list (retiring items everyone clears, adding items from misses) is a pattern of its own. [Problem-curated view](/patterns/problem-curated-view) has the same duty for its rule set, which makes it a candidate seed.
+- Decide whether `mediation` should stay `individual`, given the two-actor form under In practice.
+- Add a demo: a checklist at an acceptance point, with items answered by value and an agent answering with evidence.
+- `todo/Checklist.md` describes a decision scaffold (surface options, compare, make a call), not this pattern. Settle it separately.
+- Far side: [cognitive forcing functions](/patterns/cognitive-forcing-functions) authors a `related` edge to this page, which the extractor now drops in favour of this page's `complements` edge, note included; its family list still describes this page only as review before accepting.

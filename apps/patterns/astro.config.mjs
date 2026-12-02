@@ -22,6 +22,7 @@ export default defineConfig({
     '/patterns/embedded-intelligence': '/patterns/agent-fallback',
     '/patterns/extraction': '/patterns/lifting-out',
     '/patterns/next-best-action': '/patterns/suggestion',
+    '/patterns/overreliance-checklist': '/patterns/verification-checklist',
     '/patterns/text-lense': '/patterns/text-lens',
     '/patterns/transparent-reasoning': '/patterns/work-trail',
   },

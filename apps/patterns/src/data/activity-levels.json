@@ -526,11 +526,6 @@
       "lifecycle-stage": null,
       "mediation": "individual"
     },
-    "overreliance-checklist": {
-      "activity-level": "action",
-      "lifecycle-stage": "evaluation",
-      "mediation": "individual"
-    },
     "overview-detail": {
       "activity-level": "action",
       "lifecycle-stage": "evaluation",
@@ -839,6 +834,11 @@
     "validation": {
       "activity-level": "operation",
       "lifecycle-stage": null,
+      "mediation": "individual"
+    },
+    "verification-checklist": {
+      "activity-level": "action",
+      "lifecycle-stage": "evaluation",
       "mediation": "individual"
     },
     "version-history": {

@@ -2259,33 +2259,6 @@
       ]
     },
     {
-      "id": "overreliance-checklist",
-      "title": "Checklist",
-      "category": "Actions",
-      "path": "/patterns/overreliance-checklist",
-      "role": "pattern",
-      "situation": {
-        "initiating": "the decision has failure modes somebody can name in advance, and the actor accepting output isn't failing to think so much as failing to think about the right things; a delay would buy them time without telling them where to spend it",
-        "resulting": [
-          {
-            "clause": "the review is structured rather than gestalt — the actor has engaged with each named consideration before the accept became available to them"
-          },
-          {
-            "clause": "a required checklist creates compliance pressure, so each item either points somewhere the actor wouldn't have looked or it becomes a box to clear"
-          },
-          {
-            "clause": "the enumerated failure modes are now a standing artefact with an owner: the domain's failure modes move, and a checklist that doesn't move with them certifies the wrong things"
-          }
-        ]
-      },
-      "group": "application/cognitive-forcing-functions",
-      "evidence": [
-        {
-          "kind": "literature"
-        }
-      ]
-    },
-    {
       "id": "overview-detail",
       "title": "Overview and detail",
       "category": "Actions",
@@ -3618,6 +3591,26 @@
           }
         ]
       }
+    },
+    {
+      "id": "verification-checklist",
+      "title": "Verification checklist",
+      "category": "Actions",
+      "path": "/patterns/verification-checklist",
+      "role": "pattern",
+      "situation": {
+        "initiating": "… a competent actor has finished a piece of recurring work and is about to commit or hand it off — shipping a release, publishing a document, submitting entered data, or, in [calibrating reliance](/sequences/calibrating-reliance#acceptance), accepting machine output. Where the output comes from a system, pair this pattern with [cognitive forcing functions](/patterns/cognitive-forcing-functions), which create the pause before acceptance while the checklist names what to inspect during it.",
+        "resulting": "Where an agent produced the work, have it pre-fill each item with evidence from its [work trail](/patterns/work-trail) so the reviewer inspects the source rather than ticking a box. Where the work is a set of entered answers, place the checklist beside the summary from [review before submitting](/patterns/review-before-submitting) so the summary shows what was entered and the checklist names what to verify. Where others need a record of what was checked, store each answer, who gave it, and when in the [activity log](/patterns/activity-log). Where the actor does not yet know how to do the work, use [step by step](/patterns/step-by-step) for a procedure or [charted progress](/patterns/charted-progress) for onboarding instead…"
+      },
+      "group": "application",
+      "evidence": [
+        {
+          "kind": "observed"
+        },
+        {
+          "kind": "literature"
+        }
+      ]
     },
     {
       "id": "version-history",
@@ -5476,13 +5469,6 @@
       "extractedFrom": "frontmatter:complements",
       "situation": "Pair the result with a [work trail](/patterns/work-trail) or [explanation](/patterns/explanation) to show how it was produced, and add [cognitive forcing functions](/patterns/cognitive-forcing-functions) before acceptance where an unchecked error would be costly.",
       "glossFrom": "target:resulting"
-    },
-    {
-      "source": "cognitive-forcing-functions",
-      "target": "overreliance-checklist",
-      "type": "related",
-      "label": "structured review of considerations before accepting.",
-      "extractedFrom": "frontmatter:related"
     },
     {
       "source": "cognitive-forcing-functions",
@@ -8475,27 +8461,6 @@
       "extractedFrom": "frontmatter:enacts"
     },
     {
-      "source": "overreliance-checklist",
-      "target": "cognitive-forcing-functions",
-      "type": "related",
-      "label": "the family this pattern belongs to",
-      "extractedFrom": "frontmatter:related"
-    },
-    {
-      "source": "overreliance-checklist",
-      "target": "action-consequences",
-      "type": "related",
-      "label": "consequences preview before commitment; checklists add structured review",
-      "extractedFrom": "frontmatter:related"
-    },
-    {
-      "source": "overreliance-checklist",
-      "target": "form",
-      "type": "related",
-      "label": "the checklist interaction resembles a form with verification items",
-      "extractedFrom": "frontmatter:related"
-    },
-    {
       "source": "data-view",
       "target": "overview-detail",
       "type": "enables",
@@ -11082,6 +11047,75 @@
       "type": "tangential",
       "label": "disabling submit until the form is valid hides the problem this move exists to explain",
       "extractedFrom": "frontmatter:tangential"
+    },
+    {
+      "source": "verification-checklist",
+      "target": "cognitive-forcing-functions",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where the output comes from a system, pair this pattern with [cognitive forcing functions](/patterns/cognitive-forcing-functions), which create the pause before acceptance while the checklist names what to inspect during it.",
+      "glossFrom": "source:initiating"
+    },
+    {
+      "source": "verification-checklist",
+      "target": "work-trail",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where an agent produced the work, have it pre-fill each item with evidence from its [work trail](/patterns/work-trail) so the reviewer inspects the source rather than ticking a box.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "verification-checklist",
+      "target": "review-before-submitting",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where the work is a set of entered answers, place the checklist beside the summary from [review before submitting](/patterns/review-before-submitting) so the summary shows what was entered and the checklist names what to verify.",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "verification-checklist",
+      "target": "activity-log",
+      "type": "complements",
+      "extractedFrom": "frontmatter:complements",
+      "situation": "Where others need a record of what was checked, store each answer, who gave it, and when in the [activity log](/patterns/activity-log).",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "verification-checklist",
+      "target": "step-by-step",
+      "type": "alternative",
+      "extractedFrom": "frontmatter:alternative",
+      "situation": "Where the actor does not yet know how to do the work, use [step by step](/patterns/step-by-step) for a procedure or [charted progress](/patterns/charted-progress) for onboarding instead",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "verification-checklist",
+      "target": "charted-progress",
+      "type": "alternative",
+      "extractedFrom": "frontmatter:alternative",
+      "situation": "Where the actor does not yet know how to do the work, use [step by step](/patterns/step-by-step) for a procedure or [charted progress](/patterns/charted-progress) for onboarding instead",
+      "glossFrom": "source:resulting"
+    },
+    {
+      "source": "verification-checklist",
+      "target": "human-goes-first",
+      "type": "related",
+      "label": "the other optional check at acceptance in calibrating reliance: the checklist structures one review, human goes first keeps the actor's skill up across many",
+      "extractedFrom": "frontmatter:related"
+    },
+    {
+      "source": "verification-checklist",
+      "target": "form",
+      "type": "related",
+      "label": "a checklist whose items take answers is laid out like a form, but it collects checks on finished work, not the work itself",
+      "extractedFrom": "frontmatter:related"
+    },
+    {
+      "source": "verification-checklist",
+      "target": "agency",
+      "type": "enacts",
+      "label": "points the actor's own checking at what is easy to skip, so the decision to commit rests on their review",
+      "extractedFrom": "frontmatter:enacts"
     },
     {
       "source": "automatic-saving",
