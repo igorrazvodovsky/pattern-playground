@@ -576,7 +576,7 @@
       "path": "/patterns/case-correction",
       "role": "pattern",
       "situation": {
-        "initiating": "… a standing rule, filter, recommender, or agent has acted on a case the actor did not want touched, or left alone one they did, and the actor is looking at that case: in the result, in a [notification](/patterns/notification), or among the items the rule refused. Even where a [trial run](/patterns/trial-run) checked the rule beforehand, cases arrive in use that the trial did not meet. Where the fault is in the wording or shape of a generated draft rather than in a standing decision on a case, the repair is an [instructed revision](/patterns/instructed-revision) of that output.",
+        "initiating": "… a standing rule, filter, recommender, or agent has acted on a case the actor did not want touched, or left alone one they did, and the actor is looking at that case: in the result, in a [notification](/patterns/notification), or among the items the rule refused. Even where a [trial run](/patterns/trial-run) checked the rule beforehand, cases arrive in use that the trial did not meet.",
         "resulting": "Support the smallest repair with [undo](/patterns/undo) or a one-off skip that leaves the standing behaviour untouched. Attach an [explanation](/patterns/explanation) to the case showing which rule, signal, or preference produced it, so a deeper change can start from the matching reason. When an override should hold beyond this item or the same correction recurs across cases, lead from the case into [rule composition](/patterns/rule-composition) on the matching clauses or into a [standing instruction](/patterns/standing-instructions) in the actor's own words. Where the actor can show the right handling on the case more easily than state a rule for it, hand over to [tuning by demonstration](/patterns/tuning-by-demonstration). Keep the list of standing exceptions open to review so accumulated overrides do not silently cancel the rule they qualify…"
       },
       "seed": true,
@@ -769,7 +769,7 @@
       "path": "/patterns/commenting",
       "role": "pattern",
       "situation": {
-        "initiating": "… [sharing](/patterns/sharing) or a [change review](/patterns/change-review) has brought several people onto the same document, design, or change inside a wider [collaboration](/patterns/collaboration). Unlike private [annotation](/patterns/annotation), which marks a passage for the person who made the mark, the remarks here are directed at other collaborators.",
+        "initiating": "… [sharing](/patterns/sharing) or a [change review](/patterns/change-review) has brought several people onto the same document, design, or change inside a wider [collaboration](/patterns/collaboration), and they need to raise points about specific passages and settle them together.",
         "resulting": "Show where each thread stands—open, answered, or resolved—with [status feedback](/patterns/status-feedback) so the comment layer does not only grow. Alert participants to replies through [notifications](/patterns/notification), and record who said what over time in the [activity log](/patterns/activity-log). Where people begin referring to a commented passage rather than only discussing it, let [incremental formalisation](/patterns/incremental-formalisation) promote it into an addressable quote while keeping its place in the text and its thread…"
       },
       "group": "coordination",
@@ -1567,7 +1567,7 @@
       "path": "/patterns/help",
       "role": "pattern",
       "situation": {
-        "initiating": "… within the artifact's [information environment](/patterns/information-environment), during [onboarding](/patterns/onboarding) or long after it, the actor encounters a task, term, or behaviour they cannot work out from the surface alone. Unlike [feature discovery](/patterns/feature-discovery), where the artifact offers capabilities nobody asked about, help serves an actor who brings a question.",
+        "initiating": "… within the artifact's [information environment](/patterns/information-environment), during [onboarding](/patterns/onboarding) or long after it, the actor brings a question about a task, term, or behaviour they cannot work out from the surface alone.",
         "resulting": "Attach brief in-place answers to the controls that raise questions using [annotation](/patterns/annotation), and give the reason behind a specific event—such as a disabled option or a rule that fired—as an [explanation](/patterns/explanation) at that point. Pair failure recovery in [status feedback](/patterns/status-feedback) with help that says what to do next. Index help pages for [searching](/patterns/searching) and the [command menu](/patterns/command-menu) under the words actors use as well as the artifact's own labels, and keep external documentation aligned with the interface through [cross-channel continuity](/patterns/cross-channel-continuity) so each links to the other under the same names. Where a page must serve readers at different levels of familiarity or detail, add a [text lens](/patterns/text-lens); author separate versions where content differs by plan, role, platform, or release. In an artifact [addressable in words](/patterns/addressable-in-words), resolve help queries against the same description of objects and actions that the command menu and agents read. Where written pages do not cover the actor's case, use [agent fallback](/patterns/agent-fallback) to pass the question to an [agent](/patterns/agent) grounded in the help pages with [citations](/patterns/citation), and where the fix requires access, authority, or judgement someone else holds, route the actor to [reaching a person](/patterns/reaching-a-person)…"
       },
       "evidence": [
@@ -3297,7 +3297,7 @@
       "path": "/patterns/suggestion",
       "role": "pattern",
       "situation": {
-        "initiating": "… in [assistance escalation](/sequences/assistance-escalation), the system has grounds from context or history to narrow a wide choice or anticipate what follows a completed step. It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid.",
+        "initiating": "… in [assistance escalation](/sequences/assistance-escalation), the system has grounds from context or history to narrow a wide choice or anticipate what follows a completed step, yet confidence is too low to commit a [good default](/patterns/good-defaults) unread and the actor's next move depends on their current context rather than a fixed sequence.",
         "resulting": "Where the problem is still open and a concrete proposal would anchor the actor's thinking, ask an open question through [agent inquiry](/patterns/inquiry-agent) instead. Place suggested follow-ups beside a [prompt](/patterns/prompt) after a reply, or offer starting directions before the first message in its [empty state](/patterns/state-empty#starting-points) that fill the field without sending it. Pair each proposal with [expressed uncertainty](/patterns/expressed-uncertainty) so a guess does not read as an assertion, attach an [explanation](/patterns/explanation) of why it was recommended when the ground is not obvious from context, and route transition-point recommendations that arrive outside the active surface through [notification](/patterns/notification) so they respect the attention budget. Where a proposed action in a conversation carries parameters the actor may want to inspect or adjust before committing, render it as an [inline interface](/patterns/inline-interface) card rather than a bare text chip. Grade any proposal that executes an action by its [action consequences](/patterns/action-consequences) so consequential steps require confirmation or a preview of what they will touch, and where the stakes are high and a one-gesture accept invites rubber-stamping, interpose [cognitive forcing functions](/patterns/cognitive-forcing-functions)…"
       },
       "group": "application",
@@ -3666,7 +3666,7 @@
       "path": "/patterns/waiting",
       "role": "pattern",
       "situation": {
-        "initiating": "… the actor has started an operation that takes noticeable time to complete: uploading a file, building a report, querying a slow source, or waiting on an agent in [delegation](/patterns/delegation). Unlike [live presentation](/patterns/live-presentation), there is no partial result to stream as it forms.",
+        "initiating": "… the actor has started an operation that takes noticeable time to complete—uploading a file, building a report, querying a slow source, or waiting on an agent in [delegation](/patterns/delegation)—with no partial result to stream through [live presentation](/patterns/live-presentation) while it runs.",
         "resulting": "Deliver the indicator through the artifact's [status feedback](/patterns/status-feedback) conventions, and pair any wait longer than a few seconds with [abort](/patterns/abort) so the actor can cancel the request. When a backgrounded wait finishes after the actor has left the view, bring the result back to their attention with [transient feedback](/patterns/transient-feedback) or a [notification](/patterns/notification)…"
       },
       "realisedBy": [
@@ -3989,7 +3989,7 @@
       "source": "activity-feed",
       "target": "activity-log",
       "type": "complements",
-      "label": "an activity feed aggregates updates of interest for awareness, while an activity log records an entity's actions for accountability and reconstruction",
+      "label": "together they separate awareness from audit — the activity feed surfaces updates worth watching, and the activity log keeps the full entity history to trace back into",
       "extractedFrom": "frontmatter:complements"
     },
     {
@@ -4021,13 +4021,6 @@
       "target": "collaboration",
       "type": "complements",
       "label": "Uses activity logs to provide transparency and accountability in shared workspaces",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "activity-log",
-      "target": "activity-feed",
-      "type": "complements",
-      "label": "distinct from activity logs; feeds aggregate content _of interest to_ users from diverse sources, whilst logs are histories of _actions taken by_ a specific entity",
       "extractedFrom": "frontmatter:complements"
     },
     {
@@ -4421,8 +4414,7 @@
       "label": "AI completion continues what the actor is typing so they can keep going; a suggestion puts a proposal on the surface to be weighed. Fixation risk and dismissal apply to both",
       "extractedFrom": "frontmatter:alternative",
       "situation": "It continues the actor's sentence at the cursor where pausing to weigh a separate [suggestion](/patterns/suggestion) on the surface would break their train of thought.",
-      "glossFrom": "source:initiating",
-      "farSituation": "It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid."
+      "glossFrom": "source:initiating"
     },
     {
       "source": "ai-completion",
@@ -4459,8 +4451,7 @@
       "type": "precedes",
       "extractedFrom": "frontmatter:precedes",
       "situation": "When a private mark needs a reply from others, promote it into [commenting](/patterns/commenting), giving the actor a chance to rewrite the note and its anchor so other readers can follow it.",
-      "glossFrom": "source:resulting",
-      "farSituation": "Unlike private [annotation](/patterns/annotation), which marks a passage for the person who made the mark, the remarks here are directed at other collaborators."
+      "glossFrom": "source:resulting"
     },
     {
       "source": "annotation",
@@ -5225,9 +5216,7 @@
       "target": "instructed-revision",
       "type": "alternative",
       "label": "case correction overrides a standing decision on a case, and instructed revision reshapes a generated output",
-      "extractedFrom": "frontmatter:alternative",
-      "situation": "Where the fault is in the wording or shape of a generated draft rather than in a standing decision on a case, the repair is an [instructed revision](/patterns/instructed-revision) of that output.",
-      "glossFrom": "source:initiating"
+      "extractedFrom": "frontmatter:alternative"
     },
     {
       "source": "case-correction",
@@ -5298,7 +5287,7 @@
       "extractedFrom": "frontmatter:complements",
       "situation": "Pair the review with [commenting](/patterns/commenting) so discussion attaches to individual changes rather than the whole document, and use [status feedback](/patterns/status-feedback) to record the review outcome when colleagues review each other's work.",
       "glossFrom": "source:resulting",
-      "farSituation": "[sharing](/patterns/sharing) or a [change review](/patterns/change-review) has brought several people onto the same document, design, or change inside a wider [collaboration](/patterns/collaboration)."
+      "farSituation": "[sharing](/patterns/sharing) or a [change review](/patterns/change-review) has brought several people onto the same document, design, or change inside a wider [collaboration](/patterns/collaboration), and they need to raise points about specific passages and settle them together."
     },
     {
       "source": "change-review",
@@ -5361,8 +5350,7 @@
       "type": "alternative",
       "extractedFrom": "frontmatter:alternative",
       "situation": "Where the right next move depends on the actor's specific data or behaviour rather than a shared set of milestones, hand off to a [suggestion](/patterns/suggestion) for the next step instead of a fixed checklist",
-      "glossFrom": "source:resulting",
-      "farSituation": "It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid."
+      "glossFrom": "source:resulting"
     },
     {
       "source": "charted-progress",
@@ -5630,7 +5618,7 @@
       "target": "collaboration",
       "type": "complements",
       "extractedFrom": "frontmatter:complements",
-      "situation": "[sharing](/patterns/sharing) or a [change review](/patterns/change-review) has brought several people onto the same document, design, or change inside a wider [collaboration](/patterns/collaboration).",
+      "situation": "[sharing](/patterns/sharing) or a [change review](/patterns/change-review) has brought several people onto the same document, design, or change inside a wider [collaboration](/patterns/collaboration), and they need to raise points about specific passages and settle them together.",
       "glossFrom": "source:initiating"
     },
     {
@@ -6375,13 +6363,6 @@
     },
     {
       "source": "explanation",
-      "target": "work-trail",
-      "type": "complements",
-      "label": "shows the step-by-step path while explanation lays out factors, rules, or domain rationale",
-      "extractedFrom": "frontmatter:complements"
-    },
-    {
-      "source": "explanation",
       "target": "collaboration",
       "type": "complements",
       "label": "uses explanations to facilitate understanding through transparency about other actors' actions",
@@ -6469,8 +6450,7 @@
       "type": "complements",
       "extractedFrom": "frontmatter:complements",
       "situation": "Keep [help](/patterns/help) as the pull channel the actor can consult on demand, so proactive offers and actor-initiated lookup divide the work between them.",
-      "glossFrom": "source:resulting",
-      "farSituation": "Unlike [feature discovery](/patterns/feature-discovery), where the artifact offers capabilities nobody asked about, help serves an actor who brings a question."
+      "glossFrom": "source:resulting"
     },
     {
       "source": "feature-discovery",
@@ -6554,7 +6534,7 @@
       "source": "filtering",
       "target": "selection",
       "type": "complements",
-      "label": "filtering narrows a collection by condition, while selection picks items one by one",
+      "label": "pair filtering and selection on the same collection — filtering narrows by condition and selection picks individual items to act on",
       "extractedFrom": "frontmatter:complements"
     },
     {
@@ -6685,7 +6665,7 @@
       "source": "forgiving-format",
       "target": "incremental-formalisation",
       "type": "complements",
-      "label": "forgiving format parses loose input into a schema at entry, whereas incremental formalisation lets content stay informal and promotes structure later",
+      "label": "both spare the actor upfront schema work — forgiving format parses loose input at entry, and incremental formalisation promotes informal content into structure later",
       "extractedFrom": "frontmatter:complements"
     },
     {
@@ -6919,7 +6899,7 @@
       "extractedFrom": "frontmatter:alternative",
       "situation": "Where confidence is too low to pre-fill a value directly, offer a [suggestion](/patterns/suggestion) instead of committing a guess on the actor's behalf",
       "glossFrom": "source:resulting",
-      "farSituation": "It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid."
+      "farSituation": "in [assistance escalation](/sequences/assistance-escalation), the system has grounds from context or history to narrow a wide choice or anticipate what follows a completed step, yet confidence is too low to commit a [good default](/patterns/good-defaults) unread and the actor's next move depends on their current context rather than a fixed sequence."
     },
     {
       "source": "good-defaults",
@@ -7069,7 +7049,7 @@
       "target": "information-environment",
       "type": "enables",
       "extractedFrom": "frontmatter:enables",
-      "situation": "within the artifact's [information environment](/patterns/information-environment), during [onboarding](/patterns/onboarding) or long after it, the actor encounters a task, term, or behaviour they cannot work out from the surface alone.",
+      "situation": "within the artifact's [information environment](/patterns/information-environment), during [onboarding](/patterns/onboarding) or long after it, the actor brings a question about a task, term, or behaviour they cannot work out from the surface alone.",
       "glossFrom": "source:initiating"
     },
     {
@@ -7420,7 +7400,7 @@
       "source": "information-environment",
       "target": "tool-ecology",
       "type": "complements",
-      "label": "information environment shapes the artifact's coherent interior, while tool ecology shapes its place among the other tools the actor uses",
+      "label": "information environment shapes the artifact's coherent interior, and tool ecology shapes its place among the other tools the actor uses",
       "extractedFrom": "frontmatter:complements"
     },
     {
@@ -7535,7 +7515,7 @@
       "source": "inline-interface",
       "target": "generated-content",
       "type": "complements",
-      "label": "produced output the actor negotiates; interlocks with, but distinct from, this move.",
+      "label": "inline interfaces often carry generated content — a chart the actor filters or a draft they edit in place — joining an actionable surface with produced output",
       "extractedFrom": "frontmatter:complements"
     },
     {
@@ -8405,7 +8385,7 @@
       "extractedFrom": "frontmatter:complements",
       "situation": "Leave unanticipated questions to [help](/patterns/help), which stays available after the first run ends, and let [mastery](/patterns/mastery) clear the first-run scaffolding away once the actor is working fluently",
       "glossFrom": "source:resulting",
-      "farSituation": "within the artifact's [information environment](/patterns/information-environment), during [onboarding](/patterns/onboarding) or long after it, the actor encounters a task, term, or behaviour they cannot work out from the surface alone."
+      "farSituation": "within the artifact's [information environment](/patterns/information-environment), during [onboarding](/patterns/onboarding) or long after it, the actor brings a question about a task, term, or behaviour they cannot work out from the surface alone."
     },
     {
       "source": "onboarding",
@@ -9400,7 +9380,7 @@
       "source": "reference-material",
       "target": "view-as-context",
       "type": "complements",
-      "label": "reference material is named by the actor and kept with the request, while view as context is read from where the actor is when they ask",
+      "label": "together they supply context for a request — view as context reads what is on screen, and reference material pins sources that stay with the request across views",
       "extractedFrom": "frontmatter:complements",
       "situation": "Where the actor pins an item so it stays with the request after they navigate away, promote it into [reference material](/patterns/reference-material)",
       "glossFrom": "target:resulting"
@@ -9906,7 +9886,7 @@
       "source": "searching",
       "target": "prompt",
       "type": "complements",
-      "label": "searching retrieves existing items by query, while a prompt asks the system to generate or act, even when one input bar accepts both",
+      "label": "one input bar often combines both — searching retrieves existing items by query, and a prompt handles requests to generate or act",
       "extractedFrom": "frontmatter:complements"
     },
     {
@@ -10229,7 +10209,7 @@
       "extractedFrom": "frontmatter:precedes",
       "situation": "Once several people open the same live work together, add [presence](/patterns/presence) to show who else is there and [commenting](/patterns/commenting) for roles that review or discuss.",
       "glossFrom": "source:resulting",
-      "farSituation": "[sharing](/patterns/sharing) or a [change review](/patterns/change-review) has brought several people onto the same document, design, or change inside a wider [collaboration](/patterns/collaboration)."
+      "farSituation": "[sharing](/patterns/sharing) or a [change review](/patterns/change-review) has brought several people onto the same document, design, or change inside a wider [collaboration](/patterns/collaboration), and they need to raise points about specific passages and settle them together."
     },
     {
       "source": "sharing",
@@ -10682,7 +10662,7 @@
       "source": "talk-beside-the-work",
       "target": "commenting",
       "type": "complements",
-      "label": "commenting anchors talk to a passage inside the work, whereas talk beside the work holds whole-artifact discussion and instructions",
+      "label": "pair talk beside the work with commenting when an artifact needs both whole-artifact discussion and passage-anchored threads",
       "extractedFrom": "frontmatter:complements",
       "situation": "Where talk needs to bind to a specific line or region rather than the whole artifact, add [commenting](/patterns/commenting), and where several humans and an agent share the side surface, pair it with [collaboration](/patterns/collaboration)",
       "glossFrom": "source:resulting"
@@ -10808,13 +10788,6 @@
       "type": "related",
       "label": "a purpose-based text lens reorders and prunes one document the way a purpose-keyed view shapes a collection",
       "extractedFrom": "frontmatter:related"
-    },
-    {
-      "source": "tool-ecology",
-      "target": "information-environment",
-      "type": "complements",
-      "label": "tool ecology shapes the artifact's place among other tools, while information environment shapes its coherent interior",
-      "extractedFrom": "frontmatter:complements"
     },
     {
       "source": "deep-linking",
@@ -10954,7 +10927,7 @@
       "source": "trial-run",
       "target": "plan-preview",
       "type": "complements",
-      "label": "trial run tests an actor-authored configuration against sample cases, whereas plan preview lets an agent present its own intended steps before acting",
+      "label": "both let the actor judge behaviour before it takes effect — trial run rehearses an authored rule on sample cases, and plan preview lays out an agent's intended steps",
       "extractedFrom": "frontmatter:complements"
     },
     {
@@ -11239,7 +11212,7 @@
       "target": "live-presentation",
       "type": "alternative",
       "extractedFrom": "frontmatter:alternative",
-      "situation": "Unlike [live presentation](/patterns/live-presentation), there is no partial result to stream as it forms.",
+      "situation": "the actor has started an operation that takes noticeable time to complete—uploading a file, building a report, querying a slow source, or waiting on an agent in [delegation](/patterns/delegation)—with no partial result to stream through [live presentation](/patterns/live-presentation) while it runs.",
       "glossFrom": "source:initiating"
     },
     {
@@ -11343,9 +11316,7 @@
       "target": "suggestion",
       "type": "alternative",
       "label": "proposing one next step from current context at a transition instead of scripting a fixed multi-step flow",
-      "extractedFrom": "frontmatter:alternative",
-      "situation": "It steps in where confidence is too low to commit a [good default](/patterns/good-defaults) unread, where the offer is a discrete proposal to weigh rather than an in-flight phrase at the cursor from [AI completion](/patterns/ai-completion), and where a fixed [wizard](/patterns/wizard) or [charted progress](/patterns/charted-progress) checklist would be too rigid.",
-      "glossFrom": "target:initiating"
+      "extractedFrom": "frontmatter:alternative"
     },
     {
       "source": "wizard",
@@ -11475,7 +11446,7 @@
       "source": "work-trail",
       "target": "explanation",
       "type": "complements",
-      "label": "work trail exposes the multi-step path an agent took, whereas explanation lays out the factors, rules, or domain rationale behind a single-move output",
+      "label": "pair work trail and explanation when a multi-step run needs both the inspectable path and the factors or domain rationale behind a decision",
       "extractedFrom": "frontmatter:complements"
     },
     {
@@ -11519,7 +11490,7 @@
       "source": "workflow",
       "target": "standing-instructions",
       "type": "complements",
-      "label": "a workflow is a procedure the actor invokes; a standing instruction is read whether or not anything invokes it",
+      "label": "workflows and standing instructions work together to steer recurring agent work — workflows package invoked procedures, and standing instructions set ongoing conventions read on every run",
       "extractedFrom": "frontmatter:complements",
       "situation": "Where a standing rule must execute deterministically rather than by interpretation, use [rule composition](/patterns/rule-composition); where a preference fits a fixed axis, put it in [settings](/patterns/settings); where a procedure should run only when invoked, build a [workflow](/patterns/workflow); and where the goal is to limit what the agent may do on its own, enforce it as a grant through [bounded autonomy](/patterns/bounded-autonomy) rather than as prose",
       "glossFrom": "target:resulting"
@@ -11644,7 +11615,7 @@
       "source": "workspace",
       "target": "focus-and-context",
       "type": "complements",
-      "label": "a workspace separates distinct contexts and decides which are present, while focus and context works inside one context by grading detail by distance from attention",
+      "label": "workspace bounds which context is present, and focus and context grades detail by distance from attention inside that context",
       "extractedFrom": "frontmatter:complements"
     },
     {

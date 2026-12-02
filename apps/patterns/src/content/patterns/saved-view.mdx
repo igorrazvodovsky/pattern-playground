@@ -67,7 +67,7 @@ relationships:
 - *Accumulation vs. staleness*: saved views are cheap to create and pile up in navigation; when a referenced field, tag, or status label is renamed or retired, the query goes stale silently unless flagged.
 - *Write-through ambiguity*: creating or dropping an item inside a saved view requires deciding whether the system stamps the matching properties (`assigned = me`) automatically or refuses the write.
 
-Unlike [bookmarking](/patterns/bookmarking) (which points to a static item) or [remembered state](/patterns/remembered-state) (which silently restores only the last view), a saved view is an explicit, named rule and presentation that updates live. Expressed as a declarative specification decoupled from its data source, it can also travel across collections as a portable personal lens (Min & Xia, 2025).
+A saved view turns a working query and presentation into an explicit, named place that updates live as items change. Expressed as a declarative specification decoupled from its data source, it can also travel across collections as a portable personal lens (Min & Xia, 2025).
 
 Therefore,
 

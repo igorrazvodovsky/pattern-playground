@@ -61,7 +61,7 @@ relationships:
 - *Recognition at a distance*: the pattern works only if each item has a small representation that remains recognisable.
 - *Wayfinding against transition comprehension*: predictable representation-per-tier gives the actor a vocabulary of distances ("this zoom level means streets"), while fluid morphing reads as one continuous surface.
 
-This shaping rests on zoomable-interface literature and observed products rather than production builds of our own. Unlike [focus and context](/patterns/focus-and-context), which varies detail non-uniformly around the actor's focus inside one view, semantic zoom keeps the whole population at one uniform level under a single scale control. Compared with split [overview and detail](/patterns/overview-detail), which spends screen space to show two levels at once, semantic zoom spends time moving between levels—and combining the two often beats either alone.
+This shaping rests on zoomable-interface literature and observed products rather than production builds of our own. Semantic zoom keeps the whole population at one uniform level under a single scale control, spending time moving between levels rather than spending screen space—and pairing it with split [overview and detail](/patterns/overview-detail) often beats either move alone.
 
 On record collections, semantic zoom need not be locked to fixed developer-authored rungs. Translating scroll or pinch into appending and removing visible attributes lets actors prioritise which attributes belong to each zoom level, and lets them pin key attributes beforehand so zooming out hides unselected fields while keeping pinned ones visible (Min & Xia, 2025).
 
