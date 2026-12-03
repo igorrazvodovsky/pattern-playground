@@ -1,52 +1,76 @@
 ---
 title: Sorting
 added: 2026-03-19
-updated:
+updated: 2026-12-03
 role: pattern
+evidence:
+  - observed
+  - literature
+  - used
 group: seeking
 activityLevel: action
 mediation: individual
 lifecycle: seeking
 fun: 🙂 2/5. Dependency.
+description: "Letting the actor reorder a collection along an attribute and direction that match their current question, with the active order kept visible."
 situation:
   initiating: >-
-    the collection has already been narrowed to the right items but arrives in an
-    order chosen once for everyone — an order that answers some question, just not
-    the one this actor brought
-  resulting:
-    - >-
-      the actor holds the order, and their choice persists, so coming back to the
-      page doesn't undo the arrangement they left it in
-    - >-
-      order is itself a claim about what matters: whatever the collection is sorted
-      by becomes the thing read first, whether or not that was the intent
+    … in [composing views](/sequences/composing-views), a
+    [data view](/patterns/data-view) frames a collection whose items carry
+    surfaced [attributes](/patterns/attribute-visibility) or
+    [derived attributes](/patterns/derived-attributes), and
+    [filtering](/patterns/filtering) may already have narrowed it to the
+    relevant subset. Sorting completes the view's arrangement by letting the
+    actor place those items in an order that matches their current question.
+  resulting: >-
+    Set a sensible initial order through [good defaults](/patterns/good-defaults)
+    for the view's primary task, and preserve the actor's chosen sort across
+    visits with [remembered state](/patterns/remembered-state) or as part of a
+    [saved view](/patterns/saved-view). Pair sorting with
+    [grouping](/patterns/grouping) when items need to be ordered within
+    clusters, and with [filtering](/patterns/filtering) when the collection is
+    still too broad to scan in order. Where the order the actor wants lives in
+    their head rather than in any recorded attribute—such as ranking priorities
+    or sequencing a playlist—let them arrange items directly with
+    [drag and drop](/patterns/drag-and-drop). Where the attribute to sort by is
+    missing or stored inconsistently, compute a clean sort key through
+    [derived attributes](/patterns/derived-attributes) first…
 relationships:
   follows:
-    - to: data-view
-      note: acts on the framed collection the view already holds
+    - data-view
   complements:
-    - to: grouping
-      note: orders the members within each group
-    - to: filtering
-      note: orders what filtering lets through
+    - grouping
+    - filtering
+    - remembered-state
+    - good-defaults
+  enacts:
+    - to: malleability
+      note: sorting hands the collection's ordering criterion and direction to the actor rather than fixing one sequence at design time
 ---
-
-Sorting allows actors to re-organize collection of items when the default order may be insufficient to scan.
 
 <Demo spec="data-view-sorting-slice" label="Sorting inside a data view" />
 
-## Behavior
+* * *
 
-- The dropdown allows users to choose their sorting criteria.
-- Sort selections are meant to be persisted. When actor returns to the page, their previous sort selections will be preserved.
-- As soon as an item in the dropdown is selected, the list content re-sorts automatically.
-- The default sort order is determined on a page-by-page basis.
+**A collection shown in one fixed order answers someone else's guess about what matters most. When an actor needs the newest updates, the lowest prices, or items ordered alphabetically by name, a hard-coded sequence forces them to scan the whole list—and whatever sits at the top claims priority whether or not it matches their task.**
 
-## To-do
+Two tensions govern how sorting behaves once the actor takes control of the order:
 
-- Table column sorting
-- Sorting using multiple attributes 
+- *Immediate reordering against spatial stability.* Applying a newly chosen sort immediately confirms the choice, but when the actor edits an item's sort attribute in place—such as changing a due date or marking a task complete—re-sorting on the spot yanks the row away from the cursor. In editable views, defer repositioning until the edit commits or the view refreshes.
+- *Coarse sort keys against deterministic order.* Attributes with few distinct values, such as status or priority, produce large groups of ties whose sequence shifts unpredictably across renders or refetches unless a stable secondary key (such as date or identifier) breaks ties consistently.
+
+Therefore,
+
+**Let the actor choose the attribute and direction by which a collection is ordered, keep the active criterion visible on the surface, break ties deterministically with a stable secondary key, and preserve the chosen sort when the actor returns.**
+
+Label directions in plain language ("Newest first", "Price: low to high", "Name: A–Z") rather than bare ascending/descending arrows, which are ambiguous for dates and ratings. Keep empty or missing values at the end of the list regardless of direction so blanks never bury populated items, and offer only sort attributes that are visible on the items themselves—sorting by a hidden field produces an order the actor cannot verify. Do not overwrite a manually curated sequence (such as a playlist or ranked backlog) with an automatic sort without keeping a way back to the manual order.
+
+## Related components
+
+- <ComponentRef id="components-dropdown--docs">Dropdown</ComponentRef> — toolbar sort selector for lists and card views
+- <ComponentRef id="components-table--docs">Table</ComponentRef> — column-header sorting for tabular collections
 
 ## Resources & references
 
-- [Baymard Institute](https://baymard.com/ecommerce-design-examples/40-sorting-tool)
+- [Baymard Institute — Sorting tool design examples](https://baymard.com/ecommerce-design-examples/40-sorting-tool)
+- [NN/g — Sorting and filtering](https://www.nngroup.com/articles/mobile-sorting-filtering/)
