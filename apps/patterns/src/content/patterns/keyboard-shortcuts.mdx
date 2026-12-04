@@ -1,33 +1,37 @@
 ---
 title: Keyboard shortcuts
 added: 2026-06-30
-updated: 2026-07-11
+updated: 2026-12-04
 role: pattern
 evidence:
   - observed
   - literature
 activityLevel: operation
 mediation: individual
+description: "Direct key bindings for frequent commands, surfaced beside the slower visible controls so experienced actors can act from motor memory without traversing the interface."
 fun: 🤔 3/5. The adoption gap is the interesting part — knowing shortcuts exist and actually using them are separate events, and the strongest predictor of crossing that gap is working next to someone who already has.
 situation:
   initiating: >-
-    the actor already knows what they want and has done it often enough for it to be motor
-    memory; the interface path they would otherwise take is now the slowest part of the operation
-  resulting:
-    - >-
-      intent goes straight to execution without traversing the interface — for the actors who
-      have the vocabulary
-    - >-
-      the vocabulary is invisible by construction, so knowing that shortcuts exist and using them
-      stay separate events, and the gap between them has to be closed somewhere the actor is
-      already looking
-    - >-
-      the set is a fixed budget: every binding added dilutes what can be internalised, and the
-      platform conventions are already spent
+    … in [learning](/sequences/learning), the actor already knows what they want to do and has
+    done it often enough for it to become motor memory; the visible interface path is now the
+    slowest part of the operation. Together with a [command menu](/patterns/command-menu) that
+    makes commands reachable by name, keyboard shortcuts give [mastery](/patterns/mastery) its
+    direct route from intent to execution without traversing menus or reaching for the pointer.
+  resulting: >-
+    Show each shortcut beside its label in the [command menu](/patterns/command-menu) and in
+    [contextual actions](/patterns/contextual-actions) and tooltips so every slower lookup
+    rehearses the direct key binding. Where an actor repeatedly takes a slower path, surface
+    the binding in place through [feature discovery](/patterns/feature-discovery) rather than
+    leaving it in reference documentation alone. Keep a complete, searchable shortcut reference
+    reachable from [help](/patterns/help) and the command menu as well as from a `?` trigger,
+    and let actors remap bindings or disable single-character shortcuts in
+    [settings](/patterns/settings) scoped to the device and its keyboard, with a reset to the
+    defaults…
 relationships:
+  enables:
+    - mastery
   complements:
-    - to: command-menu
-      note: "the command menu surfaces shortcuts alongside each command name, making the invisible visible; together they span the full spectrum from exploration to direct execution"
+    - command-menu
   enacts:
     - to: agency
       note: "an actor who has internalised the shortcut vocabulary can execute intent without navigating the interface at all"
@@ -35,63 +39,30 @@ relationships:
       note: "the arc from menu reliance to muscle memory is a concrete learnability trajectory; tooltip hints and the ? dialog scaffold each stage"
 ---
 
-An actor who already knows what they want to do — and has done it enough times to commit it to motor memory — can invoke it directly without traversing menus or reaching for the mouse.
+* * *
 
-## Forces
+**Frequent actors spend attention navigating menus and toolbars for operations they could invoke by reflex, yet a shortcut vocabulary is invisible by construction: actors cannot discover bindings they never see, and even after they learn a shortcut exists, most keep using the slower path that already works. Because human memory and platform reservations leave only a fixed budget of bindings, assigning keys to everything dilutes the set until almost nothing is internalised.**
 
-- *Speed vs. discoverability* — a shortcut that is hard to find will never be used, no matter how fast it is once learned
-- *Convention vs. specificity* — familiar shortcuts build on muscle memory (⌘S, ⌘Z); application-specific combinations risk conflict and a steeper learning curve
-- *Economy vs. coverage* — not every command deserves a shortcut; too many options dilutes the set and prevents internalisation
-- *Directness vs. accessibility* — single-character shortcuts are the fastest to press but the most hazardous for speech-input users
+Knowing a shortcut exists and using it are separate events, often separated by a long lag. Actors satisfice: once a toolbar click or menu path works well enough, they stop optimising even when switching would save substantial time, and knowing *when* a shortcut is worth taking matters as much as knowing the key combination. In-context hints encountered along the slower path close that gap far better than reference documentation, and working alongside someone who already uses shortcuts remains the strongest predictor of adoption.
 
-## Shortcut vocabulary
+Platform and browser reservations consume the most memorable bindings first, leaving a small budget for application-specific commands. Mnemonic bindings aid early learning but break under localisation and across keyboard layouts, and character-based bindings resolve by key label rather than physical position, shifting from one layout to the next; modifier-key combinations travel more reliably than bare characters.
 
-A coherent shortcut system needs a consistent rationale. Two approaches, often mixed:
+Therefore,
 
-*Mnemonics* link the key to the command name: B for Bold, O for Open. They support initial learning but break under localisation — "Bold" is not the same word in every language, and the letter associations stop working across keyboard layouts.
+**Bind keyboard shortcuts only to frequent, high-value commands, keeping platform and browser conventions intact and leaving every bound action reachable through the visible interface. Surface each binding beside its control—in menus, tooltips, and command lookups—so actors meet it while taking the slower path. Wherever you use single-character shortcuts, make them disableable, remappable to require a modifier key, or active only when a specific control has focus, and let actors remap bindings per device with a reset to the defaults.**
 
-*Proximity* groups related keys by physical position regardless of letter meaning: C for Copy and V for Paste sit adjacent on QWERTY. Faster once internalised, but harder to learn from scratch.
-
-*Platform conventions* take precedence over both. ⌘C, ⌘X, ⌘V, ⌘Z are muscle memory for most users; violating them is always a mistake. Application-specific shortcuts should avoid OS-level and browser-level reservations, then complement rather than duplicate them.
-
-## Making shortcuts discoverable
-
-The fundamental tension in shortcut design is that the people who most need to learn shortcuts are the least likely to go looking for them. Research suggests that in-context exposure — encountering a hint at the moment of doing the slower thing — is considerably more effective than reference documentation.
-
-*Tooltip hints* appear when an actor is already hovering over a toolbar button or menu item, showing the shortcut (e.g. `⌘K`) alongside the label. Discovery happens within the flow of work rather than requiring a detour to a help page.
-
-*Menu annotations* follow the macOS convention of listing shortcut glyphs at the right edge of each menu item. Even actors who never use the shortcuts absorb the vocabulary passively over time.
-
-*The ? dialog* — pressing `?` to surface a searchable list of all available shortcuts — has become a de facto standard across productivity applications (Gmail, Trello, Figma, Linear, Dropbox, Notion). It gives the curious actor a complete reference without adding anything to the primary UI. The `?` key is itself a single-character shortcut, which creates a mild bootstrapping problem; it is usually resolved by also exposing the dialog through the Help menu or command palette.
-
-*Command palette integration* — surfacing shortcut annotations alongside each command in a [command menu](/patterns/command-menu) — is particularly effective because actors in the palette are already in deliberate command-selection mode; seeing the shortcut is useful rather than distracting.
-
-## The novice-to-expert arc
-
-Research on shortcut adoption reveals a consistent pattern: knowing a shortcut exists and actually using it are separate events, often separated by a long lag. Users satisfice — once they find a method that works well enough (toolbar click, menu navigation), they stop optimising, even when the efficiency gain from switching would be significant.
-
-Two findings have design implications:
-
-Social transmission is the strongest predictor of adoption. Actors who work alongside shortcut users adopt shortcuts; those who do not, rarely do regardless of experience. Pair working, screen recordings that show real shortcut usage, and "tip of the day" nudges that surface what colleagues do can be more effective than a well-designed cheat sheet.
-
-Strategic knowledge matters as much as shortcut knowledge. Expert users are not simply actors who know more combinations — they know *when* it is worth using the shortcut rather than the slower alternative. In-context hints provide this framing more effectively than static references, because they appear at the moment the slower alternative is being used.
-
-## Platform and internationalisation
-
-Keyboard layout is a property of the physical device. A shortcut that feels natural on QWERTY may be awkward or inaccessible on AZERTY, Dvorak, or any of the thousands of other layouts in wide use — and character-based shortcuts rely on key labels, not physical positions, so the same combination resolves differently from one layout to the next. Modifier-key combinations travel better than bare character keys.
-
-Let actors remap shortcuts, with a way back to the defaults. A remapping belongs with the device and its keyboard, not with the actor's account — the same person on a different machine faces a different keyboard.
-
-## Accessibility
-
-Single-character shortcuts are a hazard for speech-input users: any spoken word can accidentally trigger a command. [WCAG 2.2 Success Criterion 2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html) requires that single-character keyboard shortcuts be either (a) disableable, (b) remappable to require a modifier key, or (c) active only when a specific component has focus.
-
-This does not prohibit single-character shortcuts — it requires giving users control over whether they apply. The `?` dialog entry point is typically exempt if it closes when it loses focus (focus-scoped activation).
+Do not treat shortcuts as a substitute for visible controls or use them to hide everyday actions, since most actors remain perpetual intermediates who never memorise a full keymap. Store remappings with the device and its keyboard rather than with the actor's account, because the same person on another machine faces a different physical keyboard. Bare character bindings are a hazard for speech-input actors under [WCAG 2.2 SC 2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html); a `?` shortcut dialog is typically exempt when it is focus-scoped and closes on losing focus, and should also be reachable from Help and the [command menu](/patterns/command-menu).
 
 ## Related components
 
 - <ComponentRef id="components-keyboard-key--docs">Keyboard key</ComponentRef> — renders individual keys and combinations
 - <ComponentRef id="components-toolbar--docs">Toolbar</ComponentRef> — exposes the same commands by a different means
+
+## Research on this pattern
+
+- *Satisficing and strategic knowledge*: [Bhavnani and John (2000)](https://doi.org/10.1207/S15327051HCI1523_3) showed that experienced actors stick with familiar, slower methods even when faster strategies are available, and [Bhavnani et al. (2001)](https://skbhavnani.com/DIVA/papers/Bhavnani_et_al-CHI-2001.pdf) found that teaching *when* to apply an efficient strategy matters as much as teaching the command itself.
+- *Social transmission*: [Peres et al. (2004)](https://journals.sagepub.com/doi/abs/10.1177/154193120404800513) found that working alongside colleagues who use keyboard shortcuts predicts adoption more strongly than computer experience alone.
+- *In-context hints over reference docs*: Grossman and Fitzmaurice (2010) showed that contextual assistance triggered at the point of use outperforms static documentation for helping actors pick up new capabilities.
 
 ## Resources & references
 
